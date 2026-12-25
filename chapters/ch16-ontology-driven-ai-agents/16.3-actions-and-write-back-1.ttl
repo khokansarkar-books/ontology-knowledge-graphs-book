@@ -1,0 +1,19 @@
+# Chapter 16 — Ontology-driven AI agents — listing from Section 16.3, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+nws:SwitchSupplierShape a sh:NodeShape ;
+    sh:targetClass nw:SwitchSupplierRequest ;
+    sh:sparql [
+        sh:prefixes nws: ;
+        sh:message "Component {?c} on this order has no alternative supply agreement in force." ;
+        sh:select """
+            SELECT $this ?c WHERE {
+              $this nw:target ?order ; nw:affectedSupplier ?s ; nw:asOf ?d .
+              ?order nw:contains ?item .
+              ?s nw:supplies ?c .
+              ?c nw:partOf* ?item .
+              FILTER NOT EXISTS {
+                ?a nw:governsSupplyOf ?c ; nw:withSupplier ?alt ;
+                   nw:validFrom ?from ; nw:validTo ?to .
+                FILTER (?alt != ?s && ?from <= ?d && ?to >= ?d)
+              }
+            }""" ] .

@@ -1,0 +1,162 @@
+@prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/> .
+@prefix gov: <https://data.northwind.example/governance/> .
+@prefix mod: <https://data.northwind.example/governance/module/> .
+@prefix nw: <https://data.northwind.example/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+nw:care-basic a skos:Concept ;
+    skos:definition "Service level with on-site response within 48 hours." ;
+    skos:inScheme nw:ServiceTiers ;
+    skos:prefLabel "Care Basic" ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:care-plus a skos:Concept ;
+    skos:definition "Service level with on-site response within 24 hours and one preventive visit a year." ;
+    skos:inScheme nw:ServiceTiers ;
+    skos:prefLabel "Care Plus" ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:care-premium a skos:Concept ;
+    skos:definition "Service level with on-site response within 8 hours and two preventive visits a year." ;
+    skos:inScheme nw:ServiceTiers ;
+    skos:prefLabel "Care Premium" ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:commissionedOn a owl:DatatypeProperty ;
+    rdfs:label "commissioned on" ;
+    rdfs:domain nw:Pump ;
+    rdfs:range xsd:date ;
+    skos:definition "The date on which a pump was first put into operation at the owner's site." ;
+    prov:wasDerivedFrom nw:proposal-1 ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:covers a owl:ObjectProperty ;
+    rdfs:label "covers" ;
+    rdfs:domain nw:ServiceAgreement ;
+    rdfs:range nw:Pump ;
+    skos:definition "Links a service agreement to a pump that it obliges Northwind to maintain." ;
+    prov:wasDerivedFrom nw:proposal-1 ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:engineerArrivedAt a owl:DatatypeProperty ;
+    rdfs:label "engineer arrived at" ;
+    rdfs:domain nw:ServiceCase ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "The date and time at which an engineer arrived on site for a service case." ;
+    prov:wasDerivedFrom nw:proposal-1 ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:forCustomer a owl:ObjectProperty ;
+    rdfs:label "for customer" ;
+    rdfs:domain nw:ServiceAgreement ;
+    rdfs:range nw:Customer ;
+    skos:definition "Links a service agreement to the customer role that holds it." ;
+    prov:wasDerivedFrom nw:proposal-1 ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:includesMonitoring a owl:ObjectProperty ;
+    rdfs:label "includes monitoring" ;
+    rdfs:domain nw:ServiceAgreement ;
+    rdfs:range nw:RemoteMonitoring ;
+    skos:definition "Links a service agreement to the remote monitoring it includes." ;
+    gov:changeRequest "CR-0014" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:openedAt a owl:DatatypeProperty ;
+    rdfs:label "opened at" ;
+    rdfs:domain nw:ServiceCase ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "The date and time at which a service case was opened." ;
+    prov:wasDerivedFrom nw:proposal-1 ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:responseTimeHours a owl:DatatypeProperty ;
+    rdfs:label "response time (hours)" ;
+    rdfs:domain nw:ServiceAgreement ;
+    rdfs:range xsd:decimal ;
+    skos:definition "The maximum number of hours, promised by a service agreement, from opening a service case to an engineer arriving on site." ;
+    prov:wasDerivedFrom nw:proposal-1 ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:serviceTier a owl:ObjectProperty ;
+    rdfs:label "service tier" ;
+    rdfs:domain nw:ServiceAgreement ;
+    rdfs:range skos:Concept ;
+    skos:definition "Links a service agreement to the level of service, in nw:ServiceTiers, at which it was sold." ;
+    prov:wasDerivedFrom nw:proposal-1 ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:warrantyEndDate a owl:DatatypeProperty ;
+    rdfs:label "warranty end date" ;
+    rdfs:domain nw:Pump ;
+    rdfs:range xsd:date ;
+    skos:definition "The last date on which the Northwind warranty covers a pump." ;
+    prov:wasDerivedFrom nw:proposal-1 ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:RemoteMonitoring a owl:Class ;
+    rdfs:label "remote monitoring" ;
+    skos:definition "A service under which Northwind collects operating data from an installed pump and raises alerts when readings leave agreed limits." ;
+    gov:changeRequest "CR-0014" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:ServiceTiers a skos:ConceptScheme ;
+    rdfs:label "service tiers" ;
+    skos:definition "The levels at which Northwind Care service agreements are sold, each with a default response time." ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+
+nw:ServiceAgreement a owl:Class ;
+    rdfs:label "service agreement" ;
+    rdfs:subClassOf nw:Agreement ;
+    skos:broadMatch gist:Contract ;
+    skos:definition "An agreement under which Northwind maintains specified installed pumps for a customer over a stated period, with a stated response time." ;
+    prov:wasDerivedFrom nw:proposal-1 ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:service ;
+    gov:status "approved" ;
+    gov:steward "Service operations lead" .
+

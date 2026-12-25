@@ -1,0 +1,11 @@
+# Chapter 6 — Modelling with RDF, RDFS and OWL — listing from Section 6.4, as printed in the book.
+@prefix nw:   <https://data.northwind.example/ontology/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://data.northwind.example/ontology/> a owl:Ontology ;
+    rdfs:label "Northwind core ontology"@en ;
+    owl:versionIRI <https://data.northwind.example/ontology/0.1.0> ;
+    owl:versionInfo "0.1.0" .

@@ -1,0 +1,15 @@
+# Chapter 16 — Ontology-driven AI agents — listing from Section 16.3, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+req:20261218-004 a nw:ActionRequest, nw:SwitchSupplierRequest, prov:Activity ;
+    nw:actionType act:switch-supplier ;
+    nw:target ord:0000118650 ;
+    nw:affectedSupplier role:supp-NWP-000003 ;
+    nw:alternativeAgreement ctr:CTR-2025-019 ;
+    nw:rationale "Only IMP-77 on this order comes from Acme Castings; Castwell holds an approved alternative agreement for it." ;
+    nw:evidence ctr:CTR-2025-019, part:IMP-77, ord:0000118650 ;
+    nw:warning "ctr:CTR-2025-019 ends on 2026-12-31 (13 days).",
+               "Alternative supplier shares a parent company (Acme Holdings Ltd) with the affected supplier." ;
+    prov:wasAssociatedWith agent:supplier-risk-agent ;
+    nw:requiresApprovalBy "Head of supply chain" ;
+    nw:decidedBy <https://data.northwind.example/id/person/tomas-holm> ;
+    nw:status "declined" .

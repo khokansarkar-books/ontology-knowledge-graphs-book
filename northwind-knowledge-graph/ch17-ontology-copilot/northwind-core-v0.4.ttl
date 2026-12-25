@@ -1,0 +1,39 @@
+# Northwind core ontology slice v0.4 with definitions: the context given to the co-pilot.
+@prefix nw:   <https://data.northwind.example/ontology/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+nw:Party a owl:Class ; rdfs:label "party" ;
+  skos:definition "A person or organisation that can enter into agreements with Northwind." .
+nw:Organisation a owl:Class ; rdfs:subClassOf nw:Party ; rdfs:label "organisation" ;
+  skos:definition "A party that is a legally registered company or public body." .
+nw:Role a owl:Class ; rdfs:label "role" ;
+  skos:definition "A capacity in which a party relates to Northwind for a period, such as buying or supplying." .
+nw:Customer a owl:Class ; rdfs:subClassOf nw:Role ; rdfs:label "customer" ; skos:altLabel "buyer"@en ;
+  skos:definition "A role played by a party that buys products or services from Northwind." .
+nw:Supplier a owl:Class ; rdfs:subClassOf nw:Role ; rdfs:label "supplier" ;
+  skos:definition "A role played by a party that supplies components or services to Northwind." .
+nw:Product a owl:Class ; rdfs:label "product" ;
+  skos:definition "Something Northwind makes or sells: a pump or a component of a pump." .
+nw:Pump a owl:Class ; rdfs:subClassOf nw:Product ; rdfs:label "pump" ;
+  skos:definition "A product that moves fluid, identified by a serial number and built to a product series." .
+nw:Component a owl:Class ; rdfs:subClassOf nw:Product ; rdfs:label "component" ;
+  skos:definition "A product that is part of a pump or of another component." .
+nw:Agreement a owl:Class ; rdfs:label "agreement" ; skos:altLabel "contract"@en ;
+  skos:definition "A commitment between Northwind and another party that holds for a stated validity period." .
+nw:Order a owl:Class ; rdfs:label "order" ;
+  skos:definition "A request from a customer to buy products, with a status and order date." .
+nw:ServiceCase a owl:Class ; rdfs:label "service case" ; skos:altLabel "ticket"@en ;
+  skos:definition "A record of a reported problem or planned work on an installed pump." .
+nw:Location a owl:Class ; rdfs:label "location" ;
+  skos:definition "A site where a party operates or where a pump is installed." .
+nw:playedBy a owl:ObjectProperty ; rdfs:domain nw:Role ; rdfs:range nw:Party ; rdfs:label "played by" .
+nw:ownedBy a owl:ObjectProperty ; rdfs:domain nw:Pump ; rdfs:range nw:Customer ; rdfs:label "owned by" .
+nw:partOf a owl:ObjectProperty, owl:TransitiveProperty ; rdfs:label "part of" .
+nw:about a owl:ObjectProperty ; rdfs:domain nw:ServiceCase ; rdfs:label "about" .
+nw:openedOn a owl:DatatypeProperty ; rdfs:domain nw:ServiceCase ; rdfs:label "opened on" .
+nw:validFrom a owl:DatatypeProperty ; rdfs:label "valid from" ; skos:definition "The first date on which something holds." .
+nw:validTo a owl:DatatypeProperty ; rdfs:label "valid to" ; skos:definition "The last date on which something holds." .
+nw:SupplierRiskCategories a skos:ConceptScheme ; rdfs:label "supplier risk categories" .

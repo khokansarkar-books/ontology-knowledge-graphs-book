@@ -1,0 +1,71 @@
+@prefix gov: <https://data.northwind.example/governance/> .
+@prefix mod: <https://data.northwind.example/governance/module/> .
+@prefix nw: <https://data.northwind.example/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+nw:SupplierRisk a owl:Class ;
+    rdfs:label "supplier risk" ;
+    skos:definition "An assessment that a supplier may fail to deliver as agreed, with a category and a severity." ;
+    gov:changeRequest "CR-0010" ;
+    gov:module mod:supply ;
+    gov:status "approved" ;
+    gov:steward "Supplier risk manager" .
+
+nw:capacity_constraint a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories ;
+    gov:changeRequest "CR-0009" ;
+    gov:module mod:supply ;
+    gov:status "approved" ;
+    gov:steward "Supplier risk manager" .
+
+nw:change_of_control a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories ;
+    gov:changeRequest "CR-0009" ;
+    gov:module mod:supply ;
+    gov:status "approved" ;
+    gov:steward "Supplier risk manager" .
+
+nw:low_liability_cap a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories ;
+    gov:changeRequest "CR-0009" ;
+    gov:module mod:supply ;
+    gov:status "approved" ;
+    gov:steward "Supplier risk manager" .
+
+nw:other a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories ;
+    gov:changeRequest "CR-0009" ;
+    gov:module mod:supply ;
+    gov:status "approved" ;
+    gov:steward "Supplier risk manager" .
+
+nw:short_supplier_termination a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories ;
+    gov:changeRequest "CR-0009" ;
+    gov:module mod:supply ;
+    gov:status "approved" ;
+    gov:steward "Supplier risk manager" .
+
+nw:single_source a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories ;
+    gov:changeRequest "CR-0009" ;
+    gov:module mod:supply ;
+    gov:status "approved" ;
+    gov:steward "Supplier risk manager" .
+
+nw:supply_concentration a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories ;
+    gov:changeRequest "CR-0009" ;
+    gov:module mod:supply ;
+    gov:status "approved" ;
+    gov:steward "Supplier risk manager" .
+
+nw:uncapped_price_escalation a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories ;
+    gov:changeRequest "CR-0009" ;
+    gov:module mod:supply ;
+    gov:status "approved" ;
+    gov:steward "Supplier risk manager" .
+

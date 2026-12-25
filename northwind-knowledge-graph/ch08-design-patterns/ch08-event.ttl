@@ -1,0 +1,22 @@
+@prefix nw:   <https://data.northwind.example/ontology/> .
+@prefix nwd:  <https://data.northwind.example/id/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+nw:Event        a owl:Class .
+nw:ServiceVisit a owl:Class ; rdfs:subClassOf nw:Event .
+nw:Shipment     a owl:Class ; rdfs:subClassOf nw:Event .
+nw:hasParticipant a owl:ObjectProperty ; rdfs:domain nw:Event .
+nw:occurredAt     a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+nw:atLocation     a owl:ObjectProperty ; rdfs:range nw:Location .
+nw:concerns       a owl:ObjectProperty ; rdfs:domain nw:Event .
+
+nwd:visit-2026-11-04-0193 a nw:ServiceVisit ;
+    nw:hasParticipant nwd:engineer-l-berg , nwd:hallstrom-as-customer ;
+    nw:concerns       nwd:NW-48213 ;
+    nw:atLocation     nwd:site-gothenburg-2 ;
+    nw:occurredAt     "2026-11-04T09:30:00+01:00"^^xsd:dateTime .

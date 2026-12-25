@@ -1,0 +1,50 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix nw:   <https://data.northwind.example/ontology/> .
+@prefix nws:  <https://data.northwind.example/shapes/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+nws:OrderShape a sh:NodeShape ;
+    sh:targetClass nw:Order ;
+    sh:property [
+        sh:path nw:placedBy ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class nw:Customer ;
+        sh:message "Every order must be placed by exactly one customer."@en ] ;
+    sh:property [
+        sh:path nw:contains ;
+        sh:minCount 1 ;
+        sh:class nw:Product ;
+        sh:message "An order must contain at least one product."@en ] .
+
+nws:RoleShape a sh:NodeShape ;
+    sh:targetClass nw:Customer , nw:Supplier ;
+    sh:property [
+        sh:path nw:playedBy ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class nw:Party ;
+        sh:message "A role must be played by exactly one party."@en ] ;
+    sh:property [
+        sh:path nw:validFrom ;
+        sh:minCount 1 ; sh:datatype xsd:date ;
+        sh:lessThanOrEquals nw:validTo ;
+        sh:message "A role needs a start date, on or before its end date."@en ] .
+
+nws:MonetaryAmountShape a sh:NodeShape ;
+    sh:targetClass nw:MonetaryAmount ;
+    sh:property [
+        sh:path nw:amount ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [
+        sh:path nw:currency ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^[A-Z]{3}$" ;
+        sh:message "Currency must be a three-letter ISO 4217 code."@en ] .
+
+nws:PumpShape a sh:NodeShape ;
+    sh:targetClass nw:Pump ;
+    sh:property [
+        sh:path nw:serialNumber ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^NW-[0-9]{5}$" ;
+        sh:severity sh:Warning ;
+        sh:message "Pump serial numbers should look like NW-12345."@en ] .

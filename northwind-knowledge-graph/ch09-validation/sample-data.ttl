@@ -1,0 +1,37 @@
+@prefix nw:  <https://data.northwind.example/ontology/> .
+@prefix nwd: <https://data.northwind.example/id/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+nwd:hallstrom-industrial-ab a nw:Organisation .
+nwd:nordic-water-oy a nw:Organisation .
+nwd:acme-castings a nw:Organisation .
+
+nwd:hallstrom-as-customer a nw:Customer ;
+    nw:playedBy nwd:hallstrom-industrial-ab ;
+    nw:validFrom "2015-04-01"^^xsd:date .
+nwd:nordic-as-customer a nw:Customer ;
+    nw:playedBy nwd:nordic-water-oy ;
+    nw:validFrom "2022-01-10"^^xsd:date .
+nwd:acme-as-supplier a nw:Supplier ;
+    nw:playedBy nwd:acme-castings ;
+    nw:validFrom "2024-03-01"^^xsd:date ;
+    nw:validTo   "2023-12-31"^^xsd:date .
+
+nwd:NW-48213 a nw:Pump ; nw:serialNumber "NW-48213" ; nw:ownedBy nwd:hallstrom-as-customer .
+nwd:NW-50117 a nw:Pump ; nw:serialNumber "NW-50117" ; nw:ownedBy nwd:nordic-as-customer .
+nwd:NW-31002 a nw:Pump ; nw:serialNumber "31002" .
+nwd:IA-2207 a nw:Component ; nw:partOf nwd:NW-48213 .
+nwd:IA-3310 a nw:Component ; nw:partOf nwd:NW-50117 .
+nwd:IMP-77  a nw:Component ; nw:partOf nwd:IA-2207 , nwd:IA-3310 .
+nwd:acme-as-supplier nw:supplies nwd:IMP-77 .
+
+nwd:SO-118442 a nw:Order ;
+    nw:placedBy nwd:hallstrom-as-customer ;
+    nw:contains nwd:NW-48213 ;
+    nw:orderDate "2026-10-02"^^xsd:date .
+nwd:SO-118501 a nw:Order ;
+    nw:contains nwd:NW-50117 ;
+    nw:orderDate "2026-11-20"^^xsd:date .
+
+nwd:C-2291 nw:contractValue [ a nw:MonetaryAmount ;
+    nw:amount "184500.00"^^xsd:decimal ; nw:currency "eur" ] .

@@ -1,0 +1,1 @@
+Ticket 91033. Brennwerk Essen requests a spare parts kit for NW-51344 ahead of the planned shutdown. Client wants the exchange unit price as a fallback.

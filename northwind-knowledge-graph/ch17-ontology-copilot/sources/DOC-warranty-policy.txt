@@ -1,0 +1,6 @@
+NORTHWIND STANDARD WARRANTY POLICY
+
+Every new Northwind pump carries a standard warranty of 24 months from its commissioning date.
+Customers may buy an extended warranty that adds 12 or 24 months to the standard warranty.
+The warranty does not cover wear parts such as mechanical seals, and is void if non-genuine parts are fitted.
+The warranty end date is recorded against the pump's serial number in FieldServ.

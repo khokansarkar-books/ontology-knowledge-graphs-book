@@ -1,0 +1,19 @@
+# Chapter 6 — Modelling with RDF, RDFS and OWL — listing from Section 6.4, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+nw:Party a owl:Class ;
+    rdfs:label "Party"@en ;
+    skos:definition "A person or organisation that Northwind deals with."@en ;
+    owl:equivalentClass [ owl:unionOf ( nw:Organisation nw:Person ) ] .
+
+nw:Organisation a owl:Class ; rdfs:subClassOf nw:Party ; rdfs:label "Organisation"@en .
+nw:Person       a owl:Class ; rdfs:subClassOf nw:Party ; rdfs:label "Person"@en .
+[] a owl:AllDisjointClasses ; owl:members ( nw:Organisation nw:Person ) .
+
+nw:Role     a owl:Class ; rdfs:label "Role"@en .
+nw:Customer a owl:Class ; rdfs:subClassOf nw:Role ;
+    rdfs:label "Customer"@en ; skos:altLabel "Client"@en , "Account"@en ;
+    skos:definition "A role played by a party that has bought, or contracted to buy, Northwind products."@en .
+nw:Supplier a owl:Class ; rdfs:subClassOf nw:Role ; rdfs:label "Supplier"@en .
+
+nw:playedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain nw:Role ; rdfs:range nw:Party .

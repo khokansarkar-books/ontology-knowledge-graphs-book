@@ -1,0 +1,257 @@
+@prefix nw: <https://data.northwind.example/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+nw: a owl:Ontology ;
+    rdfs:label "Northwind core ontology"@en ;
+    owl:versionIRI nw:0.1.0 ;
+    owl:versionInfo "0.1.0" .
+
+nw:ActionType a owl:Class ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:Document a owl:Class ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:Organisation a owl:Class ;
+    rdfs:label "Organisation"@en ;
+    rdfs:subClassOf nw:Party .
+
+nw:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:subClassOf nw:Party .
+
+nw:SupplierRisk a owl:Class ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:about a owl:ObjectProperty ;
+    rdfs:label "about"@en ;
+    rdfs:domain nw:ServiceCase .
+
+nw:affectsProductSeries a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:agentMayPerform a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:appliesTo a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:authoritativeFor a owl:ObjectProperty ;
+    rdfs:label "authoritative for"@en ;
+    rdfs:domain nw:SourceSystem .
+
+nw:capacity_constraint a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories .
+
+nw:change_of_control a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories .
+
+nw:concernsSupplier a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:contains a owl:ObjectProperty ;
+    rdfs:label "contains"@en ;
+    rdfs:domain nw:Order ;
+    rdfs:range nw:Product .
+
+nw:countryCode a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:evidenceEnd a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:evidenceStart a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:evidenceText a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:extractionConfidence a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:governsSupplyOf a owl:ObjectProperty ;
+    rdfs:label "governs supply of"@en ;
+    rdfs:domain nw:Contract ;
+    rdfs:range nw:Component .
+
+nw:legalName a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:locatedAt a owl:ObjectProperty ;
+    rdfs:label "located at"@en ;
+    rdfs:range nw:Location .
+
+nw:low_liability_cap a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories .
+
+nw:model a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:openedOn a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:orderDate a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:orderStatus a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:other a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories .
+
+nw:ownedBy a owl:ObjectProperty ;
+    rdfs:label "owned by"@en ;
+    rdfs:domain nw:Pump ;
+    rdfs:range nw:Customer .
+
+nw:partOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "part of"@en ;
+    owl:inverseOf nw:hasPart .
+
+nw:placedBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "placed by"@en ;
+    rdfs:domain nw:Order ;
+    rdfs:range nw:Customer .
+
+nw:playedBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "played by"@en ;
+    rdfs:domain nw:Role ;
+    rdfs:range nw:Party .
+
+nw:precondition a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:productSeries a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:promptVersion a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:requiresApprovalBy a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:resolvedTo a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:reviewStatus a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:riskCategory a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:segment a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:serialNumber a owl:DatatypeProperty ;
+    rdfs:label "serial number"@en ;
+    rdfs:range xsd:string .
+
+nw:severity a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:short_supplier_termination a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories .
+
+nw:single_source a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories .
+
+nw:siteOf a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:sourcingRole a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:subsidiaryOf a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:supplierNameAsWritten a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:supplies a owl:ObjectProperty ;
+    rdfs:label "supplies"@en ;
+    rdfs:domain nw:Supplier ;
+    rdfs:range nw:Component .
+
+nw:supply_concentration a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories .
+
+nw:uncapped_price_escalation a skos:Concept ;
+    skos:inScheme nw:SupplierRiskCategories .
+
+nw:validFrom a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:validTo a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:validUntil a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:withSupplier a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:0.1.0 a owl:ObjectProperty ;
+    rdfs:comment "Added in v0.2.0-v0.3.0 (Chapters 9-14)" .
+
+nw:Agreement a owl:Class ;
+    rdfs:label "Agreement"@en .
+
+nw:Contract a owl:Class ;
+    rdfs:label "Contract"@en ;
+    rdfs:subClassOf nw:Agreement .
+
+nw:Location a owl:Class ;
+    rdfs:label "Location"@en .
+
+nw:Pump a owl:Class ;
+    rdfs:label "Pump"@en ;
+    rdfs:subClassOf nw:Product .
+
+nw:ServiceCase a owl:Class ;
+    rdfs:label "Service case"@en .
+
+nw:SourceSystem a owl:Class ;
+    rdfs:label "Source system"@en .
+
+nw:Supplier a owl:Class ;
+    rdfs:label "Supplier"@en ;
+    rdfs:subClassOf nw:Role ;
+    skos:definition "A role played by a party that supplies components to Northwind."@en .
+
+nw:hasPart a owl:ObjectProperty ;
+    rdfs:label "has part"@en .
+
+nw:Component a owl:Class ;
+    rdfs:label "Component"@en ;
+    rdfs:subClassOf nw:Product .
+
+nw:Customer a owl:Class ;
+    rdfs:label "Customer"@en ;
+    rdfs:subClassOf nw:Role ;
+    skos:altLabel "Account"@en,
+        "Client"@en ;
+    skos:definition "A role played by a party that has bought, or contracted to buy, Northwind products."@en .
+
+nw:Order a owl:Class ;
+    rdfs:label "Order"@en ;
+    rdfs:subClassOf [ ] .
+
+nw:Party a owl:Class ;
+    rdfs:label "Party"@en ;
+    owl:equivalentClass [ ] ;
+    skos:definition "A person or organisation that Northwind deals with."@en .
+
+nw:Product a owl:Class ;
+    rdfs:label "Product"@en .
+
+nw:Role a owl:Class ;
+    rdfs:label "Role"@en .
+
+nw:SupplierRiskCategories a skos:ConceptScheme .
+

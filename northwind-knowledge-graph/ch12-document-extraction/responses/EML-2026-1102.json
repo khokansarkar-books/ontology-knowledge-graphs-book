@@ -1,0 +1,6 @@
+{"document_id": "EML-2026-1102",
+ "supplier": {"name": "Acme Castings", "country": null, "evidence": "Acme Castings - capacity"},
+ "risks": [
+  {"category": "capacity_constraint", "severity": "high", "description": "Sheffield foundry at reduced capacity until end of Q1 2027; NW-480 lead times will stretch.",
+   "evidence": "their Sheffield foundry will run at reduced capacity through Q1 2027 because of a furnace rebuild", "confidence": 0.90, "product_series": "NW-480", "valid_until": "2027-03-31"}
+ ]}

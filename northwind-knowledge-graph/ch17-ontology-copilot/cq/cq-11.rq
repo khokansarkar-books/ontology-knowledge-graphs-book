@@ -1,0 +1,9 @@
+# CQ-11 Which installed pumps are covered by a service agreement today, and at which service tier?
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?pump ?tier WHERE {
+  ?sa a nw:ServiceAgreement ; nw:covers ?pump ; nw:serviceTier/skos:prefLabel ?tier ;
+      nw:validFrom ?from ; nw:validTo ?to .
+  FILTER (?from <= ?today && ?to >= ?today)
+} ORDER BY ?pump

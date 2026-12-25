@@ -1,0 +1,5 @@
+# Appendix B — Query cheat sheets — listing from Section B.5, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+SELECT ?c (COUNT(?o) AS ?orders) WHERE {
+  ?o a nw:Order ; nw:placedBy ?c .
+} GROUP BY ?c ORDER BY DESC(?orders) LIMIT 10

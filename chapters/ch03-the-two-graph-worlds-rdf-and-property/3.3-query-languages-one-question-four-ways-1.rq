@@ -1,0 +1,11 @@
+# Chapter 3 — The two graph worlds: RDF and property graphs — listing from Section 3.3, as printed in the book.
+PREFIX nw:  <https://data.northwind.example/ontology/>
+PREFIX nwd: <https://data.northwind.example/id/>
+
+SELECT DISTINCT ?customerName WHERE {
+  nwd:acme-castings nw:supplies ?component .
+  ?component nw:partOf+ ?pump .
+  ?pump a nw:Pump ;
+        nw:ownedBy ?customer .
+  ?customer nw:name ?customerName .
+}

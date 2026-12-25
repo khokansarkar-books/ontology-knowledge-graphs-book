@@ -1,0 +1,3 @@
+# Q5 Who is our contact at Hallstrom and how do we reach them?
+SELECT ?name ?email ?phone WHERE { ?p nw:worksFor party:NWP-000001 ; rdfs:label ?name .
+  OPTIONAL { ?p nw:email ?email } OPTIONAL { ?p nw:phone ?phone } }

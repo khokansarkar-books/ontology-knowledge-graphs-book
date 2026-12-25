@@ -1,0 +1,20 @@
+"risks": {
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["category", "severity", "description", "evidence", "confidence"],
+    "properties": {
+      "category": {"enum": ["single_source", "supply_concentration",
+                             "uncapped_price_escalation", "low_liability_cap",
+                             "short_supplier_termination", "change_of_control",
+                             "capacity_constraint", "other"]},
+      "severity":   {"enum": ["low", "medium", "high"]},
+      "evidence":   {"type": "string",
+                     "description": "Verbatim quote from the document, copied exactly"},
+      "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+      "product_series": {"type": ["string", "null"], "pattern": "^NW-[0-9]{3}$"},
+      "valid_until":    {"type": ["string", "null"], "format": "date"}
+    }
+  }
+}

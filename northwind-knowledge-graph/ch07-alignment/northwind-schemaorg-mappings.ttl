@@ -1,0 +1,11 @@
+@prefix nw:     <https://data.northwind.example/ontology/> .
+@prefix schema: <https://schema.org/> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+
+nw:Organisation skos:exactMatch schema:Organization .
+nw:Person       skos:exactMatch schema:Person .
+nw:Product      skos:closeMatch schema:Product .
+nw:Order        skos:closeMatch schema:Order .
+nw:Location     skos:closeMatch schema:Place .
+nw:placedBy     skos:closeMatch schema:customer .
+nw:serialNumber skos:exactMatch schema:serialNumber .

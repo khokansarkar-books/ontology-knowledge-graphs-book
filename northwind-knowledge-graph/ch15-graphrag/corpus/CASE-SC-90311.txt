@@ -1,0 +1,3 @@
+SERVICE CASE SC-90311  opened 5 November 2026
+Customer: Hallstrom Industrial AB, Göteborg plant. Pump NW-48213.
+Seal leak at drive end. Technician replaced the mechanical seal M12. Closed 8 November.

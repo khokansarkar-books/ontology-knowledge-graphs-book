@@ -1,0 +1,7 @@
+# Chapter 12 — Extracting knowledge from documents with LLMs — listing from Section 12.4, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+SELECT ?s ?p ?o WHERE {
+  GRAPH <https://data.northwind.example/graph/extracted> { ?s ?p ?o }
+  FILTER (STRSTARTS(STR(?s), "https://data.northwind.example/id/party/")
+       || STRSTARTS(STR(?s), "https://data.northwind.example/id/org/"))
+}

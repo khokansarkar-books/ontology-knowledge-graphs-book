@@ -1,0 +1,11 @@
+# Chapter 6 — Modelling with RDF, RDFS and OWL — listing from Section 6.4, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+nw:Product   a owl:Class ; rdfs:label "Product"@en .
+nw:Pump      a owl:Class ; rdfs:subClassOf nw:Product ; rdfs:label "Pump"@en .
+nw:Component a owl:Class ; rdfs:subClassOf nw:Product ; rdfs:label "Component"@en .
+
+nw:partOf a owl:ObjectProperty , owl:TransitiveProperty ;
+    owl:inverseOf nw:hasPart .
+nw:hasPart a owl:ObjectProperty .
+nw:supplies a owl:ObjectProperty ;
+    rdfs:domain nw:Supplier ; rdfs:range nw:Component .

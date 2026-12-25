@@ -1,0 +1,17 @@
+@prefix nw:   <https://data.northwind.example/ontology/> .
+@prefix nwd:  <https://data.northwind.example/id/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+nw:ActiveCustomer  rdfs:subClassOf nw:Customer .
+nw:BlockedSupplier rdfs:subClassOf nw:Supplier .
+nw:AcmeCastings    a owl:Class ; rdfs:subClassOf nw:Supplier .
+nw:NW200PumpBlue   rdfs:subClassOf nw:Pump .
+nw:NW200PumpRed    rdfs:subClassOf nw:Pump .
+nw:customerName    a owl:DatatypeProperty ; rdfs:domain nw:Customer .
+nw:supplierName    a owl:DatatypeProperty ; rdfs:domain nw:Supplier .
+nw:tbl_ord_hdr     a owl:Class .

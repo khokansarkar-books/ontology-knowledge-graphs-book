@@ -1,0 +1,14 @@
+# Chapter 19 — Ontology governance and operating model — listing from Section 19.4, as printed in the book.
+schema:
+  - name: service_agreement
+    physicalName: SVC_CONTRACT
+    authoritativeDefinitions:
+      - type: ontology
+        url: https://data.northwind.example/ontology/ServiceAgreement
+    properties:
+      - name: response_hours
+        physicalName: RESP_HRS
+        logicalType: integer
+        authoritativeDefinitions:
+          - type: ontology
+            url: https://data.northwind.example/ontology/responseTimeHours

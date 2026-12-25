@@ -1,0 +1,70 @@
+[
+  {
+    "pumps": 20000,
+    "triples": 106180,
+    "load_s": 0.8,
+    "store_mb": 10.6,
+    "materialise_s": 0.08,
+    "closure_triples": 4852,
+    "queries": {
+      "Q1 lookup: one pump's owner": {
+        "first_ms": 2.32,
+        "median_ms": 0.07
+      },
+      "Q2 two hops: one customer's pumps and series": {
+        "first_ms": 1.69,
+        "median_ms": 0.86
+      },
+      "Q3 exposure via partOf+ (rewrite)": {
+        "first_ms": 65.41,
+        "median_ms": 65.18
+      },
+      "Q4 exposure via materialised closure": {
+        "first_ms": 63.21,
+        "median_ms": 42.16
+      },
+      "Q5 aggregate: open orders per customer, top 10": {
+        "first_ms": 4.39,
+        "median_ms": 4.25
+      }
+    },
+    "q3_equals_q4": true,
+    "exposed_customers": [
+      "\"288\"^^<http://www.w3.org/2001/XMLSchema#integer>"
+    ]
+  },
+  {
+    "pumps": 200000,
+    "triples": 1061296,
+    "load_s": 9.8,
+    "store_mb": 204.3,
+    "materialise_s": 1.4,
+    "closure_triples": 47954,
+    "queries": {
+      "Q1 lookup: one pump's owner": {
+        "first_ms": 0.47,
+        "median_ms": 0.08
+      },
+      "Q2 two hops: one customer's pumps and series": {
+        "first_ms": 2.5,
+        "median_ms": 1.46
+      },
+      "Q3 exposure via partOf+ (rewrite)": {
+        "first_ms": 312.15,
+        "median_ms": 192.14
+      },
+      "Q4 exposure via materialised closure": {
+        "first_ms": 185.27,
+        "median_ms": 168.28
+      },
+      "Q5 aggregate: open orders per customer, top 10": {
+        "first_ms": 50.55,
+        "median_ms": 47.54
+      }
+    },
+    "q3_equals_q4": true,
+    "exposed_customers": [
+      "\"2110\"^^<http://www.w3.org/2001/XMLSchema#integer>"
+    ]
+  }
+]

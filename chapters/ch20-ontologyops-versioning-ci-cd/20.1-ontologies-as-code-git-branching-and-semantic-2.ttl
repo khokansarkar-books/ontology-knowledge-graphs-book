@@ -1,0 +1,5 @@
+# Chapter 20 — OntologyOps: versioning, CI/CD and lifecycle — listing from Section 20.1, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+<https://data.northwind.example/ontology/> a owl:Ontology ;
+    owl:versionIRI <https://data.northwind.example/ontology/0.6.0/> ;
+    owl:versionInfo "0.6.0" .

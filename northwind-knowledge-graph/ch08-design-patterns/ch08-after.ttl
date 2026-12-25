@@ -1,0 +1,23 @@
+@prefix nw:   <https://data.northwind.example/ontology/> .
+@prefix nwd:  <https://data.northwind.example/id/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+nw:legalName    a owl:DatatypeProperty ; rdfs:domain nw:Party .
+nw:Status       a owl:Class .
+nw:hasStatus    a owl:ObjectProperty ; rdfs:range nw:Status .
+nwd:status-blocked a nw:Status ; rdfs:label "Blocked"@en .
+nw:PumpModel    a owl:Class .
+nw:ofModel      a owl:ObjectProperty ; rdfs:domain nw:Pump ; rdfs:range nw:PumpModel .
+nw:colour       a owl:DatatypeProperty ; rdfs:domain nw:Pump .
+
+nwd:acme-castings a nw:Organisation ; nw:legalName "Acme Castings Ltd" .
+nwd:acme-as-supplier a nw:Supplier ;
+    nw:playedBy  nwd:acme-castings ;
+    nw:hasStatus nwd:status-blocked .
+nwd:model-NW200 a nw:PumpModel ; rdfs:label "NW200"@en .
+nwd:NW-48213 a nw:Pump ; nw:ofModel nwd:model-NW200 ; nw:colour "Blue" .

@@ -1,0 +1,80 @@
+[
+  {
+    "rule": "R1 term metadata",
+    "severity": "error",
+    "route_to": "Enterprise ontology owner",
+    "finding": "nw:SupplierRiskCategories has no definition"
+  },
+  {
+    "rule": "R1 term metadata",
+    "severity": "error",
+    "route_to": "Enterprise ontology owner",
+    "finding": "nw:about has no definition"
+  },
+  {
+    "rule": "R1 term metadata",
+    "severity": "error",
+    "route_to": "Service operations lead",
+    "finding": "nw:engineerArrivedAt has no steward"
+  },
+  {
+    "rule": "R1 term metadata",
+    "severity": "error",
+    "route_to": "Enterprise ontology owner",
+    "finding": "nw:openedOn has no definition"
+  },
+  {
+    "rule": "R1 term metadata",
+    "severity": "error",
+    "route_to": "Enterprise ontology owner",
+    "finding": "nw:ownedBy has no definition"
+  },
+  {
+    "rule": "R1 term metadata",
+    "severity": "error",
+    "route_to": "Enterprise ontology owner",
+    "finding": "nw:partOf has no definition"
+  },
+  {
+    "rule": "R1 term metadata",
+    "severity": "error",
+    "route_to": "Enterprise ontology owner",
+    "finding": "nw:playedBy has no definition"
+  },
+  {
+    "rule": "R2 core changes go through the core owner",
+    "severity": "error",
+    "route_to": "Enterprise ontology owner",
+    "finding": "Service module asserts skos:altLabel on core term nw:Customer; related change request CR-0013 is not accepted"
+  },
+  {
+    "rule": "R6 contract semantics",
+    "severity": "error",
+    "route_to": "Contract owner",
+    "finding": "fieldserv-service-agreements.odcs.yaml service_agreement.start_date maps to nw:startDate, which is not in the ontology"
+  },
+  {
+    "rule": "R5 review period",
+    "severity": "warning",
+    "route_to": "Ontology review board",
+    "finding": "CR-0013 (routine) has waited 20 working days (limit 5)"
+  },
+  {
+    "rule": "R6 contract semantics",
+    "severity": "warning",
+    "route_to": "Contract owner",
+    "finding": "fieldserv-service-agreements.odcs.yaml service_case.opened_date maps to deprecated nw:openedOn; use nw:openedAt"
+  },
+  {
+    "rule": "R7 glossary link",
+    "severity": "warning",
+    "route_to": "Service operations",
+    "finding": "Glossary term \"Case opened date\" points to deprecated nw:openedOn"
+  },
+  {
+    "rule": "R7 glossary link",
+    "severity": "info",
+    "route_to": "Sales operations",
+    "finding": "Glossary term \"Uptime guarantee\" has no ontology term (candidate from drift report?)"
+  }
+]

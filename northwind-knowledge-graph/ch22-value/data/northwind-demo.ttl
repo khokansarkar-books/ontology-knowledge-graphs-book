@@ -1,0 +1,109 @@
+# Northwind demo graph for Chapter 14: master records, roles, sites, installed base,
+# components, supply agreements, orders, service cases and agent actions.
+@prefix nw:    <https://data.northwind.example/ontology/> .
+@prefix party: <https://data.northwind.example/id/party/> .
+@prefix role:  <https://data.northwind.example/id/role/> .
+@prefix site:  <https://data.northwind.example/id/site/> .
+@prefix asset: <https://data.northwind.example/id/asset/> .
+@prefix part:  <https://data.northwind.example/id/part/> .
+@prefix ctr:   <https://data.northwind.example/id/contract/> .
+@prefix ord:   <https://data.northwind.example/id/order/> .
+@prefix case:  <https://data.northwind.example/id/case/> .
+@prefix sys:   <https://data.northwind.example/id/system/> .
+@prefix act:   <https://data.northwind.example/id/action/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------- Parties (master records from Chapter 11, plus new ones) ----------
+party:NWP-000001 a nw:Organisation ; rdfs:label "Hallstrom Industrial AB" ; nw:countryCode "SE" ; nw:legalName "Hallstrom Industrial AB" .
+party:NWP-000002 a nw:Organisation ; rdfs:label "Nordic Water Oy" ; nw:countryCode "FI" ; nw:legalName "Nordic Water Oy" .
+party:NWP-000004 a nw:Organisation ; rdfs:label "Brennwerk GmbH & Co. KG" ; nw:countryCode "DE" .
+party:NWP-000006 a nw:Organisation ; rdfs:label "Kestrel Pumps Ltd" ; nw:countryCode "GB" .
+party:NWP-000007 a nw:Organisation ; rdfs:label "Brennwerk GmbH" ; nw:countryCode "DE" ; nw:legalName "Brennwerk GmbH" .
+party:NWP-000003 a nw:Organisation ; rdfs:label "Acme Castings Ltd" ; nw:countryCode "GB" ; nw:subsidiaryOf party:NWP-000011 .
+party:NWP-000005 a nw:Organisation ; rdfs:label "Vexo Seals Aktiebolag" ; nw:countryCode "SE" .
+party:NWP-000009 a nw:Organisation ; rdfs:label "Acme Foundry Supplies Inc" ; nw:countryCode "US" .
+party:NWP-000010 a nw:Organisation ; rdfs:label "Tarnow Precision Sp. z o.o." ; nw:countryCode "PL" .
+party:NWP-000011 a nw:Organisation ; rdfs:label "Acme Holdings Ltd" ; nw:countryCode "GB" .
+party:NWP-000012 a nw:Organisation ; rdfs:label "Castwell Ltd" ; nw:countryCode "GB" ; nw:subsidiaryOf party:NWP-000011 .
+
+# Source records resolved to the same supplier master (Chapter 11)
+<https://data.northwind.example/id/org/erp-v-300210> nw:resolvedTo party:NWP-000003 .
+<https://data.northwind.example/id/org/erp-v-300877> nw:resolvedTo party:NWP-000003 .
+<https://data.northwind.example/id/org/prc-5521>     nw:resolvedTo party:NWP-000003 .
+
+# ---------- Roles ----------
+role:cust-NWP-000001 a nw:Customer ; nw:playedBy party:NWP-000001 ; nw:validFrom "2015-04-01"^^xsd:date ; nw:segment "Key account" .
+role:cust-NWP-000002 a nw:Customer ; nw:playedBy party:NWP-000002 ; nw:validFrom "2022-01-10"^^xsd:date ; nw:segment "Growth" .
+role:cust-NWP-000007 a nw:Customer ; nw:playedBy party:NWP-000007 ; nw:validFrom "2024-09-15"^^xsd:date ; nw:segment "Standard" .
+role:cust-NWP-000004 a nw:Customer ; nw:playedBy party:NWP-000004 ; nw:validFrom "2019-03-01"^^xsd:date ; nw:segment "Standard" .
+role:supp-NWP-000003 a nw:Supplier ; nw:playedBy party:NWP-000003 ; nw:validFrom "2018-01-01"^^xsd:date .
+role:supp-NWP-000005 a nw:Supplier ; nw:playedBy party:NWP-000005 ; nw:validFrom "2020-06-01"^^xsd:date .
+role:supp-NWP-000009 a nw:Supplier ; nw:playedBy party:NWP-000009 ; nw:validFrom "2017-02-01"^^xsd:date .
+role:supp-NWP-000010 a nw:Supplier ; nw:playedBy party:NWP-000010 ; nw:validFrom "2026-06-01"^^xsd:date .
+role:supp-NWP-000012 a nw:Supplier ; nw:playedBy party:NWP-000012 ; nw:validFrom "2025-01-01"^^xsd:date .
+
+# ---------- Sites and installed pumps ----------
+site:hallstrom-goteborg a nw:Location ; rdfs:label "Hallstrom, Göteborg plant" ; nw:siteOf party:NWP-000001 .
+site:hallstrom-malmo    a nw:Location ; rdfs:label "Hallstrom, Malmö plant"    ; nw:siteOf party:NWP-000001 .
+site:nordic-espoo       a nw:Location ; rdfs:label "Nordic Water, Espoo works" ; nw:siteOf party:NWP-000002 .
+site:brennwerk-essen    a nw:Location ; rdfs:label "Brennwerk, Essen"          ; nw:siteOf party:NWP-000007 .
+
+asset:NW-48213 a nw:Pump ; nw:productSeries "NW-480" ; nw:ownedBy role:cust-NWP-000001 ; nw:locatedAt site:hallstrom-goteborg .
+asset:NW-48377 a nw:Pump ; nw:productSeries "NW-480" ; nw:ownedBy role:cust-NWP-000001 ; nw:locatedAt site:hallstrom-malmo .
+asset:NW-50117 a nw:Pump ; nw:productSeries "NW-500" ; nw:ownedBy role:cust-NWP-000002 ; nw:locatedAt site:nordic-espoo .
+asset:NW-51208 a nw:Pump ; nw:productSeries "NW-510" ; nw:ownedBy role:cust-NWP-000007 ; nw:locatedAt site:brennwerk-essen .
+asset:NW-51344 a nw:Pump ; nw:productSeries "NW-510" ; nw:ownedBy role:cust-NWP-000007 ; nw:locatedAt site:brennwerk-essen .
+asset:NW-51402 a nw:Pump ; nw:productSeries "NW-480" .   # built for an open order, not yet installed
+
+# ---------- Bill of materials (parts are part numbers; partOf is transitive) ----------
+part:HSG-480  a nw:Component ; rdfs:label "Pump housing NW-480" ;   nw:partOf asset:NW-48213 , asset:NW-48377 , asset:NW-51402 .
+part:IA-2207  a nw:Component ; rdfs:label "Impeller assembly 2207" ; nw:partOf asset:NW-48213 , asset:NW-48377 , asset:NW-51402 .
+part:IA-5010  a nw:Component ; rdfs:label "Impeller assembly 5010" ; nw:partOf asset:NW-50117 .
+part:IMP-77   a nw:Component ; rdfs:label "Impeller IMP-77" ;        nw:partOf part:IA-2207 , part:IA-5010 .
+part:BLK-500  a nw:Component ; rdfs:label "Impeller blank BLK-500" ; nw:partOf part:IA-5010 .
+part:SEAL-M12 a nw:Component ; rdfs:label "Mechanical seal M12" ;    nw:partOf asset:NW-48213 , asset:NW-48377 , asset:NW-50117 , asset:NW-51208 , asset:NW-51344 , asset:NW-51402 .
+part:HSG-510  a nw:Component ; rdfs:label "Pump housing NW-510" ;   nw:partOf asset:NW-51208 , asset:NW-51344 .
+
+role:supp-NWP-000003 nw:supplies part:HSG-480 , part:IMP-77 .
+role:supp-NWP-000012 nw:supplies part:IMP-77 .
+role:supp-NWP-000005 nw:supplies part:SEAL-M12 .
+role:supp-NWP-000010 nw:supplies part:BLK-500 .
+role:supp-NWP-000009 nw:supplies part:HSG-510 .
+
+# ---------- Supply agreements ----------
+ctr:CTR-2024-017 a nw:Agreement ; rdfs:label "CTR-2024-017" ; nw:withSupplier role:supp-NWP-000003 ; nw:governsSupplyOf part:HSG-480 , part:IMP-77 ;
+    nw:sourcingRole "primary" ; nw:validFrom "2024-03-01"^^xsd:date ; nw:validTo "2027-02-28"^^xsd:date .
+ctr:CTR-2025-019 a nw:Agreement ; rdfs:label "CTR-2025-019" ; nw:withSupplier role:supp-NWP-000012 ; nw:governsSupplyOf part:IMP-77 ;
+    nw:sourcingRole "approved alternative" ; nw:validFrom "2025-01-01"^^xsd:date ; nw:validTo "2026-12-31"^^xsd:date .
+ctr:CTR-2025-042 a nw:Agreement ; rdfs:label "CTR-2025-042" ; nw:withSupplier role:supp-NWP-000005 ; nw:governsSupplyOf part:SEAL-M12 ;
+    nw:sourcingRole "primary" ; nw:validFrom "2025-01-15"^^xsd:date ; nw:validTo "2028-01-14"^^xsd:date .
+ctr:CTR-2026-008 a nw:Agreement ; rdfs:label "CTR-2026-008" ; nw:withSupplier role:supp-NWP-000010 ; nw:governsSupplyOf part:BLK-500 ;
+    nw:sourcingRole "primary" ; nw:validFrom "2026-06-01"^^xsd:date ; nw:validTo "2028-05-31"^^xsd:date .
+ctr:CTR-2023-005 a nw:Agreement ; rdfs:label "CTR-2023-005" ; nw:withSupplier role:supp-NWP-000009 ; nw:governsSupplyOf part:HSG-510 ;
+    nw:sourcingRole "primary" ; nw:validFrom "2023-07-01"^^xsd:date ; nw:validTo "2026-06-30"^^xsd:date .
+
+# ---------- Orders ----------
+ord:0000118442 a nw:Order ; nw:placedBy role:cust-NWP-000001 ; nw:contains asset:NW-48213 ; nw:orderDate "2026-10-02"^^xsd:date ; nw:orderStatus "delivered" .
+ord:0000118650 a nw:Order ; nw:placedBy role:cust-NWP-000002 ; nw:contains part:SEAL-M12 , part:IA-5010 ; nw:orderDate "2026-11-28"^^xsd:date ; nw:orderStatus "open" .
+ord:0000118790 a nw:Order ; nw:placedBy role:cust-NWP-000001 ; nw:contains asset:NW-51402 ; nw:orderDate "2026-12-15"^^xsd:date ; nw:orderStatus "open" .
+ord:0000118702 a nw:Order ; nw:placedBy role:cust-NWP-000007 ; nw:contains asset:NW-51208 ; nw:orderDate "2026-12-03"^^xsd:date ; nw:orderStatus "cancelled" .
+ord:0000117950 a nw:Order ; nw:placedBy role:cust-NWP-000007 ; nw:contains part:HSG-510 ; nw:orderDate "2026-04-11"^^xsd:date ; nw:orderStatus "delivered" .
+ord:0000098211 a nw:Order ; nw:placedBy role:cust-NWP-000004 ; nw:contains part:SEAL-M12 ; nw:orderDate "2024-08-19"^^xsd:date ; nw:orderStatus "delivered" .
+
+# ---------- Service cases ----------
+case:SC-88120 a nw:ServiceCase ; nw:about asset:NW-51208 ; nw:openedOn "2026-06-14"^^xsd:date ; rdfs:comment "Housing crack inspection" .
+case:SC-90311 a nw:ServiceCase ; nw:about asset:NW-48213 ; nw:openedOn "2026-11-05"^^xsd:date ; rdfs:comment "Seal leak at drive end" .
+case:SC-90488 a nw:ServiceCase ; nw:about asset:NW-50117 ; nw:openedOn "2026-12-02"^^xsd:date ; rdfs:comment "Vibration above threshold" .
+case:SC-90502 a nw:ServiceCase ; nw:about asset:NW-51344 ; nw:openedOn "2026-12-10"^^xsd:date ; rdfs:comment "Seal replacement, planned" .
+
+# ---------- Authority (Chapter 6) ----------
+sys:ERP a nw:SourceSystem ; rdfs:label "SAP ERP" ; nw:authoritativeFor nw:legalName , nw:vatNumber .
+sys:CRM a nw:SourceSystem ; rdfs:label "CRM" ; nw:authoritativeFor nw:segment .
+
+# ---------- Agent actions (CQ-10; developed further in Chapter 16) ----------
+act:expedite-order    a nw:ActionType ; rdfs:label "Expedite the order with the current supplier" ; nw:appliesTo nw:Order ; nw:requiresApprovalBy "Category manager" .
+act:switch-supplier   a nw:ActionType ; rdfs:label "Move the order to an approved alternative supplier" ; nw:appliesTo nw:Order ;
+                      nw:requiresApprovalBy "Head of supply chain" ; nw:precondition "An approved alternative supply agreement is in force for every affected component" .
+act:notify-customer   a nw:ActionType ; rdfs:label "Notify the customer of a revised delivery date" ; nw:appliesTo nw:Order .
+act:cancel-order      a nw:ActionType ; rdfs:label "Cancel the order" ; nw:appliesTo nw:Order ; nw:agentMayPerform false .

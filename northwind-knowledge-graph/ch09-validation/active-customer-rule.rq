@@ -1,0 +1,12 @@
+PREFIX nw:  <https://data.northwind.example/ontology/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Mark customers with an order on or after the cut-off date as active.
+# The pipeline binds ?cutoff to today's date minus 12 months.
+CONSTRUCT { ?customer nw:isActive true . }
+WHERE {
+  ?order a nw:Order ;
+         nw:placedBy  ?customer ;
+         nw:orderDate ?date .
+  FILTER (?date >= ?cutoff)
+}

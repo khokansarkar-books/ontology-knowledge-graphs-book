@@ -1,0 +1,21 @@
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX party: <https://data.northwind.example/id/party/>
+PREFIX part: <https://data.northwind.example/id/part/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# CQ-04 Which open orders contain a component single-sourced from supplier X? (X = Acme Castings)
+SELECT DISTINCT ?order ?component WHERE {
+  BIND ("2026-12-18"^^xsd:date AS ?today)
+  ?agreement nw:withSupplier/nw:playedBy party:NWP-000003 ;
+             nw:governsSupplyOf ?c ; nw:validTo ?end .
+  FILTER (?end >= ?today)
+  # single-sourced: no other agreement in force for the same component
+  FILTER NOT EXISTS {
+    ?other nw:governsSupplyOf ?c ; nw:validTo ?end2 .
+    FILTER (?other != ?agreement && ?end2 >= ?today)
+  }
+  ?o a nw:Order ; nw:orderStatus "open" ; nw:contains ?item .
+  FILTER (?item = ?c || EXISTS { ?c nw:partOf+ ?item })
+  ?c rdfs:label ?component .
+  BIND (STRAFTER(STR(?o), "/order/") AS ?order)
+}

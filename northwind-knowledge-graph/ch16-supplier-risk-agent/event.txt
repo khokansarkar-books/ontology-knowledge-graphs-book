@@ -1,0 +1,8 @@
+From: supply.planning@acmecastings.example
+To: purchasing@northwind.example
+Date: 18 December 2026
+Subject: Furnace relining - shipment delay
+
+Our No. 2 induction furnace failed inspection on 16 December and must be relined.
+Shipments of IMP-77 impellers and NW-480 pump housings will slip by about six weeks.
+We will confirm revised dates by 8 January 2027.

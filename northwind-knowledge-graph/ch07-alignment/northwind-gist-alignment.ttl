@@ -1,0 +1,15 @@
+@prefix nw:   <https://data.northwind.example/ontology/> .
+@prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://data.northwind.example/ontology/alignment/gist> a owl:Ontology ;
+    rdfs:label "Northwind to gist alignment"@en ;
+    owl:imports <https://data.northwind.example/ontology/0.1.0> ,
+                <https://w3id.org/semanticarts/ontology/gistCore> .
+
+nw:Organisation rdfs:subClassOf gist:Organization .
+nw:Person       rdfs:subClassOf gist:Person .
+nw:Agreement    rdfs:subClassOf gist:Agreement .
+nw:Contract     rdfs:subClassOf gist:Contract .
+nw:Pump         rdfs:subClassOf gist:Equipment .

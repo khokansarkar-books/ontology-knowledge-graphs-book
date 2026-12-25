@@ -1,0 +1,9 @@
+SUPPLY AGREEMENT  (Contract CTR-2024-017)
+
+Between Northwind Global AB ("Buyer") and ACME Castings Limited, Sheffield, United Kingdom ("Supplier").
+Effective date: 1 March 2024. Term: three (3) years.
+
+4.2 Exclusivity. Supplier shall be the sole source of pump housings for the NW-480 series for the duration of this Agreement.
+6.1 Pricing. Prices may be adjusted quarterly by the Supplier in line with the LME aluminium index, without a ceiling.
+11.3 Liability. Supplier's aggregate liability under this Agreement shall not exceed GBP 50,000.
+14.1 Termination. Either party may terminate for convenience on ninety (90) days' written notice.

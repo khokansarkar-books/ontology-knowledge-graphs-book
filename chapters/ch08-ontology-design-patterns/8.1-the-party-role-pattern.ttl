@@ -1,0 +1,17 @@
+# Chapter 8 — Ontology design patterns and anti-patterns — listing from Section 8.1, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+# Pattern: a role is a thing of its own, with its own dates
+nw:validFrom a owl:DatatypeProperty ; rdfs:range xsd:date .
+nw:validTo   a owl:DatatypeProperty ; rdfs:range xsd:date .
+
+# Data: one company, two roles
+nwd:hallstrom-industrial-ab a nw:Organisation ;
+    nw:legalName "Hallstrom Industrial AB" .
+
+nwd:hallstrom-as-customer a nw:Customer ;
+    nw:playedBy  nwd:hallstrom-industrial-ab ;
+    nw:validFrom "2015-04-01"^^xsd:date .
+
+nwd:hallstrom-as-supplier a nw:Supplier ;
+    nw:playedBy  nwd:hallstrom-industrial-ab ;
+    nw:validFrom "2023-09-15"^^xsd:date .

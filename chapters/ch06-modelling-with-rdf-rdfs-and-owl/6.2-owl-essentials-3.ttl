@@ -1,0 +1,6 @@
+# Chapter 6 — Modelling with RDF, RDFS and OWL — listing from Section 6.2, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+[] a owl:AllDisjointClasses ;
+   owl:members ( nw:Organisation nw:Person ) .
+
+nw:Party owl:equivalentClass [ owl:unionOf ( nw:Organisation nw:Person ) ] .

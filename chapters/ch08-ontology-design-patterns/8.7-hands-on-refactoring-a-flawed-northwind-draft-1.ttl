@@ -1,0 +1,11 @@
+# Chapter 8 — Ontology design patterns and anti-patterns — listing from Section 8.7, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+# Draft submitted by an acquired company (flawed)
+nw:ActiveCustomer  rdfs:subClassOf nw:Customer .
+nw:BlockedSupplier rdfs:subClassOf nw:Supplier .
+nw:AcmeCastings    a owl:Class ; rdfs:subClassOf nw:Supplier .
+nw:NW200PumpBlue   rdfs:subClassOf nw:Pump .
+nw:NW200PumpRed    rdfs:subClassOf nw:Pump .
+nw:customerName    a owl:DatatypeProperty ; rdfs:domain nw:Customer .
+nw:supplierName    a owl:DatatypeProperty ; rdfs:domain nw:Supplier .
+nw:tbl_ord_hdr     a owl:Class .

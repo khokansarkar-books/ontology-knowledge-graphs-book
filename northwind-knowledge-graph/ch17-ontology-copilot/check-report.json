@@ -1,0 +1,144 @@
+[
+  {
+    "iri": "nw:ServiceAgreement",
+    "kind": "Class",
+    "flags": []
+  },
+  {
+    "iri": "nw:covers",
+    "kind": "ObjectProperty",
+    "flags": []
+  },
+  {
+    "iri": "nw:Client",
+    "kind": "Class",
+    "flags": [
+      {
+        "check": "duplicate",
+        "message": "Similar to existing nw:Supplier (0.20), nw:Customer (0.19)"
+      }
+    ]
+  },
+  {
+    "iri": "nw:forClient",
+    "kind": "ObjectProperty",
+    "flags": []
+  },
+  {
+    "iri": "nw:startDate",
+    "kind": "DatatypeProperty",
+    "flags": [
+      {
+        "check": "duplicate",
+        "message": "Similar to existing nw:validTo (0.23), nw:validFrom (0.23)"
+      }
+    ]
+  },
+  {
+    "iri": "nw:ServiceTier",
+    "kind": "Class",
+    "flags": [
+      {
+        "check": "style",
+        "message": "Circular definition: repeats \"service tier\""
+      },
+      {
+        "check": "code-list",
+        "message": "3 subclasses with no properties of their own; house style uses a SKOS concept scheme"
+      },
+      {
+        "check": "alignment",
+        "message": "schema:serviceType is a property, but nw:ServiceTier is a class"
+      }
+    ]
+  },
+  {
+    "iri": "nw:BasicTier",
+    "kind": "Class",
+    "flags": []
+  },
+  {
+    "iri": "nw:PlusTier",
+    "kind": "Class",
+    "flags": []
+  },
+  {
+    "iri": "nw:PremiumTier",
+    "kind": "Class",
+    "flags": []
+  },
+  {
+    "iri": "nw:serviceTier",
+    "kind": "ObjectProperty",
+    "flags": []
+  },
+  {
+    "iri": "nw:responseTimeHours",
+    "kind": "DatatypeProperty",
+    "flags": []
+  },
+  {
+    "iri": "nw:preventiveVisitsPerYear",
+    "kind": "DatatypeProperty",
+    "flags": [
+      {
+        "check": "grounding",
+        "message": "Quote not found in DOC-care-terms: \"Care Premium includes four preventive maintenance visits per\""
+      },
+      {
+        "check": "purpose",
+        "message": "Serves no competency question"
+      }
+    ]
+  },
+  {
+    "iri": "nw:Equipment",
+    "kind": "Class",
+    "flags": [
+      {
+        "check": "duplicate",
+        "message": "Similar to existing nw:Component (0.33)"
+      }
+    ]
+  },
+  {
+    "iri": "nw:commissionedOn",
+    "kind": "DatatypeProperty",
+    "flags": []
+  },
+  {
+    "iri": "nw:warranty_end_date",
+    "kind": "DatatypeProperty",
+    "flags": [
+      {
+        "check": "style",
+        "message": "Name nw:warranty_end_date breaks the naming convention"
+      }
+    ]
+  },
+  {
+    "iri": "nw:Warranty",
+    "kind": "Class",
+    "flags": [
+      {
+        "check": "alignment",
+        "message": "schema:Warranty does not exist in the vocabulary; nearest: WarrantyScope, WarrantyPromise"
+      }
+    ]
+  },
+  {
+    "iri": "nw:openedAt",
+    "kind": "DatatypeProperty",
+    "flags": [
+      {
+        "check": "duplicate",
+        "message": "Similar to existing nw:openedOn (0.52)"
+      }
+    ]
+  },
+  {
+    "iri": "nw:engineerArrivedAt",
+    "kind": "DatatypeProperty",
+    "flags": []
+  }
+]

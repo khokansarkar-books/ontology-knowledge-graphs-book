@@ -1,0 +1,138 @@
+@prefix nw: <https://data.northwind.example/ontology/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://data.northwind.example/graph/extracted> {
+    <https://data.northwind.example/id/risk/CTR-2024-017-r1> a nw:SupplierRisk ;
+        rdfs:comment "Sole source of NW-480 pump housings for the contract term."@en ;
+        prov:wasDerivedFrom <https://data.northwind.example/id/document/CTR-2024-017> ;
+        prov:wasGeneratedBy <https://data.northwind.example/id/extraction-run/CTR-2024-017-1> ;
+        nw:affectsProductSeries "NW-480" ;
+        nw:concernsSupplier <https://data.northwind.example/id/party/NWP-000003> ;
+        nw:evidenceEnd 324 ;
+        nw:evidenceStart 216 ;
+        nw:evidenceText "Supplier shall be the sole source of pump housings for the NW-480 series for the duration of this Agreement." ;
+        nw:extractionConfidence 0.96 ;
+        nw:reviewStatus "accepted" ;
+        nw:riskCategory nw:single_source ;
+        nw:severity "high" ;
+        nw:validUntil "2027-02-28"^^xsd:date .
+
+    <https://data.northwind.example/id/risk/CTR-2024-017-r2> a nw:SupplierRisk ;
+        rdfs:comment "Quarterly price changes tied to the LME aluminium index with no ceiling."@en ;
+        prov:wasDerivedFrom <https://data.northwind.example/id/document/CTR-2024-017> ;
+        prov:wasGeneratedBy <https://data.northwind.example/id/extraction-run/CTR-2024-017-1> ;
+        nw:concernsSupplier <https://data.northwind.example/id/party/NWP-000003> ;
+        nw:evidenceEnd 443 ;
+        nw:evidenceStart 338 ;
+        nw:evidenceText "Prices may be adjusted quarterly by the Supplier in line with the LME aluminium index, without a ceiling." ;
+        nw:extractionConfidence 0.93 ;
+        nw:reviewStatus "accepted" ;
+        nw:riskCategory nw:uncapped_price_escalation ;
+        nw:severity "medium" .
+
+    <https://data.northwind.example/id/risk/CTR-2024-017-r3> a nw:SupplierRisk ;
+        rdfs:comment "Aggregate liability capped at GBP 50,000."@en ;
+        prov:wasDerivedFrom <https://data.northwind.example/id/document/CTR-2024-017> ;
+        prov:wasGeneratedBy <https://data.northwind.example/id/extraction-run/CTR-2024-017-1> ;
+        nw:concernsSupplier <https://data.northwind.example/id/party/NWP-000003> ;
+        nw:evidenceEnd 540 ;
+        nw:evidenceStart 460 ;
+        nw:evidenceText "Supplier's aggregate liability under this Agreement shall not exceed GBP 50,000." ;
+        nw:extractionConfidence 0.74 ;
+        nw:reviewStatus "review" ;
+        nw:riskCategory nw:low_liability_cap ;
+        nw:severity "medium" .
+
+    <https://data.northwind.example/id/risk/CTR-2025-042-r1> a nw:SupplierRisk ;
+        rdfs:comment "About 60% of mechanical seal demand sourced from this supplier."@en ;
+        prov:wasDerivedFrom <https://data.northwind.example/id/document/CTR-2025-042> ;
+        prov:wasGeneratedBy <https://data.northwind.example/id/extraction-run/CTR-2025-042-1> ;
+        nw:concernsSupplier <https://data.northwind.example/id/party/NWP-000005> ;
+        nw:evidenceEnd 269 ;
+        nw:evidenceStart 183 ;
+        nw:evidenceText "Buyer intends to source approximately 60% of its mechanical seal demand from Supplier." ;
+        nw:extractionConfidence 0.88 ;
+        nw:reviewStatus "accepted" ;
+        nw:riskCategory nw:supply_concentration ;
+        nw:severity "medium" ;
+        nw:validUntil "2028-01-14"^^xsd:date .
+
+    <https://data.northwind.example/id/risk/CTR-2025-042-r2> a nw:SupplierRisk ;
+        rdfs:comment "Supplier can exit on 30 days' notice."@en ;
+        prov:wasDerivedFrom <https://data.northwind.example/id/document/CTR-2025-042> ;
+        prov:wasGeneratedBy <https://data.northwind.example/id/extraction-run/CTR-2025-042-1> ;
+        nw:concernsSupplier <https://data.northwind.example/id/party/NWP-000005> ;
+        nw:evidenceEnd 492 ;
+        nw:evidenceStart 426 ;
+        nw:evidenceText "Supplier may terminate this Agreement on thirty (30) days' notice." ;
+        nw:extractionConfidence 0.95 ;
+        nw:reviewStatus "accepted" ;
+        nw:riskCategory nw:short_supplier_termination ;
+        nw:severity "high" ;
+        nw:validUntil "2028-01-14"^^xsd:date .
+
+    <https://data.northwind.example/id/risk/CTR-2026-008-r1> a nw:SupplierRisk ;
+        rdfs:comment "Only qualified source of NW-500 impeller blanks."@en ;
+        prov:wasDerivedFrom <https://data.northwind.example/id/document/CTR-2026-008> ;
+        prov:wasGeneratedBy <https://data.northwind.example/id/extraction-run/CTR-2026-008-1> ;
+        nw:affectsProductSeries "NW-500" ;
+        nw:evidenceEnd 260 ;
+        nw:evidenceStart 181 ;
+        nw:evidenceText "Supplier is the only qualified source of impeller blanks for the NW-500 series." ;
+        nw:extractionConfidence 0.97 ;
+        nw:reviewStatus "review" ;
+        nw:riskCategory nw:single_source ;
+        nw:severity "high" ;
+        nw:supplierNameAsWritten "Tarnow Precision Sp. z o.o." ;
+        nw:validUntil "2028-05-31"^^xsd:date .
+
+    <https://data.northwind.example/id/risk/EML-2026-1102-r1> a nw:SupplierRisk ;
+        rdfs:comment "Sheffield foundry at reduced capacity until end of Q1 2027; NW-480 lead times will stretch."@en ;
+        prov:wasDerivedFrom <https://data.northwind.example/id/document/EML-2026-1102> ;
+        prov:wasGeneratedBy <https://data.northwind.example/id/extraction-run/EML-2026-1102-1> ;
+        nw:affectsProductSeries "NW-480" ;
+        nw:concernsSupplier <https://data.northwind.example/id/party/NWP-000003> ;
+        nw:evidenceEnd 274 ;
+        nw:evidenceStart 177 ;
+        nw:evidenceText "their Sheffield foundry will run at reduced capacity through Q1 2027 because of a furnace rebuild" ;
+        nw:extractionConfidence 0.9 ;
+        nw:reviewStatus "accepted" ;
+        nw:riskCategory nw:capacity_constraint ;
+        nw:severity "high" ;
+        nw:validUntil "2027-03-31"^^xsd:date .
+
+    <https://data.northwind.example/id/extraction-run/CTR-2026-008-1> a prov:Activity ;
+        prov:used <https://data.northwind.example/id/document/CTR-2026-008> ;
+        nw:model "recorded-response" ;
+        nw:promptVersion "supplier-risk-prompt v1.0" .
+
+    <https://data.northwind.example/id/extraction-run/EML-2026-1102-1> a prov:Activity ;
+        prov:used <https://data.northwind.example/id/document/EML-2026-1102> ;
+        nw:model "recorded-response" ;
+        nw:promptVersion "supplier-risk-prompt v1.0" .
+
+    <https://data.northwind.example/id/document/CTR-2026-008> a nw:Document ;
+        rdfs:label "CTR-2026-008" .
+
+    <https://data.northwind.example/id/document/EML-2026-1102> a nw:Document ;
+        rdfs:label "EML-2026-1102" .
+
+    <https://data.northwind.example/id/extraction-run/CTR-2025-042-1> a prov:Activity ;
+        prov:used <https://data.northwind.example/id/document/CTR-2025-042> ;
+        nw:model "recorded-response" ;
+        nw:promptVersion "supplier-risk-prompt v1.0" .
+
+    <https://data.northwind.example/id/document/CTR-2025-042> a nw:Document ;
+        rdfs:label "CTR-2025-042" .
+
+    <https://data.northwind.example/id/extraction-run/CTR-2024-017-1> a prov:Activity ;
+        prov:used <https://data.northwind.example/id/document/CTR-2024-017> ;
+        nw:model "recorded-response" ;
+        nw:promptVersion "supplier-risk-prompt v1.0" .
+
+    <https://data.northwind.example/id/document/CTR-2024-017> a nw:Document ;
+        rdfs:label "CTR-2024-017" .
+}
+

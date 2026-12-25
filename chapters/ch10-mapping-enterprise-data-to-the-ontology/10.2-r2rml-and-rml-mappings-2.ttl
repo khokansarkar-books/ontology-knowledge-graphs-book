@@ -1,0 +1,18 @@
+# Chapter 10 — Mapping enterprise data to the ontology — listing from Section 10.2, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+map:Account a rml:TriplesMap ;
+  rml:logicalSource [
+      rml:source [ a rml:RelativePathSource ;
+                   rml:path "crm_accounts.json" ] ;
+      rml:referenceFormulation rml:JSONPath ;
+      rml:iterator "$.accounts[*]" ] ;
+  rml:subjectMap [
+      rml:template "https://data.northwind.example/id/org/crm-{id}" ;
+      rml:class nw:Organisation ;
+      rml:graph <https://data.northwind.example/graph/crm> ] ;
+  rml:predicateObjectMap [ rml:predicate rdfs:label ;
+      rml:objectMap [ rml:reference "name" ; rml:language "en" ] ] ;
+  rml:predicateObjectMap [ rml:predicate nw:accountSegment ;
+      rml:objectMap [ rml:reference "segment" ] ] ;
+  rml:predicateObjectMap [ rml:predicate nw:erpCustomerNumber ;
+      rml:objectMap [ rml:reference "erpRef" ] ] .

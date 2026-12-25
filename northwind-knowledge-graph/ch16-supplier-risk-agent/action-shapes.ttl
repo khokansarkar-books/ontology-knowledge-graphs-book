@@ -1,0 +1,74 @@
+# SHACL shapes for agent action requests (Chapter 16).
+# Structural rules apply to every request; precondition rules apply per action type.
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix nw:    <https://data.northwind.example/ontology/> .
+@prefix nws:   <https://data.northwind.example/shapes/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+
+nws: sh:declare [ sh:prefix "nw" ; sh:namespace "https://data.northwind.example/ontology/"^^xsd:anyURI ] ,
+                [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] .
+
+# ---------- Every request ----------
+nws:ActionRequestShape a sh:NodeShape ;
+    sh:targetClass nw:ActionRequest ;
+    sh:property [ sh:path nw:actionType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class nw:ActionType ;
+                  sh:message "A request names exactly one action type from the catalogue." ] ;
+    sh:property [ sh:path nw:target ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+                  sh:message "A request has exactly one target." ] ;
+    sh:property [ sh:path nw:rationale ; sh:minCount 1 ; sh:minLength 20 ;
+                  sh:message "A request states its reason in at least 20 characters." ] ;
+    sh:property [ sh:path nw:evidence ; sh:minCount 1 ; sh:nodeKind sh:IRI ;
+                  sh:message "A request cites at least one graph entity as evidence." ] .
+
+# ---------- record-supplier-risk ----------
+nws:RecordSupplierRiskShape a sh:NodeShape ;
+    sh:targetClass nw:RecordSupplierRiskRequest ;
+    sh:property [ sh:path nw:severity ; sh:minCount 1 ; sh:in ( "low" "medium" "high" ) ;
+                  sh:message "Severity is low, medium or high." ] ;
+    sh:property [ sh:path nw:riskCategory ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A risk request names one risk category." ] ;
+    sh:sparql [
+        sh:prefixes nws: ;
+        sh:message "Risk category {?cat} is not a concept in nw:SupplierRiskCategories." ;
+        sh:select """
+            SELECT $this ?cat WHERE {
+              $this nw:riskCategory ?cat .
+              FILTER NOT EXISTS { ?cat skos:inScheme nw:SupplierRiskCategories }
+            }""" ] .
+
+# ---------- switch-supplier: preconditions ----------
+nws:SwitchSupplierShape a sh:NodeShape ;
+    sh:targetClass nw:SwitchSupplierRequest ;
+    sh:property [ sh:path nw:affectedSupplier ; sh:minCount 1 ; sh:class nw:Supplier ] ;
+    sh:property [ sh:path nw:alternativeAgreement ; sh:minCount 1 ; sh:class nw:Agreement ] ;
+    sh:property [ sh:path nw:asOf ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    # Every component on the order that the affected supplier provides needs an
+    # alternative agreement, with another supplier, in force on the as-of date.
+    sh:sparql [
+        sh:prefixes nws: ;
+        sh:message "Component {?c} on this order has no alternative supply agreement in force." ;
+        sh:select """
+            SELECT $this ?c WHERE {
+              $this nw:target ?order ; nw:affectedSupplier ?s ; nw:asOf ?d .
+              ?order nw:contains ?item .
+              ?s nw:supplies ?c .
+              ?c nw:partOf* ?item .
+              FILTER NOT EXISTS {
+                ?a nw:governsSupplyOf ?c ; nw:withSupplier ?alt ;
+                   nw:validFrom ?from ; nw:validTo ?to .
+                FILTER (?alt != ?s && ?from <= ?d && ?to >= ?d)
+              }
+            }""" ] ;
+    # The chosen agreement must be with another supplier and in force.
+    sh:sparql [
+        sh:prefixes nws: ;
+        sh:message "Agreement {?a} is not an in-force agreement with a different supplier." ;
+        sh:select """
+            SELECT $this ?a WHERE {
+              $this nw:alternativeAgreement ?a ; nw:affectedSupplier ?s ; nw:asOf ?d .
+              FILTER NOT EXISTS {
+                ?a nw:withSupplier ?alt ; nw:validFrom ?from ; nw:validTo ?to .
+                FILTER (?alt != ?s && ?from <= ?d && ?to >= ?d)
+              }
+            }""" ] .

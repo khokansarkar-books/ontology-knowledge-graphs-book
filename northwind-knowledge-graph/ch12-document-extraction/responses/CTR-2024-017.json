@@ -1,0 +1,10 @@
+{"document_id": "CTR-2024-017",
+ "supplier": {"name": "ACME Castings Limited", "country": "GB", "evidence": "ACME Castings Limited, Sheffield, United Kingdom (\"Supplier\")"},
+ "risks": [
+  {"category": "single_source", "severity": "high", "description": "Sole source of NW-480 pump housings for the contract term.",
+   "evidence": "Supplier shall be the sole source of pump housings for the NW-480 series for the duration of this Agreement.", "confidence": 0.96, "product_series": "NW-480", "valid_until": "2027-02-28"},
+  {"category": "uncapped_price_escalation", "severity": "medium", "description": "Quarterly price changes tied to the LME aluminium index with no ceiling.",
+   "evidence": "Prices may be adjusted quarterly by the Supplier in line with the LME aluminium index, without a ceiling.", "confidence": 0.93, "product_series": null, "valid_until": null},
+  {"category": "low_liability_cap", "severity": "medium", "description": "Aggregate liability capped at GBP 50,000.",
+   "evidence": "Supplier's aggregate liability under this Agreement shall not exceed GBP 50,000.", "confidence": 0.74, "product_series": null, "valid_until": null}
+ ]}

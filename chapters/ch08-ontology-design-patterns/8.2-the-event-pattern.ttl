@@ -1,0 +1,15 @@
+# Chapter 8 — Ontology design patterns and anti-patterns — listing from Section 8.2, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+nw:Event        a owl:Class .
+nw:ServiceVisit a owl:Class ; rdfs:subClassOf nw:Event .
+nw:Shipment     a owl:Class ; rdfs:subClassOf nw:Event .
+nw:hasParticipant a owl:ObjectProperty ; rdfs:domain nw:Event .
+nw:occurredAt     a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+nw:atLocation     a owl:ObjectProperty ; rdfs:range nw:Location .
+nw:concerns       a owl:ObjectProperty ; rdfs:domain nw:Event .
+
+nwd:visit-2026-11-04-0193 a nw:ServiceVisit ;
+    nw:hasParticipant nwd:engineer-l-berg , nwd:hallstrom-as-customer ;
+    nw:concerns       nwd:NW-48213 ;
+    nw:atLocation     nwd:site-gothenburg-2 ;
+    nw:occurredAt     "2026-11-04T09:30:00+01:00"^^xsd:dateTime .

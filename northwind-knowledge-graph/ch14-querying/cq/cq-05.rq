@@ -1,0 +1,19 @@
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX party: <https://data.northwind.example/id/party/>
+PREFIX part: <https://data.northwind.example/id/part/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# CQ-05 Which suppliers are the same legal entity, or share a parent company?
+SELECT ?kind ?a ?b ?via WHERE {
+  {
+    ?r1 nw:resolvedTo ?m . ?r2 nw:resolvedTo ?m . FILTER (STR(?r1) < STR(?r2))
+    ?m rdfs:label ?via .
+    BIND (STRAFTER(STR(?r1), "/org/") AS ?a) BIND (STRAFTER(STR(?r2), "/org/") AS ?b)
+    BIND ("same legal entity" AS ?kind)
+  } UNION {
+    ?x nw:subsidiaryOf ?p . ?y nw:subsidiaryOf ?p . FILTER (STR(?x) < STR(?y))
+    ?x rdfs:label ?a . ?y rdfs:label ?b . ?p rdfs:label ?via .
+    FILTER EXISTS { ?rx a nw:Supplier ; nw:playedBy ?x } FILTER EXISTS { ?ry a nw:Supplier ; nw:playedBy ?y }
+    BIND ("shared parent" AS ?kind)
+  }
+}

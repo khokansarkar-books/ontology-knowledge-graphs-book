@@ -1,0 +1,12 @@
+# Illustrative query log for the exercise: one row per query, with the ontology terms it used
+date,consumer,terms
+2026-12-14,service-dashboard,nw:ServiceCase nw:openedOn nw:about
+2026-12-15,service-dashboard,nw:ServiceCase nw:openedOn nw:about
+2026-12-15,northwind-assistant,nw:ServiceAgreement nw:covers nw:serviceTier
+2026-12-16,northwind-assistant,nw:ServiceCase nw:openedAt nw:engineerArrivedAt nw:responseTimeHours
+2026-12-16,supplier-risk-agent,nw:Supplier nw:supplies nw:partOf nw:Order
+2026-12-17,warranty-report,nw:Pump nw:warrantyEndDate
+2026-12-17,service-dashboard,nw:ServiceCase nw:openedOn nw:about
+2026-12-18,fieldserv-sync,nw:ServiceCase nw:openedOn nw:openedAt
+2026-12-18,supplier-risk-agent,nw:SupplierRisk nw:riskCategory
+2026-12-19,northwind-assistant,nw:Customer nw:ServiceAgreement nw:forCustomer

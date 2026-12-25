@@ -1,0 +1,7 @@
+# Chapter 14 — Querying and serving the knowledge graph — listing from Section 14.1, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+SELECT DISTINCT ?customer WHERE {
+  ?supplierRole nw:playedBy party:NWP-000003 ; nw:supplies ?component .
+  ?component nw:partOf+ ?pump .
+  ?pump a nw:Pump ; nw:ownedBy/nw:playedBy/rdfs:label ?customer .
+}

@@ -1,0 +1,3 @@
+# Appendix B — Query cheat sheets — listing from Section B.1, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+SELECT ?c ?name WHERE { ?c a nw:Customer ; nw:name ?name }

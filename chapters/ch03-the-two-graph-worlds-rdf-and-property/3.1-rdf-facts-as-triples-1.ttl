@@ -1,0 +1,10 @@
+# Chapter 3 — The two graph worlds: RDF and property graphs — listing from Section 3.1, as printed in the book.
+@prefix nw:  <https://data.northwind.example/ontology/> .
+@prefix nwd: <https://data.northwind.example/id/> .
+
+nwd:acme-castings  a           nw:Supplier ;
+                   nw:name     "Acme Castings Ltd" ;
+                   nw:supplies nwd:IMP-77 .
+
+nwd:IMP-77         a           nw:Impeller ;
+                   nw:partNumber "IMP-77" .

@@ -1,0 +1,19 @@
+record_id,kind,source,name,country,vat,city,domain,erp_ref
+erp-0000104711,customer,ERP,Hallstrom Industrial AB,SE,SE556677889901,Göteborg,,
+erp-0000105311,customer,ERP,Hallström Industri AB,SE,SE556677889901,Malmö,,
+erp-0000104822,customer,ERP,Nordic Water Oy,FI,FI23456789,Espoo,,
+erp-0000105090,customer,ERP,Brennwerk GmbH,DE,,Essen,,
+crm-001A000001hQ2x,customer,CRM,Hallstrom Industrial,Sweden,,Gothenburg,hallstrom.example,0000104711
+crm-001A000001hQ7m,customer,CRM,Nordic Water,Finland,,Espoo,nordicwater.example,0000104822
+crm-001A000001hR3p,customer,CRM,Kestrel Pumps Ltd,United Kingdom,,Leeds,kestrelpumps.example,
+crm-001A000001hS1k,customer,CRM,Brennwerk,Germany,,Essen,brennwerk.example,
+sd-77120,customer,ServiceDesk,HALLSTROM IND. AB,SE,,Gothenburg,hallstrom.example,
+sd-77388,customer,ServiceDesk,Nordic Water Oy (Espoo plant),FI,,Espoo,nordicwater.example,
+sd-78002,customer,ServiceDesk,Brennwerk GmbH & Co. KG,DE,,Essen,brennwerk.example,
+sd-78410,customer,ServiceDesk,Nordic Waters AS,NO,,Bergen,nordicwaters.example,
+erp-v-300210,supplier,ERP,Acme Castings Ltd,GB,GB123456789,Sheffield,,
+erp-v-300877,supplier,ERP,ACME Castings Limited,GB,GB123456789,Sheffield,,
+erp-v-301005,supplier,ERP,Acme Foundry Supplies Inc,US,,Akron,,
+erp-v-300455,supplier,ERP,Vexo Seals Aktiebolag,SE,SE559900112201,Malmö,,
+prc-5521,supplier,Procurement,Acme Castings,GB,,Sheffield,acmecastings.example,
+prc-5980,supplier,Procurement,Vexo Seals AB,SE,SE559900112201,Malmo,vexoseals.example,

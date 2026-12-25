@@ -1,0 +1,10 @@
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# Bought-in components with no supply agreement in force today
+SELECT ?component ?lastAgreementEnded WHERE {
+  BIND ("2026-12-18"^^xsd:date AS ?today)
+  ?k nw:governsSupplyOf ?c . ?c rdfs:label ?component .
+  FILTER NOT EXISTS { ?k2 nw:governsSupplyOf ?c ; nw:validTo ?e2 . FILTER (?e2 >= ?today) }
+  { SELECT ?c (MAX(?e) AS ?lastAgreementEnded) WHERE { ?x nw:governsSupplyOf ?c ; nw:validTo ?e } GROUP BY ?c }
+}

@@ -1,0 +1,12 @@
+Answer: order 0000118790 for Hallstrom Industrial AB
+
+Path 1
+  supp-NWP-000003 supplies HSG-480      [core: ERP master data and PLM BOM, as of 2026-12-19]
+  HSG-480 partOf NW-51402                [core: ERP master data and PLM BOM, as of 2026-12-19]
+  0000118790 contains NW-51402           [sales: ERP sales, as of 2026-12-19]
+  0000118790 placedBy cust-NWP-000001    [sales: ERP sales, as of 2026-12-19]
+Path 2
+  supp-NWP-000003 supplies IMP-77        [core]
+  IMP-77 partOf IA-2207                  [core]
+  IA-2207 partOf NW-51402                [core]
+  ...same order and customer

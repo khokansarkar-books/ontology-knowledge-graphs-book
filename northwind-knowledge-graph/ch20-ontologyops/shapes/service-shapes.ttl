@@ -1,0 +1,15 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix nw:   <https://data.northwind.example/ontology/> .
+@prefix nws:  <https://data.northwind.example/shapes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+nws:ServiceAgreementShape a sh:NodeShape ; sh:targetClass nw:ServiceAgreement ;
+  sh:property [ sh:path nw:forCustomer ; sh:minCount 1 ; sh:maxCount 1 ; sh:class nw:Customer ] ;
+  sh:property [ sh:path nw:covers ; sh:minCount 1 ; sh:class nw:Pump ] ;
+  sh:property [ sh:path nw:serviceTier ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( nw:care-basic nw:care-plus nw:care-premium ) ] ;
+  sh:property [ sh:path nw:responseTimeHours ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
+  sh:property [ sh:path nw:validFrom ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path nw:validTo ; sh:minCount 1 ; sh:datatype xsd:date ] .
+nws:PumpWarrantyShape a sh:NodeShape ; sh:targetSubjectsOf nw:warrantyEndDate ;
+  sh:property [ sh:path nw:warrantyEndDate ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path nw:commissionedOn ; sh:maxCount 1 ; sh:datatype xsd:date ] .

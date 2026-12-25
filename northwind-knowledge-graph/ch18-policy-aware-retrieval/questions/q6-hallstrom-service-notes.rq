@@ -1,0 +1,2 @@
+# Q6 What service work is recorded on Hallstrom's pumps?
+SELECT ?case ?note WHERE { ?case nw:about ?a ; rdfs:comment ?note . ?a nw:ownedBy role:cust-NWP-000001 }

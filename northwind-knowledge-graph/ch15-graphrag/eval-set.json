@@ -1,0 +1,82 @@
+[
+ {
+  "id": "Q1",
+  "type": "multi-hop",
+  "question": "Which customers would be affected if Acme Castings stopped supplying?",
+  "gold": "Hallstrom Industrial AB and Nordic Water Oy",
+  "required": [
+   "Hallstrom",
+   "Nordic Water"
+  ]
+ },
+ {
+  "id": "Q2",
+  "type": "aggregation",
+  "question": "How many active customers do we have in Germany?",
+  "gold": "One: Brennwerk GmbH",
+  "required": [
+   "Brennwerk GmbH",
+   "rows=1"
+  ]
+ },
+ {
+  "id": "Q3",
+  "type": "multi-hop",
+  "question": "Does impeller IMP-77 have an independent backup supplier?",
+  "gold": "No. The only alternative, Castwell, shares the parent Acme Holdings with Acme, and its agreement ends 31 December 2026",
+  "required": [
+   "Castwell",
+   "Acme Holdings",
+   "2026-12-31|31 December 2026"
+  ]
+ },
+ {
+  "id": "Q4",
+  "type": "cross-source",
+  "question": "Which open orders are exposed to Acme's capacity problem?",
+  "gold": "Order 0000118790",
+  "required": [
+   "0000118790",
+   "capacity"
+  ]
+ },
+ {
+  "id": "Q5",
+  "type": "multi-hop",
+  "question": "Which service cases in the last 90 days involve a pump with the M12 seal?",
+  "gold": "SC-90311, SC-90488 and SC-90502",
+  "required": [
+   "SC-90311",
+   "SC-90488",
+   "SC-90502"
+  ]
+ },
+ {
+  "id": "Q6",
+  "type": "lookup",
+  "question": "When does the Vexo Seals contract expire?",
+  "gold": "14 January 2028",
+  "required": [
+   "2028-01-14|14 January 2028"
+  ]
+ },
+ {
+  "id": "Q7",
+  "type": "lookup",
+  "question": "What is Acme's liability cap?",
+  "gold": "GBP 50,000 (extracted from CTR-2024-017, still under review)",
+  "required": [
+   "50,000"
+  ]
+ },
+ {
+  "id": "Q8",
+  "type": "temporal",
+  "question": "Who supplies the NW-510 pump housing today?",
+  "gold": "No one: the only agreement, with Acme Foundry Supplies, ended on 30 June 2026",
+  "required": [
+   "2026-06-30|30 June 2026",
+   "ended"
+  ]
+ }
+]

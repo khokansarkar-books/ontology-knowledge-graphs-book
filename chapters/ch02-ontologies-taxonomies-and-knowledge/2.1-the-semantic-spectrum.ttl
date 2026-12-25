@@ -1,0 +1,7 @@
+# Chapter 2 — Ontologies, taxonomies and knowledge graphs explained — listing from Section 2.1, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+nw:CentrifugalPump a skos:Concept ;
+    skos:prefLabel "Centrifugal pump"@en ;
+    skos:altLabel  "CF pump"@en , "Kreiselpumpe"@de ;
+    skos:broader   nw:Pump ;
+    skos:related   nw:Impeller .

@@ -1,0 +1,13 @@
+# CQ-13 Which service cases opened under an agreement have exceeded the promised response time
+#       without an engineer on site?
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?case ?pump ?hours ?deadline WHERE {
+  ?case nw:about ?pump ; nw:openedAt ?opened .
+  FILTER NOT EXISTS { ?case nw:engineerArrivedAt ?arrived }
+  ?sa nw:covers ?pump ; nw:responseTimeHours ?hours ; nw:validFrom ?from ; nw:validTo ?to .
+  BIND (STRDT(SUBSTR(STR(?opened), 1, 10), xsd:date) AS ?openedDay)
+  FILTER (?from <= ?openedDay && ?to >= ?openedDay)
+  BIND (?opened + STRDT(CONCAT("PT", STR(?hours), "H"), xsd:dayTimeDuration) AS ?deadline)
+  FILTER (?deadline < ?now)
+} ORDER BY ?case

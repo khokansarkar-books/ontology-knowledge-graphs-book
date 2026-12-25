@@ -1,0 +1,6 @@
+# Appendix B — Query cheat sheets — listing from Section B.6, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+SELECT DISTINCT ?series WHERE {
+  nwd:component-IMP-77 nw:partOf+ ?series .
+  ?series a nw:PumpSeries .
+}

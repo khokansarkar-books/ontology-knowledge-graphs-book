@@ -1,0 +1,11 @@
+# Business questions tracked for the scorecard. before_hours: median of 3 analyst interviews (illustrative).
+# after_minutes: time from question to answer using the graph (query, agent or dashboard), measured once per question (illustrative).
+question,asked_by,asked_per_month,before_hours,after_minutes
+Which open orders are exposed to a supplier's delay?,Supply chain,12,6,2
+Which installed pumps use part IMP-77?,Service,20,3,1
+Which customers have service agreements expiring this quarter?,Sales,4,4,1
+What is Hallstrom's open order count and risk?,Account management,15,1.5,1
+Which service cases breached their response target last week?,Service,4,5,3
+Which components have a single supplier?,Procurement,2,16,5
+Which warranty claims relate to the same part batch?,Quality,6,8,10
+What does 'uptime guarantee' mean in our contracts?,Legal,3,2,1

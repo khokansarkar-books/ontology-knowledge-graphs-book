@@ -1,0 +1,15 @@
+# Chapter 8 — Ontology design patterns and anti-patterns — listing from Section 8.3, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+nw:SupplyArrangement a owl:Class .
+nw:supplier      a owl:ObjectProperty ; rdfs:domain nw:SupplyArrangement ; rdfs:range nw:Supplier .
+nw:component     a owl:ObjectProperty ; rdfs:domain nw:SupplyArrangement ; rdfs:range nw:Component .
+nw:underContract a owl:ObjectProperty ; rdfs:domain nw:SupplyArrangement ; rdfs:range nw:Contract .
+nw:leadTimeDays  a owl:DatatypeProperty ; rdfs:range xsd:integer .
+
+nwd:supply-acme-imp77 a nw:SupplyArrangement ;
+    nw:supplier      nwd:acme-as-supplier ;
+    nw:component     nwd:IMP-77 ;
+    nw:underContract nwd:C-2291 ;
+    nw:validFrom     "2024-03-01"^^xsd:date ;
+    nw:leadTimeDays  21 ;
+    prov:wasDerivedFrom nwd:erp-record-4471 .

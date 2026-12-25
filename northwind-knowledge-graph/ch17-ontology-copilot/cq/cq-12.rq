@@ -1,0 +1,7 @@
+# CQ-12 Which pumps' warranties end in the next 90 days?
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?pump ?ends WHERE {
+  ?pump nw:warrantyEndDate ?ends .
+  FILTER (?ends >= ?today && ?ends <= ?today + "P90D"^^xsd:dayTimeDuration)
+} ORDER BY ?ends

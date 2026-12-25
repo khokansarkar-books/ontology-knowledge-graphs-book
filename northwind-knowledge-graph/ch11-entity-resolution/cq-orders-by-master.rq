@@ -1,0 +1,13 @@
+PREFIX nw:   <https://data.northwind.example/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# Orders per real customer, with the CRM segment: ERP orders and CRM accounts meet at the master record
+SELECT ?master ?name (COUNT(DISTINCT ?order) AS ?orders) (SAMPLE(?seg) AS ?segment)
+WHERE {
+  ?order a nw:Order ; nw:placedBy ?role .
+  ?role  nw:playedBy ?org .
+  ?org   nw:resolvedTo ?master .
+  ?master rdfs:label ?name .
+  OPTIONAL { ?crm nw:resolvedTo ?master ; nw:accountSegment ?seg . }
+}
+GROUP BY ?master ?name
+ORDER BY ?name

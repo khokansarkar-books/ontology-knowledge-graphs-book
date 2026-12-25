@@ -1,0 +1,14 @@
+# Chapter 9 — Validation and reasoning with SHACL and OWL — listing from Section 9.1, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+nws:OrderShape a sh:NodeShape ;
+    sh:targetClass nw:Order ;
+    sh:property [
+        sh:path nw:placedBy ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class nw:Customer ;
+        sh:message "Every order must be placed by exactly one customer."@en ] ;
+    sh:property [
+        sh:path nw:contains ;
+        sh:minCount 1 ;
+        sh:class nw:Product ;
+        sh:message "An order must contain at least one product."@en ] .

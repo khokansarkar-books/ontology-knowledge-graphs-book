@@ -1,0 +1,21 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix nw:   <https://data.northwind.example/ontology/> .
+@prefix nws:  <https://data.northwind.example/shapes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+nws:ExtractedRiskShape a sh:NodeShape ;
+  sh:targetClass nw:SupplierRisk ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:class nw:Document ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:message "An extracted fact must name exactly one source document." ] ;
+  sh:property [ sh:path prov:wasGeneratedBy ; sh:minCount 1 ;
+                sh:message "An extracted fact must name the extraction run that produced it." ] ;
+  sh:property [ sh:path nw:evidenceText ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:message "An extracted fact needs a verbatim evidence quote." ] ;
+  sh:property [ sh:path nw:extractionConfidence ; sh:datatype xsd:decimal ; sh:minCount 1 ;
+                sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+  sh:property [ sh:path nw:reviewStatus ; sh:in ( "accepted" "review" "rejected-by-reviewer" ) ; sh:minCount 1 ] ;
+  sh:xone (
+    [ sh:path nw:concernsSupplier ; sh:minCount 1 ]
+    [ sh:path nw:supplierNameAsWritten ; sh:minCount 1 ]
+  ) .

@@ -1,0 +1,17 @@
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX party: <https://data.northwind.example/id/party/>
+PREFIX part: <https://data.northwind.example/id/part/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+# Cross-layer: customers and open orders exposed to accepted risks on Acme (extracted layer, Chapter 12)
+SELECT DISTINCT ?risk ?series ?customerOrOrder ?evidenceFrom WHERE {
+  ?r a nw:SupplierRisk ; nw:reviewStatus "accepted" ; nw:concernsSupplier party:NWP-000003 ;
+     nw:riskCategory ?cat ; nw:affectsProductSeries ?series ; prov:wasDerivedFrom/rdfs:label ?evidenceFrom .
+  ?pump a nw:Pump ; nw:productSeries ?series .
+  { ?pump nw:ownedBy/nw:playedBy/rdfs:label ?customerOrOrder }
+  UNION
+  { ?o nw:contains ?pump ; nw:orderStatus "open" . BIND (CONCAT("open order ", STRAFTER(STR(?o), "/order/")) AS ?customerOrOrder) }
+  BIND (STRAFTER(STR(?cat), "ontology/") AS ?risk)
+}
+ORDER BY ?risk ?customerOrOrder

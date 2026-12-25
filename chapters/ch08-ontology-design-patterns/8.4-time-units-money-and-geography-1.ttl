@@ -1,0 +1,10 @@
+# Chapter 8 — Ontology design patterns and anti-patterns — listing from Section 8.4, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+nw:MonetaryAmount a owl:Class .
+nw:amount   a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+nw:currency a owl:DatatypeProperty ; rdfs:range xsd:string .   # ISO 4217 code
+nw:contractValue a owl:ObjectProperty ; rdfs:range nw:MonetaryAmount .
+
+nwd:C-2291 nw:contractValue [ a nw:MonetaryAmount ;
+        nw:amount "184500.00"^^xsd:decimal ;
+        nw:currency "EUR" ] .

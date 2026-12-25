@@ -1,0 +1,33 @@
+records: 18  all pairs: 81  compared after blocking: 16
+  match      1.000  erp-0000104711       erp-0000105311       deterministic: same VAT number
+  match      1.000  erp-0000104711       crm-001A000001hQ2x   deterministic: CRM holds ERP number
+  match      0.997  erp-0000104711       sd-77120             probabilistic (JW 1.00)
+  review     0.530  erp-0000105311       crm-001A000001hQ2x   probabilistic (JW 1.00)
+  review     0.781  erp-0000105311       sd-77120             probabilistic (JW 1.00)
+  match      1.000  crm-001A000001hQ2x   sd-77120             probabilistic (JW 1.00)
+  match      1.000  erp-0000104822       crm-001A000001hQ7m   deterministic: CRM holds ERP number
+  match      0.997  erp-0000104822       sd-77388             probabilistic (JW 1.00)
+  match      1.000  crm-001A000001hQ7m   sd-77388             probabilistic (JW 1.00)
+  match      0.992  erp-0000105090       crm-001A000001hS1k   probabilistic (JW 1.00)
+  review     0.897  erp-0000105090       sd-78002             probabilistic (JW 1.00)
+  match      1.000  crm-001A000001hS1k   sd-78002             probabilistic (JW 1.00)
+  match      1.000  erp-v-300210         erp-v-300877         deterministic: same VAT number
+  match      0.992  erp-v-300210         prc-5521             probabilistic (JW 1.00)
+  match      0.992  erp-v-300877         prc-5521             probabilistic (JW 1.00)
+  match      1.000  erp-v-300455         prc-5980             deterministic: same VAT number
+non-matches: 0
+
+REVIEW QUEUE
+
+IDENTITY EVENTS
+
+GOLDEN RECORDS
+  NWP-000001 customer Hallstrom Industrial AB  vat=SE556677889901 domain=hallstrom.example <- erp-0000104711, crm-001A000001hQ2x, erp-0000105311, sd-77120
+  NWP-000002 customer Nordic Water Oy          vat=FI23456789 domain=nordicwater.example <- erp-0000104822, crm-001A000001hQ7m, sd-77388
+  NWP-000003 supplier Acme Castings Ltd        vat=GB123456789 domain=acmecastings.example <- erp-v-300210, erp-v-300877, prc-5521
+  NWP-000004 customer Brennwerk GmbH & Co. KG  vat=None domain=brennwerk.example <- sd-78002
+  NWP-000005 supplier Vexo Seals Aktiebolag    vat=SE559900112201 domain=vexoseals.example <- erp-v-300455, prc-5980
+  NWP-000006 customer Kestrel Pumps Ltd        vat=None domain=kestrelpumps.example <- crm-001A000001hR3p
+  NWP-000007 customer Brennwerk GmbH           vat=None domain=brennwerk.example <- crm-001A000001hS1k, erp-0000105090
+  NWP-000008 customer Nordic Waters AS         vat=None domain=nordicwaters.example <- sd-78410
+  NWP-000009 supplier Acme Foundry Supplies Inc vat=None domain=None <- erp-v-301005

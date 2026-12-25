@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+# Downloaded by vocab/get_vocab.py, not stored in the repo
+northwind-knowledge-graph/ch17-ontology-copilot/vocab/*.ttl
+# Generated when you run the exercises
+northwind-knowledge-graph/ch10-mapping/erp.db
+northwind-knowledge-graph/ch10-mapping/delta.db
+northwind-knowledge-graph/ch20-ontologyops/build/
+northwind-knowledge-graph/ch21-performance/store-*/
+northwind-knowledge-graph/ch21-performance/results.json

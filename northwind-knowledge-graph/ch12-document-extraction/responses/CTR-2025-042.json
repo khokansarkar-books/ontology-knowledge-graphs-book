@@ -1,0 +1,10 @@
+{"document_id": "CTR-2025-042",
+ "supplier": {"name": "Vexo Seals AB", "country": "SE", "evidence": "Vexo Seals AB, Malmö, Sweden"},
+ "risks": [
+  {"category": "supply_concentration", "severity": "medium", "description": "About 60% of mechanical seal demand sourced from this supplier.",
+   "evidence": "Buyer intends to source approximately 60% of its mechanical seal demand from Supplier.", "confidence": 0.88, "product_series": null, "valid_until": "2028-01-14"},
+  {"category": "short_supplier_termination", "severity": "high", "description": "Supplier can exit on 30 days' notice.",
+   "evidence": "Supplier may terminate this Agreement on thirty (30) days' notice.", "confidence": 0.95, "product_series": null, "valid_until": "2028-01-14"},
+  {"category": "change_of_control", "severity": "medium", "description": "Contract may end if the supplier is acquired.",
+   "evidence": "Buyer may terminate if the Supplier is acquired by a competitor.", "confidence": 0.81, "product_series": null, "valid_until": null}
+ ]}

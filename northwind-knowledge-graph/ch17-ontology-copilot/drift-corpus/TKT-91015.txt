@@ -1,0 +1,1 @@
+Ticket 91015. Nordic Water asks why the remote monitoring dashboard stopped showing pressure data for NW-50117. Their service agreement lapsed on 30 November; renewal quote sent for Care Plus with remote monitoring.

@@ -1,0 +1,9 @@
+# Chapter 14 — Querying and serving the knowledge graph — listing from Section 14.1, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+?agreement nw:withSupplier/nw:playedBy party:NWP-000003 ;
+           nw:governsSupplyOf ?c ; nw:validTo ?end .
+FILTER (?end >= ?today)
+FILTER NOT EXISTS {
+  ?other nw:governsSupplyOf ?c ; nw:validTo ?end2 .
+  FILTER (?other != ?agreement && ?end2 >= ?today)
+}

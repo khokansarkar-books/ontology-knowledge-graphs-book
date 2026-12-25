@@ -1,0 +1,25 @@
+# Chapter 11 — Entity resolution and master identity — listing from Section 11.3, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+@prefix party: <https://data.northwind.example/id/party/> .
+@prefix src:   <https://data.northwind.example/id/org/> .
+@prefix link:  <https://data.northwind.example/id/identity-link/> .
+
+party:NWP-000001 a nw:MasterRecord , nw:Organisation ;
+    rdfs:label "Hallstrom Industrial AB"@en ;
+    nw:countryCode "SE" ;
+    nw:vatNumber "SE556677889901" ;
+    nw:webDomain "hallstrom.example" .
+
+src:sd-77120 nw:resolvedTo party:NWP-000001 .
+
+link:sd-77120 a nw:IdentityLink ;
+    nw:sourceRecord src:sd-77120 ;
+    nw:master       party:NWP-000001 ;
+    nw:method       "probabilistic" ;
+    nw:confidence   1.0 .
+
+link:crm-001A000001hS1k a nw:IdentityLink ;
+    nw:sourceRecord src:crm-001A000001hS1k ;
+    nw:master       party:NWP-000007 ;
+    nw:method       "steward decision" ;
+    nw:decidedBy    "Anna Kowalski" .

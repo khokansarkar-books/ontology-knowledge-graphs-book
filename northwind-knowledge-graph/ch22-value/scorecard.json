@@ -1,0 +1,55 @@
+{
+  "reuse": {
+    "governed_terms": 31,
+    "terms_used": 18,
+    "terms_used_by_2plus": 7,
+    "reuse_rate": 0.39,
+    "consumers": 6,
+    "most_reused": [
+      [
+        4,
+        "ServiceCase"
+      ],
+      [
+        3,
+        "openedOn"
+      ],
+      [
+        2,
+        "serviceTier"
+      ],
+      [
+        2,
+        "responseTimeHours"
+      ],
+      [
+        2,
+        "openedAt"
+      ]
+    ]
+  },
+  "time_to_answer": {
+    "questions": 8,
+    "median_before_hours": 4.5,
+    "median_after_minutes": 1.5,
+    "hours_saved_per_month": 274.0
+  },
+  "quality": {
+    "data_entities": 63,
+    "shacl_violations": 0,
+    "entities_with_defects": 0,
+    "defects_per_100_entities": 0.0,
+    "ontology_governance_errors": 9
+  },
+  "ai_accuracy": {
+    "cases": 24,
+    "strategy_A_policy_correct": "9/24",
+    "strategy_B_policy_correct": "13/24",
+    "strategy_C_policy_correct": "24/24",
+    "leaked_rows": {
+      "A": 18,
+      "B": 11,
+      "C": 0
+    }
+  }
+}

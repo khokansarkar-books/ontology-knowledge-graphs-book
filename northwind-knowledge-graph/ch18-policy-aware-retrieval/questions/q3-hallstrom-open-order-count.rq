@@ -1,0 +1,2 @@
+# Q3 How many open orders does Hallstrom have?
+SELECT (COUNT(?o) AS ?openOrders) WHERE { ?o nw:placedBy role:cust-NWP-000001 ; nw:orderStatus "open" }

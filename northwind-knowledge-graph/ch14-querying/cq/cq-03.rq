@@ -1,0 +1,12 @@
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX party: <https://data.northwind.example/id/party/>
+PREFIX part: <https://data.northwind.example/id/part/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# CQ-03 Which customers own pumps that contain a component from supplier X? (X = Acme Castings)
+SELECT DISTINCT ?customer WHERE {
+  ?supplierRole nw:playedBy party:NWP-000003 ; nw:supplies ?component .
+  ?component nw:partOf+ ?pump .
+  ?pump a nw:Pump ; nw:ownedBy/nw:playedBy/rdfs:label ?customer .
+}
+ORDER BY ?customer

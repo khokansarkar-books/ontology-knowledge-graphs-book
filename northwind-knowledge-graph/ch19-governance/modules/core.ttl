@@ -1,0 +1,179 @@
+@prefix gov: <https://data.northwind.example/governance/> .
+@prefix mod: <https://data.northwind.example/governance/module/> .
+@prefix nw: <https://data.northwind.example/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+nw:Agreement a owl:Class ;
+    rdfs:label "agreement" ;
+    skos:altLabel "contract"@en ;
+    skos:definition "A commitment between Northwind and another party that holds for a stated validity period." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:Component a owl:Class ;
+    rdfs:label "component" ;
+    rdfs:subClassOf nw:Product ;
+    skos:definition "A product that is part of a pump or of another component." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:Location a owl:Class ;
+    rdfs:label "location" ;
+    skos:definition "A site where a party operates or where a pump is installed." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:Order a owl:Class ;
+    rdfs:label "order" ;
+    skos:definition "A request from a customer to buy products, with a status and order date." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:Organisation a owl:Class ;
+    rdfs:label "organisation" ;
+    rdfs:subClassOf nw:Party ;
+    skos:definition "A party that is a legally registered company or public body." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:Supplier a owl:Class ;
+    rdfs:label "supplier" ;
+    rdfs:subClassOf nw:Role ;
+    skos:definition "A role played by a party that supplies components or services to Northwind." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:SupplierRiskCategories a skos:ConceptScheme ;
+    rdfs:label "supplier risk categories" ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:about a owl:ObjectProperty ;
+    rdfs:label "about" ;
+    rdfs:domain nw:ServiceCase ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:openedOn a owl:DatatypeProperty ;
+    rdfs:label "opened on" ;
+    rdfs:domain nw:ServiceCase ;
+    owl:deprecated true ;
+    gov:changeRequest "CR-0012" ;
+    gov:module mod:core ;
+    gov:replacedBy nw:openedAt ;
+    gov:status "deprecated" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:ownedBy a owl:ObjectProperty ;
+    rdfs:label "owned by" ;
+    rdfs:domain nw:Pump ;
+    rdfs:range nw:Customer ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:partOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "part of" ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:playedBy a owl:ObjectProperty ;
+    rdfs:label "played by" ;
+    rdfs:domain nw:Role ;
+    rdfs:range nw:Party ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:validFrom a owl:DatatypeProperty ;
+    rdfs:label "valid from" ;
+    skos:definition "The first date on which something holds." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:validTo a owl:DatatypeProperty ;
+    rdfs:label "valid to" ;
+    skos:definition "The last date on which something holds." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:Customer a owl:Class ;
+    rdfs:label "customer" ;
+    rdfs:subClassOf nw:Role ;
+    skos:altLabel "buyer"@en ;
+    skos:definition "A role played by a party that buys products or services from Northwind." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:Pump a owl:Class ;
+    rdfs:label "pump" ;
+    rdfs:subClassOf nw:Product ;
+    skos:definition "A product that moves fluid, identified by a serial number and built to a product series." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:Party a owl:Class ;
+    rdfs:label "party" ;
+    skos:definition "A person or organisation that can enter into agreements with Northwind." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:Product a owl:Class ;
+    rdfs:label "product" ;
+    skos:definition "Something Northwind makes or sells: a pump or a component of a pump." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:ServiceCase a owl:Class ;
+    rdfs:label "service case" ;
+    skos:altLabel "ticket"@en ;
+    skos:definition "A record of a reported problem or planned work on an installed pump." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+
+nw:Role a owl:Class ;
+    rdfs:label "role" ;
+    skos:definition "A capacity in which a party relates to Northwind for a period, such as buying or supplying." ;
+    gov:changeRequest "CR-0001" ;
+    gov:module mod:core ;
+    gov:status "approved" ;
+    gov:steward "Enterprise ontology owner" .
+

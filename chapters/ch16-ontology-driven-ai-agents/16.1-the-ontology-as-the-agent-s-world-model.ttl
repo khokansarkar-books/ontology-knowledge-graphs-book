@@ -1,0 +1,12 @@
+# Chapter 16 — Ontology-driven AI agents — listing from Section 16.1, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+act:switch-supplier a nw:ActionType ;
+    rdfs:label "Move the order to an approved alternative supplier" ;
+    nw:appliesTo nw:Order ;
+    nw:requiresApprovalBy "Head of supply chain" ;
+    nw:precondition "An approved alternative supply agreement is in force for every affected component" ;
+    nw:requestClass nw:SwitchSupplierRequest .
+
+act:cancel-order a nw:ActionType ;
+    nw:appliesTo nw:Order ;
+    nw:agentMayPerform false .

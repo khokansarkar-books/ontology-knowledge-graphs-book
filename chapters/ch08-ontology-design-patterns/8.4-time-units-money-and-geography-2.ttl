@@ -1,0 +1,7 @@
+# Chapter 8 — Ontology design patterns and anti-patterns — listing from Section 8.4, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+nw:motorPower a owl:ObjectProperty ; rdfs:range qudt:QuantityValue .
+
+nwd:NW-48213 nw:motorPower [ a qudt:QuantityValue ;
+        qudt:numericValue "15.0"^^xsd:decimal ;
+        qudt:unit unit:KiloW ] .

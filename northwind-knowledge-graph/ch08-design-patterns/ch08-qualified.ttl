@@ -1,0 +1,22 @@
+@prefix nw:   <https://data.northwind.example/ontology/> .
+@prefix nwd:  <https://data.northwind.example/id/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+nw:SupplyArrangement a owl:Class .
+nw:supplier     a owl:ObjectProperty ; rdfs:domain nw:SupplyArrangement ; rdfs:range nw:Supplier .
+nw:component    a owl:ObjectProperty ; rdfs:domain nw:SupplyArrangement ; rdfs:range nw:Component .
+nw:underContract a owl:ObjectProperty ; rdfs:domain nw:SupplyArrangement ; rdfs:range nw:Contract .
+nw:leadTimeDays a owl:DatatypeProperty ; rdfs:range xsd:integer .
+
+nwd:supply-acme-imp77 a nw:SupplyArrangement ;
+    nw:supplier      nwd:acme-as-supplier ;
+    nw:component     nwd:IMP-77 ;
+    nw:underContract nwd:C-2291 ;
+    nw:validFrom     "2024-03-01"^^xsd:date ;
+    nw:leadTimeDays  21 ;
+    prov:wasDerivedFrom nwd:erp-record-4471 .

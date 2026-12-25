@@ -1,0 +1,6 @@
+# Appendix B — Query cheat sheets — listing from Section B.3, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+SELECT ?order ?customerName WHERE {
+  ?order nw:placedBy ?c .
+  ?c nw:name ?customerName .
+}

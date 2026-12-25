@@ -1,0 +1,10 @@
+{
+  "iri": "nw:ServiceAgreement",
+  "kind": "Class",
+  "label": "service agreement",
+  "definition": "An agreement under which Northwind maintains specified installed pumps for a customer over a stated period, with a stated response time.",
+  "parent": "nw:Agreement",
+  "evidence": [{"doc": "DOC-care-terms", "quote": "Northwind will maintain the Covered Equipment listed in Schedule A"}],
+  "alignments": [{"target": "gist:Contract", "relation": "skos:broadMatch"}],
+  "answers_cq": ["CQ-11"]
+}

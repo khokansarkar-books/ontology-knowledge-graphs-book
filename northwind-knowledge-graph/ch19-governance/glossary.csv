@@ -1,0 +1,8 @@
+term,definition,owner,ontology_term
+Customer,A party that buys products or services from Northwind,Sales operations,nw:Customer
+Service agreement,A Northwind Care agreement to maintain specified pumps,Service operations,nw:ServiceAgreement
+Response time,Hours from opening a service case to an engineer on site,Service operations,nw:responseTimeHours
+Case opened date,The date a service case was opened,Service operations,nw:openedOn
+Warranty end date,Last date the standard or extended warranty covers a pump,Service operations,nw:warrantyEndDate
+Supplier risk,An assessment that a supplier may fail to deliver as agreed,Purchasing,nw:SupplierRisk
+Uptime guarantee,A promise of minimum pump availability,Sales operations,

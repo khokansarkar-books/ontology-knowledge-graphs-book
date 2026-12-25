@@ -1,0 +1,12 @@
+{
+ "cq-01": [["DE","Standard","1"],["FI","Growth","1"],["SE","Key account","1"]],
+ "cq-02": [["SAP ERP"]],
+ "cq-03": [["Hallstrom Industrial AB"],["Nordic Water Oy"]],
+ "cq-04": [["0000118790","Pump housing NW-480"]],
+ "cq-05": [["same legal entity","erp-v-300210","erp-v-300877","Acme Castings Ltd"],["same legal entity","erp-v-300210","prc-5521","Acme Castings Ltd"],["same legal entity","erp-v-300877","prc-5521","Acme Castings Ltd"],["shared parent","Acme Castings Ltd","Castwell Ltd","Acme Holdings Ltd"]],
+ "cq-06": [["CTR-2025-019","Castwell Ltd","approved alternative","2026-12-31"],["CTR-2024-017","Acme Castings Ltd","primary","2027-02-28"]],
+ "cq-07": [["Impeller IMP-77","Acme Castings Ltd","Castwell Ltd","2026-12-31","Acme Holdings Ltd"]],
+ "cq-08": [["SC-90311","NW-48213","2026-11-05","Seal leak at drive end"],["SC-90488","NW-50117","2026-12-02","Vibration above threshold"],["SC-90502","NW-51344","2026-12-10","Seal replacement, planned"]],
+ "cq-09": [["Brennwerk GmbH","Brennwerk, Essen","NW-51208, NW-51344"],["Hallstrom Industrial AB","Hallstrom, Göteborg plant","NW-48213"],["Hallstrom Industrial AB","Hallstrom, Malmö plant","NW-48377"],["Nordic Water Oy","Nordic Water, Espoo works","NW-50117"]],
+ "cq-10": [["Expedite the order with the current supplier","Category manager",""],["Move the order to an approved alternative supplier","Head of supply chain","An approved alternative supply agreement is in force for every affected component"],["Notify the customer of a revised delivery date","",""]]
+}

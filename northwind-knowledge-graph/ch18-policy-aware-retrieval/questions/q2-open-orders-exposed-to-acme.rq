@@ -1,0 +1,4 @@
+# Q2 Which open orders contain parts supplied by Acme Castings, and for which customer?
+SELECT DISTINCT ?order ?customer WHERE {
+  role:supp-NWP-000003 nw:supplies ?c . ?c nw:partOf* ?item .
+  ?order nw:contains ?item ; nw:orderStatus "open" ; nw:placedBy/nw:playedBy/rdfs:label ?customer }

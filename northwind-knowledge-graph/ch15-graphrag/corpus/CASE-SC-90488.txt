@@ -1,0 +1,3 @@
+SERVICE CASE SC-90488  opened 2 December 2026
+Customer: Nordic Water Oy, Espoo works. Pump NW-50117.
+Vibration above threshold on the drive side. Bearing and alignment check scheduled.

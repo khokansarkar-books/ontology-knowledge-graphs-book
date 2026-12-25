@@ -1,0 +1,3 @@
+{"cq-11": [["asset:NW-48213", "Care Premium"], ["asset:NW-48377", "Care Premium"], ["asset:NW-51344", "Care Basic"]],
+ "cq-12": [["asset:NW-51344", "2027-01-14"], ["asset:NW-48377", "2027-02-09"]],
+ "cq-13": [["case:SC-90611", "asset:NW-48377", "8", "2026-12-18T15:30:00"]]}

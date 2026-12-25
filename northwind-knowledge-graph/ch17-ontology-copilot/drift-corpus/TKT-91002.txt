@@ -1,0 +1,1 @@
+Ticket 91002. Client Hallstrom reports high vibration on NW-48377. Remote monitoring alert raised at 06:40. Engineer dispatched; exchange unit offered if the bearing is damaged. Care Premium response time applies.

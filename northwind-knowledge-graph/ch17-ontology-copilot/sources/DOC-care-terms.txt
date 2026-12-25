@@ -1,0 +1,7 @@
+NORTHWIND CARE - SERVICE AGREEMENT TERMS (2027 edition)
+
+1. Scope. Northwind will maintain the Covered Equipment listed in Schedule A for the Client named on the order form, for the Agreement Period.
+2. Service levels. Each agreement is sold at one service tier. Care Basic: on-site response within 48 hours. Care Plus: on-site response within 24 hours and one preventive maintenance visit per year. Care Premium: on-site response within 8 hours and two preventive maintenance visits per year.
+3. Response time is measured from the time the service case is opened to the time an engineer arrives on site.
+4. Agreement Period. An agreement runs for 12 or 36 months from its start date and may be renewed.
+5. Covered Equipment means the Northwind pumps identified by serial number in Schedule A.

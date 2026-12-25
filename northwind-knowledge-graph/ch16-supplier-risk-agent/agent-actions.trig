@@ -1,0 +1,99 @@
+@prefix act: <https://data.northwind.example/id/action/> .
+@prefix agent: <https://data.northwind.example/id/agent/> .
+@prefix nw: <https://data.northwind.example/ontology/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix req: <https://data.northwind.example/id/action-request/> .
+@prefix risk: <https://data.northwind.example/id/supplier-risk/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://data.northwind.example/graph/agent-actions> {
+    req:20261218-002 a prov:Activity,
+            nw:ActionRequest,
+            nw:SwitchSupplierRequest ;
+        prov:startedAtTime "2026-12-18T09:00:00+00:00"^^xsd:dateTime ;
+        prov:wasAssociatedWith agent:supplier-risk-agent ;
+        nw:actionType act:switch-supplier ;
+        nw:affectedSupplier <https://data.northwind.example/id/role/supp-NWP-000003> ;
+        nw:alternativeAgreement <https://data.northwind.example/id/contract/CTR-2025-019> ;
+        nw:asOf "2026-12-18"^^xsd:date ;
+        nw:evidence <https://data.northwind.example/id/contract/CTR-2025-019>,
+            <https://data.northwind.example/id/part/IMP-77> ;
+        nw:rationale "Move the IMP-77 supply for this order to Castwell under the approved alternative agreement." ;
+        nw:requiresApprovalBy "Head of supply chain" ;
+        nw:status "rejected" ;
+        nw:target <https://data.northwind.example/id/order/0000118790> ;
+        nw:validationMessage "Component part:HSG-480 on this order has no alternative supply agreement in force." ;
+        nw:warning "Alternative supplier shares a parent company (Acme Holdings Ltd) with the affected supplier.",
+            "ctr:CTR-2025-019 ends on 2026-12-31 (13 days)." .
+
+    req:20261218-003 a prov:Activity,
+            nw:ActionRequest,
+            nw:ExpediteOrderRequest ;
+        prov:endedAtTime "2026-12-18T09:05:00+00:00"^^xsd:dateTime ;
+        prov:startedAtTime "2026-12-18T09:00:00+00:00"^^xsd:dateTime ;
+        prov:wasAssociatedWith agent:supplier-risk-agent ;
+        nw:actionType act:expedite-order ;
+        nw:approvedBy <https://data.northwind.example/id/person/lena-berg> ;
+        nw:asOf "2026-12-18"^^xsd:date ;
+        nw:decidedBy <https://data.northwind.example/id/person/lena-berg> ;
+        nw:decisionNote "Agreed. Ask Acme to put order 118790 first in the queue after relining." ;
+        nw:evidence <https://data.northwind.example/id/order/0000118790>,
+            <https://data.northwind.example/id/part/HSG-480> ;
+        nw:rationale "NW-480 housing has no alternative source in force; ask Acme to prioritise this order once the furnace is relined." ;
+        nw:requiresApprovalBy "Category manager" ;
+        nw:status "executed" ;
+        nw:target <https://data.northwind.example/id/order/0000118790> .
+
+    req:20261218-004 a prov:Activity,
+            nw:ActionRequest,
+            nw:SwitchSupplierRequest ;
+        prov:startedAtTime "2026-12-18T09:00:00+00:00"^^xsd:dateTime ;
+        prov:wasAssociatedWith agent:supplier-risk-agent ;
+        nw:actionType act:switch-supplier ;
+        nw:affectedSupplier <https://data.northwind.example/id/role/supp-NWP-000003> ;
+        nw:alternativeAgreement <https://data.northwind.example/id/contract/CTR-2025-019> ;
+        nw:asOf "2026-12-18"^^xsd:date ;
+        nw:decidedBy <https://data.northwind.example/id/person/tomas-holm> ;
+        nw:decisionNote "Castwell is an Acme Holdings company and its agreement ends on 31 December. Hold the switch; qualify a second impeller supplier outside the group first." ;
+        nw:evidence <https://data.northwind.example/id/contract/CTR-2025-019>,
+            <https://data.northwind.example/id/order/0000118650>,
+            <https://data.northwind.example/id/part/IMP-77> ;
+        nw:rationale "Only IMP-77 on this order comes from Acme Castings; Castwell holds an approved alternative agreement for it." ;
+        nw:requiresApprovalBy "Head of supply chain" ;
+        nw:status "declined" ;
+        nw:target <https://data.northwind.example/id/order/0000118650> ;
+        nw:warning "Alternative supplier shares a parent company (Acme Holdings Ltd) with the affected supplier.",
+            "ctr:CTR-2025-019 ends on 2026-12-31 (13 days)." .
+
+    risk:20261218-supp-NWP-000003 a nw:SupplierRisk ;
+        prov:wasGeneratedBy req:20261218-001 ;
+        nw:concernsSupplier <https://data.northwind.example/id/role/supp-NWP-000003> ;
+        nw:riskCategory nw:capacity_constraint ;
+        nw:severity "high" .
+
+    req:20261218-001 a prov:Activity,
+            nw:ActionRequest,
+            nw:RecordSupplierRiskRequest ;
+        prov:endedAtTime "2026-12-18T09:05:00+00:00"^^xsd:dateTime ;
+        prov:startedAtTime "2026-12-18T09:00:00+00:00"^^xsd:dateTime ;
+        prov:wasAssociatedWith agent:supplier-risk-agent ;
+        nw:actionType act:record-supplier-risk ;
+        nw:asOf "2026-12-18"^^xsd:date ;
+        nw:evidence <https://data.northwind.example/id/order/0000118650>,
+            <https://data.northwind.example/id/order/0000118790>,
+            <https://data.northwind.example/id/part/HSG-480>,
+            <https://data.northwind.example/id/part/IMP-77> ;
+        nw:rationale "Acme Castings reports a six-week delay on IMP-77 and NW-480 housings after a furnace failure; two open orders are exposed." ;
+        nw:riskCategory nw:capacity_constraint ;
+        nw:severity "high" ;
+        nw:status "executed" ;
+        nw:target <https://data.northwind.example/id/role/supp-NWP-000003> .
+
+    <https://data.northwind.example/id/person/tomas-holm> a prov:Person ;
+        rdfs:label "Tomas Holm" .
+
+    <https://data.northwind.example/id/person/lena-berg> a prov:Person ;
+        rdfs:label "Lena Berg" .
+}
+

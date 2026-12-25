@@ -1,0 +1,36 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix nw:  <https://data.northwind.example/ontology/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix map: <https://data.northwind.example/mappings/crm#> .
+
+map:Account a rml:TriplesMap ;
+  rml:logicalSource [
+      rml:source [ a rml:RelativePathSource ; rml:path "crm_accounts.json" ] ;
+      rml:referenceFormulation rml:JSONPath ;
+      rml:iterator "$.accounts[*]" ] ;
+  rml:subjectMap [
+      rml:template "https://data.northwind.example/id/org/crm-{id}" ;
+      rml:class nw:Organisation ;
+      rml:graph <https://data.northwind.example/graph/crm> ] ;
+  rml:predicateObjectMap [ rml:predicate rdfs:label ;
+      rml:objectMap [ rml:reference "name" ; rml:language "en" ] ] ;
+  rml:predicateObjectMap [ rml:predicate nw:accountSegment ;
+      rml:objectMap [ rml:reference "segment" ] ] ;
+  rml:predicateObjectMap [ rml:predicate nw:erpCustomerNumber ;
+      rml:objectMap [ rml:reference "erpRef" ] ] .
+
+map:Contact a rml:TriplesMap ;
+  rml:logicalSource [
+      rml:source [ a rml:RelativePathSource ; rml:path "crm_accounts.json" ] ;
+      rml:referenceFormulation rml:JSONPath ;
+      rml:iterator "$.contacts[*]" ] ;
+  rml:subjectMap [
+      rml:template "https://data.northwind.example/id/person/crm-{id}" ;
+      rml:class nw:Person ;
+      rml:graph <https://data.northwind.example/graph/crm> ] ;
+  rml:predicateObjectMap [ rml:predicate rdfs:label ;
+      rml:objectMap [ rml:reference "fullName" ] ] ;
+  rml:predicateObjectMap [ rml:predicate nw:email ;
+      rml:objectMap [ rml:reference "email" ] ] ;
+  rml:predicateObjectMap [ rml:predicate nw:contactFor ;
+      rml:objectMap [ rml:template "https://data.northwind.example/id/org/crm-{accountId}" ] ] .

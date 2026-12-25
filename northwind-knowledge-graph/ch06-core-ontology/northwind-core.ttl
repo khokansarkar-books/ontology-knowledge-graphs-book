@@ -1,0 +1,75 @@
+@prefix nw:   <https://data.northwind.example/ontology/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------- Ontology header ----------
+<https://data.northwind.example/ontology/> a owl:Ontology ;
+    rdfs:label "Northwind core ontology"@en ;
+    owl:versionIRI <https://data.northwind.example/ontology/0.1.0> ;
+    owl:versionInfo "0.1.0" .
+
+# ---------- Parties and roles ----------
+nw:Party a owl:Class ;
+    rdfs:label "Party"@en ;
+    skos:definition "A person or organisation that Northwind deals with."@en ;
+    owl:equivalentClass [ owl:unionOf ( nw:Organisation nw:Person ) ] .
+
+nw:Organisation a owl:Class ; rdfs:subClassOf nw:Party ; rdfs:label "Organisation"@en .
+nw:Person       a owl:Class ; rdfs:subClassOf nw:Party ; rdfs:label "Person"@en .
+[] a owl:AllDisjointClasses ; owl:members ( nw:Organisation nw:Person ) .
+
+nw:Role     a owl:Class ; rdfs:label "Role"@en .
+nw:Customer a owl:Class ; rdfs:subClassOf nw:Role ;
+    rdfs:label "Customer"@en ; skos:altLabel "Client"@en , "Account"@en ;
+    skos:definition "A role played by a party that has bought, or contracted to buy, Northwind products."@en .
+nw:Supplier a owl:Class ; rdfs:subClassOf nw:Role ;
+    rdfs:label "Supplier"@en ;
+    skos:definition "A role played by a party that supplies components to Northwind."@en .
+
+nw:playedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "played by"@en ; rdfs:domain nw:Role ; rdfs:range nw:Party .
+
+# ---------- Products ----------
+nw:Product   a owl:Class ; rdfs:label "Product"@en .
+nw:Pump      a owl:Class ; rdfs:subClassOf nw:Product ; rdfs:label "Pump"@en .
+nw:Component a owl:Class ; rdfs:subClassOf nw:Product ; rdfs:label "Component"@en .
+
+nw:partOf a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "part of"@en ; owl:inverseOf nw:hasPart .
+nw:hasPart a owl:ObjectProperty ; rdfs:label "has part"@en .
+nw:serialNumber a owl:DatatypeProperty ; rdfs:label "serial number"@en ;
+    rdfs:range xsd:string .
+
+nw:supplies a owl:ObjectProperty ; rdfs:label "supplies"@en ;
+    rdfs:domain nw:Supplier ; rdfs:range nw:Component .
+
+# ---------- Orders ----------
+nw:Order a owl:Class ; rdfs:label "Order"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty nw:placedBy ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass nw:Customer ] .
+nw:placedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "placed by"@en ; rdfs:domain nw:Order ; rdfs:range nw:Customer .
+nw:contains a owl:ObjectProperty ; rdfs:label "contains"@en ;
+    rdfs:domain nw:Order ; rdfs:range nw:Product .
+
+# ---------- Agreements, locations, service, sources ----------
+nw:Agreement a owl:Class ; rdfs:label "Agreement"@en .
+nw:Contract  a owl:Class ; rdfs:subClassOf nw:Agreement ; rdfs:label "Contract"@en .
+nw:governsSupplyOf a owl:ObjectProperty ; rdfs:label "governs supply of"@en ;
+    rdfs:domain nw:Contract ; rdfs:range nw:Component .
+
+nw:Location  a owl:Class ; rdfs:label "Location"@en .
+nw:locatedAt a owl:ObjectProperty ; rdfs:label "located at"@en ; rdfs:range nw:Location .
+nw:ownedBy   a owl:ObjectProperty ; rdfs:label "owned by"@en ;
+    rdfs:domain nw:Pump ; rdfs:range nw:Customer .
+
+nw:ServiceCase a owl:Class ; rdfs:label "Service case"@en .
+nw:about a owl:ObjectProperty ; rdfs:label "about"@en ; rdfs:domain nw:ServiceCase .
+
+nw:SourceSystem a owl:Class ; rdfs:label "Source system"@en .
+nw:authoritativeFor a owl:ObjectProperty ; rdfs:label "authoritative for"@en ;
+    rdfs:domain nw:SourceSystem .

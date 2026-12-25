@@ -1,0 +1,2 @@
+# Q1 What discount does Nordic Water get?
+SELECT ?rate WHERE { role:cust-NWP-000002 nw:discountRate ?rate }

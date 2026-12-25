@@ -1,0 +1,12 @@
+PREFIX nw:  <https://data.northwind.example/ontology/>
+PREFIX nwd: <https://data.northwind.example/id/>
+
+# CQ-03: Which customers own pumps that contain a component from supplier X?
+SELECT DISTINCT ?customer WHERE {
+  ?supplierRole nw:playedBy nwd:acme-castings ;
+                nw:supplies ?component .
+  ?component nw:partOf+ ?pump .
+  ?pump a nw:Pump ;
+        nw:ownedBy ?customer .
+}
+ORDER BY ?customer

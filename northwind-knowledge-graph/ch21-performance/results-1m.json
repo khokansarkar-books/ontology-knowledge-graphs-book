@@ -1,0 +1,36 @@
+[
+  {
+    "pumps": 1000000,
+    "triples": 5306508,
+    "load_s": 44.5,
+    "store_mb": 898.4,
+    "materialise_s": 9.46,
+    "closure_triples": 240260,
+    "queries": {
+      "Q1 lookup: one pump's owner": {
+        "first_ms": 3.1,
+        "median_ms": 0.11
+      },
+      "Q2 two hops: one customer's pumps and series": {
+        "first_ms": 1.76,
+        "median_ms": 0.53
+      },
+      "Q3 exposure via partOf+ (rewrite)": {
+        "first_ms": 352.62,
+        "median_ms": 339.8
+      },
+      "Q4 exposure via materialised closure": {
+        "first_ms": 331.49,
+        "median_ms": 324.52
+      },
+      "Q5 aggregate: open orders per customer, top 10": {
+        "first_ms": 371.36,
+        "median_ms": 362.55
+      }
+    },
+    "q3_equals_q4": true,
+    "exposed_customers": [
+      "\"3315\"^^<http://www.w3.org/2001/XMLSchema#integer>"
+    ]
+  }
+]

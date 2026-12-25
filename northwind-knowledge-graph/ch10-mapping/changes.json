@@ -1,0 +1,8 @@
+[
+  {"op": "u", "table": "VBAK", "key": "0000118650", "after": {"NETWR": "19450.00"}},
+  {"op": "c", "table": "VBAK", "key": "0000118790",
+   "after": {"VBELN": "0000118790", "KUNNR": "0000104711", "ERDAT": "20261215", "NETWR": "12800.00", "WAERK": "EUR"}},
+  {"op": "c", "table": "VBAP", "key": "0000118790",
+   "after": {"VBELN": "0000118790", "POSNR": "000010", "SERNR": "NW-51402"}},
+  {"op": "d", "table": "VBAK", "key": "0000118702"}
+]

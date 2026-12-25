@@ -1,0 +1,7 @@
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX party: <https://data.northwind.example/id/party/>
+PREFIX part: <https://data.northwind.example/id/part/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# CQ-02 Which source system is authoritative for a customer's legal name?
+SELECT ?system WHERE { ?s nw:authoritativeFor nw:legalName ; rdfs:label ?system . }

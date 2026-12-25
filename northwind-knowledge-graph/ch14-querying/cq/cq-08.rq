@@ -1,0 +1,14 @@
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX party: <https://data.northwind.example/id/party/>
+PREFIX part: <https://data.northwind.example/id/part/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# CQ-08 Which service cases in the last 90 days involve a pump with component Y? (Y = SEAL-M12)
+SELECT ?case ?pump ?opened ?summary WHERE {
+  BIND ("2026-12-18"^^xsd:date AS ?today)
+  ?sc a nw:ServiceCase ; nw:about ?p ; nw:openedOn ?opened ; rdfs:comment ?summary .
+  part:SEAL-M12 nw:partOf+ ?p .
+  FILTER (?opened >= "2026-09-19"^^xsd:date)   # today minus 90 days
+  BIND (STRAFTER(STR(?sc), "/case/") AS ?case) BIND (STRAFTER(STR(?p), "/asset/") AS ?pump)
+}
+ORDER BY ?opened

@@ -1,0 +1,24 @@
+@prefix nw:   <https://data.northwind.example/ontology/> .
+@prefix nwd:  <https://data.northwind.example/id/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+# Pattern: a role is a thing of its own, with its own dates
+nw:validFrom a owl:DatatypeProperty ; rdfs:range xsd:date .
+nw:validTo   a owl:DatatypeProperty ; rdfs:range xsd:date .
+
+# Data: one company, two roles
+nwd:hallstrom-industrial-ab a nw:Organisation ;
+    nw:legalName "Hallstrom Industrial AB" .
+
+nwd:hallstrom-as-customer a nw:Customer ;
+    nw:playedBy  nwd:hallstrom-industrial-ab ;
+    nw:validFrom "2015-04-01"^^xsd:date .
+
+nwd:hallstrom-as-supplier a nw:Supplier ;
+    nw:playedBy  nwd:hallstrom-industrial-ab ;
+    nw:validFrom "2023-09-15"^^xsd:date .

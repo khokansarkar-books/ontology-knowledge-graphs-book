@@ -1,0 +1,4 @@
+# Q8 Which installed pumps contain Acme Castings parts, and who owns them?
+SELECT DISTINCT ?pump ?customer WHERE {
+  role:supp-NWP-000003 nw:supplies ?c . ?c nw:partOf+ ?pump .
+  ?pump a nw:Pump ; nw:ownedBy/nw:playedBy/rdfs:label ?customer }

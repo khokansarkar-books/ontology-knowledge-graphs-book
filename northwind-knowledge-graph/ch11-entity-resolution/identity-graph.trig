@@ -1,0 +1,204 @@
+@prefix nw: <https://data.northwind.example/ontology/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://data.northwind.example/graph/identity> {
+    <https://data.northwind.example/id/identity-link/crm-001A000001hQ2x> a nw:IdentityLink ;
+        nw:confidence 1.0 ;
+        nw:master <https://data.northwind.example/id/party/NWP-000001> ;
+        nw:method "probabilistic" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/crm-001A000001hQ2x> .
+
+    <https://data.northwind.example/id/identity-link/crm-001A000001hQ7m> a nw:IdentityLink ;
+        nw:confidence 1.0 ;
+        nw:master <https://data.northwind.example/id/party/NWP-000002> ;
+        nw:method "probabilistic" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/crm-001A000001hQ7m> .
+
+    <https://data.northwind.example/id/identity-link/crm-001A000001hR3p> a nw:IdentityLink ;
+        nw:master <https://data.northwind.example/id/party/NWP-000006> ;
+        nw:method "singleton: no candidate matched" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/crm-001A000001hR3p> .
+
+    <https://data.northwind.example/id/identity-link/crm-001A000001hS1k> a nw:IdentityLink ;
+        nw:decidedBy "Anna Kowalski" ;
+        nw:master <https://data.northwind.example/id/party/NWP-000007> ;
+        nw:method "steward decision" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/crm-001A000001hS1k> .
+
+    <https://data.northwind.example/id/identity-link/erp-0000104711> a nw:IdentityLink ;
+        nw:confidence 1.0 ;
+        nw:master <https://data.northwind.example/id/party/NWP-000001> ;
+        nw:method "deterministic: CRM holds ERP number" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/erp-0000104711> .
+
+    <https://data.northwind.example/id/identity-link/erp-0000104822> a nw:IdentityLink ;
+        nw:confidence 1.0 ;
+        nw:master <https://data.northwind.example/id/party/NWP-000002> ;
+        nw:method "deterministic: CRM holds ERP number" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/erp-0000104822> .
+
+    <https://data.northwind.example/id/identity-link/erp-0000105090> a nw:IdentityLink ;
+        nw:decidedBy "Anna Kowalski" ;
+        nw:master <https://data.northwind.example/id/party/NWP-000007> ;
+        nw:method "steward decision" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/erp-0000105090> .
+
+    <https://data.northwind.example/id/identity-link/erp-0000105311> a nw:IdentityLink ;
+        nw:confidence 1.0 ;
+        nw:master <https://data.northwind.example/id/party/NWP-000001> ;
+        nw:method "deterministic: same VAT number" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/erp-0000105311> .
+
+    <https://data.northwind.example/id/identity-link/erp-v-300210> a nw:IdentityLink ;
+        nw:confidence 1.0 ;
+        nw:master <https://data.northwind.example/id/party/NWP-000003> ;
+        nw:method "deterministic: same VAT number" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/erp-v300210> .
+
+    <https://data.northwind.example/id/identity-link/erp-v-300455> a nw:IdentityLink ;
+        nw:confidence 1.0 ;
+        nw:master <https://data.northwind.example/id/party/NWP-000005> ;
+        nw:method "deterministic: same VAT number" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/erp-v300455> .
+
+    <https://data.northwind.example/id/identity-link/erp-v-300877> a nw:IdentityLink ;
+        nw:confidence 1.0 ;
+        nw:master <https://data.northwind.example/id/party/NWP-000003> ;
+        nw:method "deterministic: same VAT number" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/erp-v300877> .
+
+    <https://data.northwind.example/id/identity-link/erp-v-301005> a nw:IdentityLink ;
+        nw:master <https://data.northwind.example/id/party/NWP-000009> ;
+        nw:method "singleton: no candidate matched" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/erp-v301005> .
+
+    <https://data.northwind.example/id/identity-link/prc-5521> a nw:IdentityLink ;
+        nw:confidence 0.9918 ;
+        nw:master <https://data.northwind.example/id/party/NWP-000003> ;
+        nw:method "probabilistic" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/prc-5521> .
+
+    <https://data.northwind.example/id/identity-link/prc-5980> a nw:IdentityLink ;
+        nw:confidence 1.0 ;
+        nw:master <https://data.northwind.example/id/party/NWP-000005> ;
+        nw:method "deterministic: same VAT number" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/prc-5980> .
+
+    <https://data.northwind.example/id/identity-link/sd-77120> a nw:IdentityLink ;
+        nw:confidence 1.0 ;
+        nw:master <https://data.northwind.example/id/party/NWP-000001> ;
+        nw:method "probabilistic" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/sd-77120> .
+
+    <https://data.northwind.example/id/identity-link/sd-77388> a nw:IdentityLink ;
+        nw:confidence 1.0 ;
+        nw:master <https://data.northwind.example/id/party/NWP-000002> ;
+        nw:method "probabilistic" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/sd-77388> .
+
+    <https://data.northwind.example/id/identity-link/sd-78002> a nw:IdentityLink ;
+        nw:confidence 1.0 ;
+        nw:master <https://data.northwind.example/id/party/NWP-000004> ;
+        nw:method "probabilistic" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/sd-78002> .
+
+    <https://data.northwind.example/id/identity-link/sd-78410> a nw:IdentityLink ;
+        nw:master <https://data.northwind.example/id/party/NWP-000008> ;
+        nw:method "singleton: no candidate matched" ;
+        nw:sourceRecord <https://data.northwind.example/id/org/sd-78410> .
+
+    <https://data.northwind.example/id/org/crm-001A000001hQ2x> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000001> .
+
+    <https://data.northwind.example/id/org/crm-001A000001hQ7m> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000002> .
+
+    <https://data.northwind.example/id/org/crm-001A000001hR3p> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000006> .
+
+    <https://data.northwind.example/id/org/crm-001A000001hS1k> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000007> .
+
+    <https://data.northwind.example/id/org/erp-0000104711> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000001> .
+
+    <https://data.northwind.example/id/org/erp-0000104822> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000002> .
+
+    <https://data.northwind.example/id/org/erp-0000105090> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000007> .
+
+    <https://data.northwind.example/id/org/erp-0000105311> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000001> .
+
+    <https://data.northwind.example/id/org/erp-v300210> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000003> .
+
+    <https://data.northwind.example/id/org/erp-v300455> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000005> .
+
+    <https://data.northwind.example/id/org/erp-v300877> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000003> .
+
+    <https://data.northwind.example/id/org/erp-v301005> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000009> .
+
+    <https://data.northwind.example/id/org/prc-5521> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000003> .
+
+    <https://data.northwind.example/id/org/prc-5980> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000005> .
+
+    <https://data.northwind.example/id/org/sd-77120> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000001> .
+
+    <https://data.northwind.example/id/org/sd-77388> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000002> .
+
+    <https://data.northwind.example/id/org/sd-78002> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000004> .
+
+    <https://data.northwind.example/id/org/sd-78410> nw:resolvedTo <https://data.northwind.example/id/party/NWP-000008> .
+
+    <https://data.northwind.example/id/party/NWP-000004> a nw:MasterRecord,
+            nw:Organisation ;
+        rdfs:label "Brennwerk GmbH & Co. KG"@en ;
+        nw:countryCode "DE" ;
+        nw:webDomain "brennwerk.example" .
+
+    <https://data.northwind.example/id/party/NWP-000006> a nw:MasterRecord,
+            nw:Organisation ;
+        rdfs:label "Kestrel Pumps Ltd"@en ;
+        nw:countryCode "GB" ;
+        nw:webDomain "kestrelpumps.example" .
+
+    <https://data.northwind.example/id/party/NWP-000008> a nw:MasterRecord,
+            nw:Organisation ;
+        rdfs:label "Nordic Waters AS"@en ;
+        nw:countryCode "NO" ;
+        nw:webDomain "nordicwaters.example" .
+
+    <https://data.northwind.example/id/party/NWP-000009> a nw:MasterRecord,
+            nw:Organisation ;
+        rdfs:label "Acme Foundry Supplies Inc"@en ;
+        nw:countryCode "US" .
+
+    <https://data.northwind.example/id/party/NWP-000005> a nw:MasterRecord,
+            nw:Organisation ;
+        rdfs:label "Vexo Seals Aktiebolag"@en ;
+        nw:countryCode "SE" ;
+        nw:vatNumber "SE559900112201" ;
+        nw:webDomain "vexoseals.example" .
+
+    <https://data.northwind.example/id/party/NWP-000007> a nw:MasterRecord,
+            nw:Organisation ;
+        rdfs:label "Brennwerk GmbH"@en ;
+        nw:countryCode "DE" ;
+        nw:webDomain "brennwerk.example" .
+
+    <https://data.northwind.example/id/party/NWP-000002> a nw:MasterRecord,
+            nw:Organisation ;
+        rdfs:label "Nordic Water Oy"@en ;
+        nw:countryCode "FI" ;
+        nw:vatNumber "FI23456789" ;
+        nw:webDomain "nordicwater.example" .
+
+    <https://data.northwind.example/id/party/NWP-000003> a nw:MasterRecord,
+            nw:Organisation ;
+        rdfs:label "Acme Castings Ltd"@en ;
+        nw:countryCode "GB" ;
+        nw:vatNumber "GB123456789" ;
+        nw:webDomain "acmecastings.example" .
+
+    <https://data.northwind.example/id/party/NWP-000001> a nw:MasterRecord,
+            nw:Organisation ;
+        rdfs:label "Hallstrom Industrial AB"@en ;
+        nw:countryCode "SE" ;
+        nw:vatNumber "SE556677889901" ;
+        nw:webDomain "hallstrom.example" .
+}
+

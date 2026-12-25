@@ -1,0 +1,12 @@
+# Chapter 11 — Entity resolution and master identity — listing from Section 11.5, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+SELECT ?master ?name (COUNT(DISTINCT ?order) AS ?orders)
+       (SAMPLE(?seg) AS ?segment)
+WHERE {
+  ?order a nw:Order ; nw:placedBy ?role .
+  ?role  nw:playedBy ?org .
+  ?org   nw:resolvedTo ?master .
+  ?master rdfs:label ?name .
+  OPTIONAL { ?crm nw:resolvedTo ?master ; nw:accountSegment ?seg . }
+}
+GROUP BY ?master ?name

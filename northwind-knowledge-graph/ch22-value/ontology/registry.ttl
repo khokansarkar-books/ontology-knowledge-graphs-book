@@ -1,0 +1,7 @@
+# Module registry: who owns which part of the Northwind ontology
+@prefix gov:  <https://data.northwind.example/governance/> .
+@prefix mod:  <https://data.northwind.example/governance/module/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+mod:core    a gov:Module ; rdfs:label "Core" ;    gov:owner "Enterprise ontology owner" ; gov:file "core.ttl" ; gov:layer "core" .
+mod:service a gov:Module ; rdfs:label "Service" ; gov:owner "Service operations lead" ;   gov:file "service.ttl" ; gov:layer "domain" ; gov:imports mod:core .
+mod:supply  a gov:Module ; rdfs:label "Supply" ;  gov:owner "Head of purchasing" ;        gov:file "supply.ttl" ; gov:layer "domain" ; gov:imports mod:core .

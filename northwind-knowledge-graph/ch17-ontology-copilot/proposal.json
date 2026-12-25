@@ -1,0 +1,346 @@
+{
+  "_note": "Recorded co-pilot output: one structured response to prompt.md with the four sources, the v0.4 core slice, the CQs and the style guide. Replace with a live model call to run it for real.",
+  "model_output_version": "proposal-1",
+  "terms": [
+    {
+      "iri": "nw:ServiceAgreement",
+      "kind": "Class",
+      "label": "service agreement",
+      "definition": "An agreement under which Northwind maintains specified installed pumps for a customer over a stated period, with a stated response time.",
+      "parent": "nw:Agreement",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "Northwind will maintain the Covered Equipment listed in Schedule A"
+        }
+      ],
+      "alignments": [
+        {
+          "target": "gist:Contract",
+          "relation": "skos:broadMatch"
+        }
+      ],
+      "answers_cq": [
+        "CQ-11",
+        "CQ-13"
+      ]
+    },
+    {
+      "iri": "nw:covers",
+      "kind": "ObjectProperty",
+      "label": "covers",
+      "definition": "Links a service agreement to a pump that it obliges Northwind to maintain.",
+      "domain": "nw:ServiceAgreement",
+      "range": "nw:Pump",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "Covered Equipment means the Northwind pumps identified by serial number in Schedule A"
+        }
+      ],
+      "alignments": [],
+      "answers_cq": [
+        "CQ-11",
+        "CQ-13"
+      ]
+    },
+    {
+      "iri": "nw:Client",
+      "kind": "Class",
+      "label": "client",
+      "definition": "A role played by an organisation that holds a Northwind service agreement.",
+      "parent": "nw:Role",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "for the Client named on the order form"
+        },
+        {
+          "doc": "DDL-fieldserv",
+          "quote": "CLIENT_NO     VARCHAR(10) NOT NULL"
+        }
+      ],
+      "alignments": [],
+      "answers_cq": [
+        "CQ-11"
+      ]
+    },
+    {
+      "iri": "nw:forClient",
+      "kind": "ObjectProperty",
+      "label": "for client",
+      "definition": "Links a service agreement to the client that holds it.",
+      "domain": "nw:ServiceAgreement",
+      "range": "nw:Client",
+      "evidence": [
+        {
+          "doc": "DDL-fieldserv",
+          "quote": "CLIENT_NO     VARCHAR(10) NOT NULL"
+        }
+      ],
+      "alignments": [],
+      "answers_cq": [
+        "CQ-11"
+      ]
+    },
+    {
+      "iri": "nw:startDate",
+      "kind": "DatatypeProperty",
+      "label": "start date",
+      "definition": "The first date on which a service agreement holds.",
+      "domain": "nw:ServiceAgreement",
+      "range": "xsd:date",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "from its start date and may be renewed"
+        }
+      ],
+      "alignments": [],
+      "answers_cq": [
+        "CQ-11"
+      ]
+    },
+    {
+      "iri": "nw:ServiceTier",
+      "kind": "Class",
+      "label": "service tier",
+      "definition": "A service tier is the tier of service of an agreement.",
+      "parent": "owl:Thing",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "Each agreement is sold at one service tier"
+        }
+      ],
+      "alignments": [
+        {
+          "target": "schema:serviceType",
+          "relation": "skos:closeMatch"
+        }
+      ],
+      "answers_cq": [
+        "CQ-11"
+      ]
+    },
+    {
+      "iri": "nw:BasicTier",
+      "kind": "Class",
+      "label": "basic tier",
+      "definition": "The Care Basic level of service, with on-site response within 48 hours.",
+      "parent": "nw:ServiceTier",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "Care Basic: on-site response within 48 hours"
+        }
+      ],
+      "alignments": [],
+      "answers_cq": [
+        "CQ-11"
+      ]
+    },
+    {
+      "iri": "nw:PlusTier",
+      "kind": "Class",
+      "label": "plus tier",
+      "definition": "The Care Plus level of service, with on-site response within 24 hours.",
+      "parent": "nw:ServiceTier",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "Care Plus: on-site response within 24 hours"
+        }
+      ],
+      "alignments": [],
+      "answers_cq": [
+        "CQ-11"
+      ]
+    },
+    {
+      "iri": "nw:PremiumTier",
+      "kind": "Class",
+      "label": "premium tier",
+      "definition": "The Care Premium level of service, with on-site response within 8 hours.",
+      "parent": "nw:ServiceTier",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "Care Premium: on-site response within 8 hours"
+        }
+      ],
+      "alignments": [],
+      "answers_cq": [
+        "CQ-11"
+      ]
+    },
+    {
+      "iri": "nw:serviceTier",
+      "kind": "ObjectProperty",
+      "label": "service tier of",
+      "definition": "Links a service agreement to the level of service it was sold at.",
+      "domain": "nw:ServiceAgreement",
+      "range": "nw:ServiceTier",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "Each agreement is sold at one service tier"
+        }
+      ],
+      "alignments": [],
+      "answers_cq": [
+        "CQ-11"
+      ]
+    },
+    {
+      "iri": "nw:responseTimeHours",
+      "kind": "DatatypeProperty",
+      "label": "response time (hours)",
+      "definition": "The maximum number of hours, promised by a service agreement, from opening a service case to an engineer arriving on site.",
+      "domain": "nw:ServiceAgreement",
+      "range": "xsd:decimal",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "Response time is measured from the time the service case is opened to the time an engineer arrives on site"
+        }
+      ],
+      "alignments": [],
+      "answers_cq": [
+        "CQ-13"
+      ]
+    },
+    {
+      "iri": "nw:preventiveVisitsPerYear",
+      "kind": "DatatypeProperty",
+      "label": "preventive visits per year",
+      "definition": "The number of planned maintenance visits per year included in a service agreement.",
+      "domain": "nw:ServiceAgreement",
+      "range": "xsd:integer",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "Care Premium includes four preventive maintenance visits per year"
+        }
+      ],
+      "alignments": [],
+      "answers_cq": []
+    },
+    {
+      "iri": "nw:Equipment",
+      "kind": "Class",
+      "label": "equipment",
+      "definition": "A pump or component that is covered by a service agreement.",
+      "parent": "nw:Product",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "Covered Equipment means the Northwind pumps identified by serial number in Schedule A"
+        }
+      ],
+      "alignments": [
+        {
+          "target": "gist:Equipment",
+          "relation": "skos:exactMatch"
+        }
+      ],
+      "answers_cq": [
+        "CQ-11"
+      ]
+    },
+    {
+      "iri": "nw:commissionedOn",
+      "kind": "DatatypeProperty",
+      "label": "commissioned on",
+      "definition": "The date on which a pump was first put into operation at the owner's site.",
+      "domain": "nw:Pump",
+      "range": "xsd:date",
+      "evidence": [
+        {
+          "doc": "DOC-warranty-policy",
+          "quote": "a standard warranty of 24 months from its commissioning date"
+        }
+      ],
+      "alignments": [],
+      "answers_cq": [
+        "CQ-12"
+      ]
+    },
+    {
+      "iri": "nw:warranty_end_date",
+      "kind": "DatatypeProperty",
+      "label": "warranty end date",
+      "definition": "The last date on which the Northwind warranty covers a pump.",
+      "domain": "nw:Pump",
+      "range": "xsd:date",
+      "evidence": [
+        {
+          "doc": "DOC-warranty-policy",
+          "quote": "The warranty end date is recorded against the pump's serial number in FieldServ."
+        }
+      ],
+      "alignments": [],
+      "answers_cq": [
+        "CQ-12"
+      ]
+    },
+    {
+      "iri": "nw:Warranty",
+      "kind": "Class",
+      "label": "warranty",
+      "definition": "A commitment by Northwind to repair or replace a pump that fails within a stated period.",
+      "parent": "nw:Agreement",
+      "evidence": [
+        {
+          "doc": "DOC-warranty-policy",
+          "quote": "Every new Northwind pump carries a standard warranty of 24 months"
+        }
+      ],
+      "alignments": [
+        {
+          "target": "schema:Warranty",
+          "relation": "skos:exactMatch"
+        }
+      ],
+      "answers_cq": [
+        "CQ-12"
+      ]
+    },
+    {
+      "iri": "nw:openedAt",
+      "kind": "DatatypeProperty",
+      "label": "opened at",
+      "definition": "The date and time at which a service case was opened.",
+      "domain": "nw:ServiceCase",
+      "range": "xsd:dateTime",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "from the time the service case is opened"
+        }
+      ],
+      "alignments": [],
+      "answers_cq": [
+        "CQ-13"
+      ]
+    },
+    {
+      "iri": "nw:engineerArrivedAt",
+      "kind": "DatatypeProperty",
+      "label": "engineer arrived at",
+      "definition": "The date and time at which an engineer arrived on site for a service case.",
+      "domain": "nw:ServiceCase",
+      "range": "xsd:dateTime",
+      "evidence": [
+        {
+          "doc": "DOC-care-terms",
+          "quote": "to the time an engineer arrives on site"
+        }
+      ],
+      "alignments": [],
+      "answers_cq": [
+        "CQ-13"
+      ]
+    }
+  ]
+}

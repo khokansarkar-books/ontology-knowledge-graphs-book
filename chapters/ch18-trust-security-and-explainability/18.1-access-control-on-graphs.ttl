@@ -1,0 +1,9 @@
+# Chapter 18 — Trust, security and explainability for AI on graphs — listing from Section 18.1, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+pol:AccountManager nw:mayRead g:core ;
+  nw:mayReadRows [ nw:graph g:sales ; nw:rowsWhere """
+      { ?row nw:accountManager ?user }
+      UNION { ?row nw:placedBy ?r . ?r nw:accountManager ?user }""" ] .
+
+pol:ServiceEngineer nw:mayRead g:core , g:service ;
+  nw:masks nw:email .

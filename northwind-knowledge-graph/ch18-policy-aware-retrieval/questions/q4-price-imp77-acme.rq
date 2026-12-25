@@ -1,0 +1,2 @@
+# Q4 What do we pay Acme Castings for IMP-77?
+SELECT ?price WHERE { ?a nw:withSupplier role:supp-NWP-000003 ; nw:governsSupplyOf part:IMP-77 ; nw:unitPrice ?price }

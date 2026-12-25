@@ -1,0 +1,128 @@
+[
+ {
+  "master": "NWP-000001",
+  "kind": "customer",
+  "name": "Hallstrom Industrial AB",
+  "name_from": "ERP",
+  "vat": "SE556677889901",
+  "country": "SE",
+  "city": "Göteborg",
+  "domain": "hallstrom.example",
+  "members": [
+   "erp-0000104711",
+   "crm-001A000001hQ2x",
+   "erp-0000105311",
+   "sd-77120"
+  ]
+ },
+ {
+  "master": "NWP-000002",
+  "kind": "customer",
+  "name": "Nordic Water Oy",
+  "name_from": "ERP",
+  "vat": "FI23456789",
+  "country": "FI",
+  "city": "Espoo",
+  "domain": "nordicwater.example",
+  "members": [
+   "erp-0000104822",
+   "crm-001A000001hQ7m",
+   "sd-77388"
+  ]
+ },
+ {
+  "master": "NWP-000003",
+  "kind": "supplier",
+  "name": "Acme Castings Ltd",
+  "name_from": "ERP",
+  "vat": "GB123456789",
+  "country": "GB",
+  "city": "Sheffield",
+  "domain": "acmecastings.example",
+  "members": [
+   "erp-v-300210",
+   "erp-v-300877",
+   "prc-5521"
+  ]
+ },
+ {
+  "master": "NWP-000004",
+  "kind": "customer",
+  "name": "Brennwerk GmbH & Co. KG",
+  "name_from": "ServiceDesk",
+  "vat": null,
+  "country": "DE",
+  "city": "Essen",
+  "domain": "brennwerk.example",
+  "members": [
+   "sd-78002"
+  ]
+ },
+ {
+  "master": "NWP-000005",
+  "kind": "supplier",
+  "name": "Vexo Seals Aktiebolag",
+  "name_from": "ERP",
+  "vat": "SE559900112201",
+  "country": "SE",
+  "city": "Malmö",
+  "domain": "vexoseals.example",
+  "members": [
+   "erp-v-300455",
+   "prc-5980"
+  ]
+ },
+ {
+  "master": "NWP-000006",
+  "kind": "customer",
+  "name": "Kestrel Pumps Ltd",
+  "name_from": "CRM",
+  "vat": null,
+  "country": "GB",
+  "city": "Leeds",
+  "domain": "kestrelpumps.example",
+  "members": [
+   "crm-001A000001hR3p"
+  ]
+ },
+ {
+  "master": "NWP-000007",
+  "kind": "customer",
+  "name": "Brennwerk GmbH",
+  "name_from": "ERP",
+  "vat": null,
+  "country": "DE",
+  "city": "Essen",
+  "domain": "brennwerk.example",
+  "members": [
+   "crm-001A000001hS1k",
+   "erp-0000105090"
+  ]
+ },
+ {
+  "master": "NWP-000008",
+  "kind": "customer",
+  "name": "Nordic Waters AS",
+  "name_from": "ServiceDesk",
+  "vat": null,
+  "country": "NO",
+  "city": "Bergen",
+  "domain": "nordicwaters.example",
+  "members": [
+   "sd-78410"
+  ]
+ },
+ {
+  "master": "NWP-000009",
+  "kind": "supplier",
+  "name": "Acme Foundry Supplies Inc",
+  "name_from": "ERP",
+  "vat": null,
+  "country": "US",
+  "city": "Akron",
+  "domain": null,
+  "members": [
+   "erp-v-301005"
+  ]
+ }
+]

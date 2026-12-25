@@ -1,0 +1,6 @@
+# Appendix B — Query cheat sheets — listing from Section B.2, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+SELECT ?o ?total WHERE {
+  ?o a nw:Order ; nw:totalAmount ?total .
+  FILTER (?total > 10000)
+}

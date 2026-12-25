@@ -1,0 +1,13 @@
+# Chapter 5 — Ontology design methodology — listing from Section 5.5, as printed in the book.
+id: CQ-03
+question: Which customers own pumps that contain a component from supplier X?
+owner: Head of Supply Chain Planning
+domain: [supply-chain, service]
+priority: high
+concepts: [Customer, Pump, Component, Supplier]
+relationships: [owns, partOf, supplies]
+example:
+  input: { supplier: acme-castings }
+  expected: [hallstrom-industrial-ab, nordic-water-oy]
+test: tests/cq-03.rq
+status: modelled

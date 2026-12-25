@@ -1,0 +1,13 @@
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX party: <https://data.northwind.example/id/party/>
+PREFIX part: <https://data.northwind.example/id/part/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# CQ-09 Which installed pumps are at each customer site?
+SELECT ?customer ?site (GROUP_CONCAT(?pump; separator=", ") AS ?pumps) WHERE {
+  ?p a nw:Pump ; nw:locatedAt ?s ; nw:ownedBy/nw:playedBy/rdfs:label ?customer .
+  ?s rdfs:label ?site .
+  BIND (STRAFTER(STR(?p), "/asset/") AS ?pump)
+}
+GROUP BY ?customer ?site
+ORDER BY ?customer ?site

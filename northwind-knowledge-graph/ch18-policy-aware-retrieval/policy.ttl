@@ -1,0 +1,29 @@
+# Access policies for the Northwind assistant (Chapter 18). Policies are data: reviewed and versioned like the ontology.
+@prefix nw:   <https://data.northwind.example/ontology/> .
+@prefix pol:  <https://data.northwind.example/policy/> .
+@prefix g:    <https://data.northwind.example/graph/> .
+@prefix user: <https://data.northwind.example/id/user/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+user:anna  nw:hasRole pol:ServiceEngineer ;   rdfs:label "Anna (service engineer)" .
+user:bo    nw:hasRole pol:AccountManager ;    rdfs:label "Bo (account manager, Hallstrom)" .
+user:carla nw:hasRole pol:PurchasingAnalyst ; rdfs:label "Carla (purchasing analyst)" .
+
+# --- Service engineer: core and service data; contacts only for customers with a case assigned to her; no email
+pol:ServiceEngineer nw:mayRead g:core , g:service ;
+  nw:mayReadRows [ nw:graph g:personal ; nw:rowsWhere """
+      ?row nw:worksFor ?party . ?r nw:playedBy ?party . ?a nw:ownedBy ?r .
+      ?case nw:about ?a ; nw:assignedTo ?user .""" ] ;
+  nw:masks nw:email .
+
+# --- Account manager: core; sales, service and contacts only for the customers they manage
+pol:AccountManager nw:mayRead g:core ;
+  nw:mayReadRows [ nw:graph g:sales ; nw:rowsWhere """
+      { ?row nw:accountManager ?user } UNION { ?row nw:placedBy ?r . ?r nw:accountManager ?user }""" ] ,
+    [ nw:graph g:service ; nw:rowsWhere """
+      ?row nw:about ?a . ?a nw:ownedBy ?r . ?r nw:accountManager ?user .""" ] ,
+    [ nw:graph g:personal ; nw:rowsWhere """
+      ?row nw:worksFor ?party . ?r nw:playedBy ?party ; nw:accountManager ?user .""" ] .
+
+# --- Purchasing analyst: core, supply agreements with prices, supplier risk
+pol:PurchasingAnalyst nw:mayRead g:core , g:supply-commercial , g:risk .

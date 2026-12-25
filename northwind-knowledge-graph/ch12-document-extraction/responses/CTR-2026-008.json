@@ -1,0 +1,8 @@
+{"document_id": "CTR-2026-008",
+ "supplier": {"name": "Tarnow Precision Sp. z o.o.", "country": "PL", "evidence": "Tarnow Precision Sp. z o.o., Tarnów, Poland (Supplier)"},
+ "risks": [
+  {"category": "single_source", "severity": "high", "description": "Only qualified source of NW-500 impeller blanks.",
+   "evidence": "Supplier is the only qualified source of impeller blanks for the NW-500 series.", "confidence": 0.97, "product_series": "NW-500", "valid_until": "2028-05-31"},
+  {"category": "requalification_lead_time", "severity": "high", "description": "Nine months to qualify an alternative source.",
+   "evidence": "Requalifying an alternative source takes at least nine months.", "confidence": 0.90, "product_series": "NW-500", "valid_until": null}
+ ]}

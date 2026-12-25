@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SupplierRiskExtraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["document_id", "supplier", "risks"],
+  "properties": {
+    "document_id": {"type": "string"},
+    "supplier": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "country", "evidence"],
+      "properties": {
+        "name": {"type": "string", "description": "Supplier legal name exactly as written in the document"},
+        "country": {"type": ["string", "null"], "description": "ISO 3166-1 alpha-2 code, or null if the document does not say"},
+        "evidence": {"type": "string", "description": "Verbatim quote naming the supplier"}
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["category", "severity", "description", "evidence", "confidence"],
+        "properties": {
+          "category": {"enum": ["single_source", "supply_concentration", "uncapped_price_escalation",
+                                 "low_liability_cap", "short_supplier_termination", "change_of_control",
+                                 "capacity_constraint", "other"]},
+          "severity": {"enum": ["low", "medium", "high"]},
+          "description": {"type": "string", "maxLength": 200},
+          "evidence": {"type": "string", "description": "Verbatim quote from the document, copied exactly"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "product_series": {"type": ["string", "null"], "pattern": "^NW-[0-9]{3}$"},
+          "valid_until": {"type": ["string", "null"], "format": "date"}
+        }
+      }
+    }
+  }
+}

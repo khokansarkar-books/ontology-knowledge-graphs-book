@@ -1,0 +1,25 @@
+# Chapter 12 — Extracting knowledge from documents with LLMs — listing from Section 12.3, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+@prefix risk:  <https://data.northwind.example/id/risk/> .
+@prefix doc:   <https://data.northwind.example/id/document/> .
+@prefix run:   <https://data.northwind.example/id/extraction-run/> .
+@prefix party: <https://data.northwind.example/id/party/> .
+
+risk:CTR-2024-017-r1 a nw:SupplierRisk ;
+    nw:riskCategory nw:single_source ;
+    nw:severity "high" ;
+    nw:concernsSupplier party:NWP-000003 ;
+    nw:affectsProductSeries "NW-480" ;
+    nw:validUntil "2027-02-28"^^xsd:date ;
+    nw:evidenceText "Supplier shall be the sole source of pump housings for the NW-480 series for the duration of this Agreement." ;
+    nw:evidenceStart 216 ;
+    nw:evidenceEnd 324 ;
+    nw:extractionConfidence 0.96 ;
+    nw:reviewStatus "accepted" ;
+    prov:wasDerivedFrom doc:CTR-2024-017 ;
+    prov:wasGeneratedBy run:CTR-2024-017-1 .
+
+run:CTR-2024-017-1 a prov:Activity ;
+    prov:used doc:CTR-2024-017 ;
+    nw:model "recorded-response" ;
+    nw:promptVersion "supplier-risk-prompt v1.0" .

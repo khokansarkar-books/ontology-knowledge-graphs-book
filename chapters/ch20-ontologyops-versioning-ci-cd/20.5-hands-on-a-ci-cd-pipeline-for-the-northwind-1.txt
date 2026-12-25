@@ -1,0 +1,7 @@
+Semantic changes since v0.5.1
+  [major ] removed term         nw:openedOn
+  [policy] deprecation policy   nw:openedOn may not be removed before 0.7.0 (release is 0.6.0)
+  [minor ] added term           nw:RemoteMonitoring
+  [minor ] added term           nw:includesMonitoring
+FAIL  6 release rules: nw:openedOn may not be removed before 0.7.0 (release is 0.6.0);
+      breaking changes need an accepted breaking-lane change request for 0.6.0

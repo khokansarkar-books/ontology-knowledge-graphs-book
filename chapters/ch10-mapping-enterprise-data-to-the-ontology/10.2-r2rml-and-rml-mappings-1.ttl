@@ -1,0 +1,20 @@
+# Chapter 10 — Mapping enterprise data to the ontology — listing from Section 10.2, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+map:Order a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+      SELECT VBELN, KUNNR, NETWR, WAERK,
+             substr(ERDAT,1,4) || '-' || substr(ERDAT,5,2)
+               || '-' || substr(ERDAT,7,2) AS ODATE
+      FROM VBAK""" ] ;
+  rr:subjectMap [
+      rr:template "https://data.northwind.example/id/order/{VBELN}" ;
+      rr:class nw:Order ;
+      rr:graph <https://data.northwind.example/graph/erp> ] ;
+  rr:predicateObjectMap [ rr:predicate nw:placedBy ;
+      rr:objectMap [ rr:template
+        "https://data.northwind.example/id/customer/erp-{KUNNR}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate nw:orderDate ;
+      rr:objectMap [ rr:column "ODATE" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate nw:orderValue ;
+      rr:objectMap [ rr:template
+        "https://data.northwind.example/id/order/{VBELN}/value" ] ] .

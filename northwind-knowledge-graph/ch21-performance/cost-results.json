@@ -1,0 +1,20 @@
+{
+  "A Provisioned, 2 instances": {
+    "compute": 480.0,
+    "storage+I/O": 189.0
+  },
+  "B Serverless, 2 instances": {
+    "compute": 730.0,
+    "storage+I/O": 189.0
+  },
+  "C Serverless + nightly analytics": {
+    "compute": 730.0,
+    "storage+I/O": 189.0,
+    "analytics": 115.0
+  },
+  "D Provisioned + DR region": {
+    "compute": 480.0,
+    "storage+I/O": 189.0,
+    "DR region": 246.0
+  }
+}

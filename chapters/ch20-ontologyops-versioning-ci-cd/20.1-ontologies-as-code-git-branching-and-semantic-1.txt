@@ -1,0 +1,15 @@
+northwind-ontology/
+  VERSION                    the version being prepared, e.g. 0.6.0
+  CHANGELOG.md               human-readable release notes
+  ontology/
+    northwind.ttl            ontology header: owl:versionIRI, owl:versionInfo
+    core.ttl                 core module (Chapter 19)
+    service.ttl  supply.ttl  domain modules
+    registry.ttl             module owners
+  shapes/                    SHACL shapes
+  data/                      small sample data used by the tests
+  cq/                        competency questions and expected answers
+  governance/                change requests, decision records, glossary, data contracts, baseline
+  ci/                        pipeline, semantic diff, governance checks
+  monitoring/                freshness, quality and usage reports
+  .github/workflows/         CI configuration

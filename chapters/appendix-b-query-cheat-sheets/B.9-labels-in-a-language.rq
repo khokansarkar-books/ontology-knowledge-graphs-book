@@ -1,0 +1,6 @@
+# Appendix B — Query cheat sheets — listing from Section B.9, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+SELECT ?term ?label WHERE {
+  ?term rdfs:label ?label .
+  FILTER (lang(?label) = "de")
+}

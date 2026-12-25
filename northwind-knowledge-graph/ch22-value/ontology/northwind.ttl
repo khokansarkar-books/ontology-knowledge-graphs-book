@@ -1,0 +1,6 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://data.northwind.example/ontology/> a owl:Ontology ;
+    rdfs:label "Northwind enterprise ontology" ;
+    owl:versionIRI <https://data.northwind.example/ontology/0.6.0/> ;
+    owl:versionInfo "0.6.0" .

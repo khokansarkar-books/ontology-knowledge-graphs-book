@@ -1,0 +1,5 @@
+# Chapter 6 — Modelling with RDF, RDFS and OWL — listing from Section 6.1, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+nw:placedBy a owl:ObjectProperty ;
+    rdfs:domain nw:Order ;
+    rdfs:range  nw:Customer .

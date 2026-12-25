@@ -1,0 +1,5 @@
+  [major ] changed structure    nw:responseTimeHours no longer rdfs:range xsd:decimal
+  [major ] changed structure    nw:responseTimeHours now rdfs:range xsd:integer
+  [major ] stricter shape       new sh:minCount constraint
+FAIL  6 release rules: changes need a major release; 0.6.0 -> 0.6.1 allows minor;
+      consumer cq/cq-13.rq still uses nw:responseTimeHours; consumer ...odcs.yaml ...; consumer glossary.csv ...

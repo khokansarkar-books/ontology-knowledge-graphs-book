@@ -1,0 +1,8 @@
+# The extracted graph may LINK to master and source records but must never DESCRIBE them.
+# Any triple in graph/extracted whose subject is a master or source record is a violation.
+PREFIX nw: <https://data.northwind.example/ontology/>
+SELECT ?s ?p ?o WHERE {
+  GRAPH <https://data.northwind.example/graph/extracted> { ?s ?p ?o }
+  FILTER (STRSTARTS(STR(?s), "https://data.northwind.example/id/party/")
+       || STRSTARTS(STR(?s), "https://data.northwind.example/id/org/"))
+}

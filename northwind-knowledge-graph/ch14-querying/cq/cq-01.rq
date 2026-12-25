@@ -1,0 +1,19 @@
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX party: <https://data.northwind.example/id/party/>
+PREFIX part: <https://data.northwind.example/id/part/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# CQ-01 How many active customers do we have, by country and segment?
+# Active = a customer role in force with a non-cancelled order in the last 12 months.
+SELECT ?country ?segment (COUNT(DISTINCT ?org) AS ?activeCustomers) WHERE {
+  BIND ("2026-12-18"^^xsd:date AS ?today)
+  ?role a nw:Customer ; nw:playedBy ?org ; nw:segment ?segment .
+  ?org nw:countryCode ?country .
+  FILTER NOT EXISTS { ?role nw:validTo ?end . FILTER (?end < ?today) }
+  FILTER EXISTS {
+    ?order nw:placedBy ?role ; nw:orderDate ?d ; nw:orderStatus ?s .
+    FILTER (?s != "cancelled" && ?d >= "2025-12-18"^^xsd:date)
+  }
+}
+GROUP BY ?country ?segment
+ORDER BY ?country

@@ -1,0 +1,68 @@
+@prefix rr:  <http://www.w3.org/ns/r2rml#> .
+@prefix nw:  <https://data.northwind.example/ontology/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix map: <https://data.northwind.example/mappings/erp#> .
+
+# ---- Customers (KNA1): one organisation and one customer role per row ----
+map:CustomerOrg a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+      SELECT KUNNR, NAME1, LAND1, STCEG,
+             substr(ERDAT,1,4) || '-' || substr(ERDAT,5,2) || '-' || substr(ERDAT,7,2) AS SINCE
+      FROM KNA1""" ] ;
+  rr:subjectMap [
+      rr:template "https://data.northwind.example/id/org/erp-{KUNNR}" ;
+      rr:class nw:Organisation ;
+      rr:graph <https://data.northwind.example/graph/erp> ] ;
+  rr:predicateObjectMap [ rr:predicate rdfs:label ; rr:objectMap [ rr:column "NAME1" ; rr:language "en" ] ] ;
+  rr:predicateObjectMap [ rr:predicate nw:countryCode ; rr:objectMap [ rr:column "LAND1" ] ] ;
+  rr:predicateObjectMap [ rr:predicate nw:vatNumber ; rr:objectMap [ rr:column "STCEG" ] ] .
+
+map:CustomerRole a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+      SELECT KUNNR,
+             substr(ERDAT,1,4) || '-' || substr(ERDAT,5,2) || '-' || substr(ERDAT,7,2) AS SINCE
+      FROM KNA1""" ] ;
+  rr:subjectMap [
+      rr:template "https://data.northwind.example/id/customer/erp-{KUNNR}" ;
+      rr:class nw:Customer ;
+      rr:graph <https://data.northwind.example/graph/erp> ] ;
+  rr:predicateObjectMap [ rr:predicate nw:playedBy ;
+      rr:objectMap [ rr:template "https://data.northwind.example/id/org/erp-{KUNNR}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate nw:validFrom ;
+      rr:objectMap [ rr:column "SINCE" ; rr:datatype xsd:date ] ] .
+
+# ---- Sales orders (VBAK) with their value as a MonetaryAmount ----
+map:Order a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+      SELECT VBELN, KUNNR, NETWR, WAERK,
+             substr(ERDAT,1,4) || '-' || substr(ERDAT,5,2) || '-' || substr(ERDAT,7,2) AS ODATE
+      FROM VBAK""" ] ;
+  rr:subjectMap [
+      rr:template "https://data.northwind.example/id/order/{VBELN}" ;
+      rr:class nw:Order ;
+      rr:graph <https://data.northwind.example/graph/erp> ] ;
+  rr:predicateObjectMap [ rr:predicate nw:placedBy ;
+      rr:objectMap [ rr:template "https://data.northwind.example/id/customer/erp-{KUNNR}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate nw:orderDate ;
+      rr:objectMap [ rr:column "ODATE" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate nw:orderValue ;
+      rr:objectMap [ rr:template "https://data.northwind.example/id/order/{VBELN}/value" ] ] .
+
+map:OrderValue a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "VBAK" ] ;
+  rr:subjectMap [
+      rr:template "https://data.northwind.example/id/order/{VBELN}/value" ;
+      rr:class nw:MonetaryAmount ;
+      rr:graph <https://data.northwind.example/graph/erp> ] ;
+  rr:predicateObjectMap [ rr:predicate nw:amount ; rr:objectMap [ rr:column "NETWR" ; rr:datatype xsd:decimal ] ] ;
+  rr:predicateObjectMap [ rr:predicate nw:currency ; rr:objectMap [ rr:column "WAERK" ] ] .
+
+# ---- Order items (VBAP): the order contains a serialised pump ----
+map:OrderItem a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "VBAP" ] ;
+  rr:subjectMap [
+      rr:template "https://data.northwind.example/id/order/{VBELN}" ;
+      rr:graph <https://data.northwind.example/graph/erp> ] ;
+  rr:predicateObjectMap [ rr:predicate nw:contains ;
+      rr:objectMap [ rr:template "https://data.northwind.example/id/{SERNR}" ] ] .

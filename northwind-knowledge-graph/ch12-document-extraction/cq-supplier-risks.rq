@@ -1,0 +1,16 @@
+# Accepted supplier risks with the supplier's master data from the identity graph
+PREFIX nw:   <https://data.northwind.example/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT ?supplier ?vat ?category ?severity ?series ?doc WHERE {
+  ?risk a nw:SupplierRisk ; nw:reviewStatus "accepted" ;
+        nw:riskCategory ?cat ; nw:severity ?severity ;
+        nw:concernsSupplier ?m ; prov:wasDerivedFrom ?d .
+  ?m rdfs:label ?supplier .
+  OPTIONAL { ?m nw:vatNumber ?vat }
+  OPTIONAL { ?risk nw:affectsProductSeries ?series }
+  ?d rdfs:label ?doc .
+  BIND (STRAFTER(STR(?cat), "ontology/") AS ?category)
+  BIND (IF(?severity = "high", 1, IF(?severity = "medium", 2, 3)) AS ?rank)
+}
+ORDER BY ?supplier ?rank

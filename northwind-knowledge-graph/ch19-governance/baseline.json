@@ -1,0 +1,50 @@
+[
+  {
+    "rule": "R1 term metadata",
+    "severity": "error",
+    "route_to": "Enterprise ontology owner",
+    "finding": "nw:SupplierRiskCategories has no definition",
+    "owner": "Enterprise ontology owner",
+    "clear_by": "2027-03-31"
+  },
+  {
+    "rule": "R1 term metadata",
+    "severity": "error",
+    "route_to": "Enterprise ontology owner",
+    "finding": "nw:about has no definition",
+    "owner": "Enterprise ontology owner",
+    "clear_by": "2027-03-31"
+  },
+  {
+    "rule": "R1 term metadata",
+    "severity": "error",
+    "route_to": "Enterprise ontology owner",
+    "finding": "nw:openedOn has no definition",
+    "owner": "Enterprise ontology owner",
+    "clear_by": "2027-03-31"
+  },
+  {
+    "rule": "R1 term metadata",
+    "severity": "error",
+    "route_to": "Enterprise ontology owner",
+    "finding": "nw:ownedBy has no definition",
+    "owner": "Enterprise ontology owner",
+    "clear_by": "2027-03-31"
+  },
+  {
+    "rule": "R1 term metadata",
+    "severity": "error",
+    "route_to": "Enterprise ontology owner",
+    "finding": "nw:partOf has no definition",
+    "owner": "Enterprise ontology owner",
+    "clear_by": "2027-03-31"
+  },
+  {
+    "rule": "R1 term metadata",
+    "severity": "error",
+    "route_to": "Enterprise ontology owner",
+    "finding": "nw:playedBy has no definition",
+    "owner": "Enterprise ontology owner",
+    "clear_by": "2027-03-31"
+  }
+]

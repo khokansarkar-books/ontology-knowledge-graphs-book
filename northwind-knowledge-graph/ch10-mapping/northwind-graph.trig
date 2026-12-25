@@ -1,0 +1,115 @@
+@prefix ns1: <https://data.northwind.example/ontology/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://data.northwind.example/graph/crm> {
+    <https://data.northwind.example/id/org/crm-001A000001hR3p> a ns1:Organisation ;
+        rdfs:label "Kestrel Pumps Ltd"@en ;
+        ns1:accountSegment "Prospect" .
+
+    <https://data.northwind.example/id/person/crm-003A00004kL1> a ns1:Person ;
+        rdfs:label "Ingrid Berg" ;
+        ns1:contactFor <https://data.northwind.example/id/org/crm-001A000001hQ2x> ;
+        ns1:email "ingrid.berg@hallstrom.example" .
+
+    <https://data.northwind.example/id/person/crm-003A00004kM9> a ns1:Person ;
+        rdfs:label "Mikko Laine" ;
+        ns1:contactFor <https://data.northwind.example/id/org/crm-001A000001hQ7m> ;
+        ns1:email "mikko.laine@nordicwater.example" .
+
+    <https://data.northwind.example/id/person/crm-003A00004kN2> a ns1:Person ;
+        rdfs:label "Aino Virtanen" ;
+        ns1:contactFor <https://data.northwind.example/id/org/crm-001A000001hQ7m> ;
+        ns1:email "aino.virtanen@nordicwater.example" .
+
+    <https://data.northwind.example/id/org/crm-001A000001hQ2x> a ns1:Organisation ;
+        rdfs:label "Hallstrom Industrial"@en ;
+        ns1:accountSegment "Key account" ;
+        ns1:erpCustomerNumber "0000104711" .
+
+    <https://data.northwind.example/id/org/crm-001A000001hQ7m> a ns1:Organisation ;
+        rdfs:label "Nordic Water"@en ;
+        ns1:accountSegment "Growth" ;
+        ns1:erpCustomerNumber "0000104822" .
+}
+
+<https://data.northwind.example/graph/erp> {
+    <https://data.northwind.example/id/order/0000118442> a ns1:Order ;
+        ns1:contains <https://data.northwind.example/id/NW-48213> ;
+        ns1:orderDate "2026-10-02"^^xsd:date ;
+        ns1:orderValue <https://data.northwind.example/id/order/0000118442/value> ;
+        ns1:placedBy <https://data.northwind.example/id/customer/erp-0000104711> .
+
+    <https://data.northwind.example/id/order/0000118650> a ns1:Order ;
+        ns1:contains <https://data.northwind.example/id/NW-50117> ;
+        ns1:orderDate "2026-11-28"^^xsd:date ;
+        ns1:orderValue <https://data.northwind.example/id/order/0000118650/value> ;
+        ns1:placedBy <https://data.northwind.example/id/customer/erp-0000104822> .
+
+    <https://data.northwind.example/id/order/0000118702> a ns1:Order ;
+        ns1:contains <https://data.northwind.example/id/NW-51208> ;
+        ns1:orderDate "2026-12-03"^^xsd:date ;
+        ns1:orderValue <https://data.northwind.example/id/order/0000118702/value> ;
+        ns1:placedBy <https://data.northwind.example/id/customer/erp-0000105090> .
+
+    <https://data.northwind.example/id/order/0000118733> a ns1:Order ;
+        ns1:contains <https://data.northwind.example/id/NW-51344> ;
+        ns1:orderDate "2026-12-10"^^xsd:date ;
+        ns1:orderValue <https://data.northwind.example/id/order/0000118733/value> ;
+        ns1:placedBy <https://data.northwind.example/id/customer/erp-0000109999> .
+
+    <https://data.northwind.example/id/NW-48213> a ns1:Pump ;
+        ns1:serialNumber "NW-48213" .
+
+    <https://data.northwind.example/id/NW-50117> a ns1:Pump ;
+        ns1:serialNumber "NW-50117" .
+
+    <https://data.northwind.example/id/NW-51208> a ns1:Pump ;
+        ns1:serialNumber "NW-51208" .
+
+    <https://data.northwind.example/id/NW-51344> a ns1:Pump ;
+        ns1:serialNumber "NW-51344" .
+
+    <https://data.northwind.example/id/customer/erp-0000104711> a ns1:Customer ;
+        ns1:playedBy <https://data.northwind.example/id/org/erp-0000104711> ;
+        ns1:validFrom "2015-04-01"^^xsd:date .
+
+    <https://data.northwind.example/id/customer/erp-0000104822> a ns1:Customer ;
+        ns1:playedBy <https://data.northwind.example/id/org/erp-0000104822> ;
+        ns1:validFrom "2022-01-10"^^xsd:date .
+
+    <https://data.northwind.example/id/customer/erp-0000105090> a ns1:Customer ;
+        ns1:playedBy <https://data.northwind.example/id/org/erp-0000105090> ;
+        ns1:validFrom "2024-09-15"^^xsd:date .
+
+    <https://data.northwind.example/id/order/0000118442/value> a ns1:MonetaryAmount ;
+        ns1:amount 42150.00 ;
+        ns1:currency "EUR" .
+
+    <https://data.northwind.example/id/order/0000118650/value> a ns1:MonetaryAmount ;
+        ns1:amount 18900.50 ;
+        ns1:currency "EUR" .
+
+    <https://data.northwind.example/id/order/0000118702/value> a ns1:MonetaryAmount ;
+        ns1:amount 7300.00 ;
+        ns1:currency "EUR" .
+
+    <https://data.northwind.example/id/order/0000118733/value> a ns1:MonetaryAmount ;
+        ns1:amount 2450.00 ;
+        ns1:currency "SEK" .
+
+    <https://data.northwind.example/id/org/erp-0000104711> a ns1:Organisation ;
+        rdfs:label "Hallstrom Industrial AB"@en ;
+        ns1:countryCode "SE" ;
+        ns1:vatNumber "SE556677889901" .
+
+    <https://data.northwind.example/id/org/erp-0000104822> a ns1:Organisation ;
+        rdfs:label "Nordic Water Oy"@en ;
+        ns1:countryCode "FI" ;
+        ns1:vatNumber "FI23456789" .
+
+    <https://data.northwind.example/id/org/erp-0000105090> a ns1:Organisation ;
+        rdfs:label "Brennwerk GmbH"@en ;
+        ns1:countryCode "DE" .
+}
+

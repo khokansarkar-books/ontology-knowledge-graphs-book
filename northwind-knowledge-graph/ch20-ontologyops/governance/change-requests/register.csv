@@ -1,0 +1,6 @@
+id,title,type,module,status,raised,decided,owner,lane
+CR-0009,Supplier risk categories as a SKOS scheme,domain,supply,accepted,2026-10-01,2026-10-09,Head of purchasing,significant
+CR-0010,Supplier risk assessment class,domain,supply,accepted,2026-12-10,2026-12-16,Head of purchasing,routine
+CR-0012,Service agreements and warranties (v0.5),domain,service,accepted,2026-12-02,2026-12-18,Service operations lead,significant
+CR-0013,"Add ""client"" as alternative label for nw:Customer",core,core,accepted,2026-11-20,2026-12-19,Enterprise ontology owner,routine
+CR-0014,Remote monitoring in service agreements (0.6.0),domain,service,accepted,2026-12-19,2026-12-19,Service operations lead,routine

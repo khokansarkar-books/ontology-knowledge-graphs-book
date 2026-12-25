@@ -1,0 +1,8 @@
+# Appendix B — Query cheat sheets — listing from Section B.10, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+CONSTRUCT { ?c nw:exposedTo ?supplier }
+WHERE {
+  ?supplier nw:supplies ?part .
+  ?part nw:partOf+ ?series .
+  ?o nw:contains ?series ; nw:placedBy ?c .
+}

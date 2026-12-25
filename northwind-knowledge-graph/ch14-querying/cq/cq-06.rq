@@ -1,0 +1,11 @@
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX party: <https://data.northwind.example/id/party/>
+PREFIX part: <https://data.northwind.example/id/part/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# CQ-06 Which contracts govern the supply of component Y, and when do they expire? (Y = IMP-77)
+SELECT ?contract ?supplier ?sourcingRole ?expires WHERE {
+  ?k nw:governsSupplyOf part:IMP-77 ; rdfs:label ?contract ; nw:sourcingRole ?sourcingRole ;
+     nw:validTo ?expires ; nw:withSupplier/nw:playedBy/rdfs:label ?supplier .
+}
+ORDER BY ?expires

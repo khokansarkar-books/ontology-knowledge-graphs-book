@@ -1,0 +1,18 @@
+# Chapter 8 — Ontology design patterns and anti-patterns — listing from Section 8.7, as printed in the book.
+# Fragment: prefixes are declared in Appendix A.1 or earlier in the section.
+# Refactored
+nw:legalName a owl:DatatypeProperty ; rdfs:domain nw:Party .
+nw:Status    a owl:Class .
+nw:hasStatus a owl:ObjectProperty ; rdfs:range nw:Status .
+nwd:status-blocked a nw:Status ; rdfs:label "Blocked"@en .
+nw:PumpModel a owl:Class .
+nw:ofModel   a owl:ObjectProperty ; rdfs:domain nw:Pump ; rdfs:range nw:PumpModel .
+nw:colour    a owl:DatatypeProperty ; rdfs:domain nw:Pump .
+
+# Data that used to be classes
+nwd:acme-castings a nw:Organisation ; nw:legalName "Acme Castings Ltd" .
+nwd:acme-as-supplier a nw:Supplier ;
+    nw:playedBy  nwd:acme-castings ;
+    nw:hasStatus nwd:status-blocked .
+nwd:model-NW200 a nw:PumpModel ; rdfs:label "NW200"@en .
+nwd:NW-48213 a nw:Pump ; nw:ofModel nwd:model-NW200 ; nw:colour "Blue" .

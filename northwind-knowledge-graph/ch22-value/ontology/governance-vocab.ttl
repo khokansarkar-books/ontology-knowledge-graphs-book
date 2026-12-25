@@ -1,0 +1,8 @@
+# Minimal governance vocabulary used by the Northwind ontology (Chapter 19)
+@prefix gov:  <https://data.northwind.example/governance/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+gov:module        rdfs:label "owning module" .
+gov:steward       rdfs:label "steward" .
+gov:status        rdfs:label "status: draft, approved or deprecated" .
+gov:replacedBy    rdfs:label "replaced by" .
+gov:changeRequest rdfs:label "change request that introduced or last changed the term" .

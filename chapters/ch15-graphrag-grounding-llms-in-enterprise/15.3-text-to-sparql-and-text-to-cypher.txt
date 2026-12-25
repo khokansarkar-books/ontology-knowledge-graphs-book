@@ -1,0 +1,3 @@
+query 1: <part/HSG-510> nw:suppliedBy ?s
+check:   nw:suppliedBy is not in the ontology;
+         did you mean nw:supplies, nw:playedBy, nw:placedBy?

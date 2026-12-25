@@ -1,0 +1,3 @@
+SERVICE CASE SC-88120  opened 14 June 2026
+Customer: Brennwerk GmbH, Essen. Pump NW-51208.
+Housing crack inspection after pressure test. No crack found.

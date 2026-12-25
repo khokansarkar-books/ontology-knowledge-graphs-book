@@ -1,0 +1,180 @@
+[
+ {
+  "id": "Q1",
+  "type": "multi-hop",
+  "question": "Which customers would be affected if Acme Castings stopped supplying?",
+  "vector_recall": 0.0,
+  "graph_recall": 1.0,
+  "vector_words": 169,
+  "graph_words": 10,
+  "vector_docs": [
+   "SUP-acme-profile",
+   "CTR-2024-017",
+   "EML-2026-1102"
+  ],
+  "graph_context": [
+   "[customers_exposed_to_supplier] customer=Hallstrom Industrial AB",
+   "[customers_exposed_to_supplier] customer=Nordic Water Oy",
+   "[customers_exposed_to_supplier] rows=2"
+  ],
+  "graph_log": [
+   "linked 'Acme Castings' -> Acme Castings Ltd",
+   "tool customers_exposed_to_supplier -> 2 rows"
+  ]
+ },
+ {
+  "id": "Q2",
+  "type": "aggregation",
+  "question": "How many active customers do we have in Germany?",
+  "vector_recall": 0.0,
+  "graph_recall": 1.0,
+  "vector_words": 161,
+  "graph_words": 5,
+  "vector_docs": [
+   "CTR-2023-005",
+   "CTR-2024-017",
+   "SUP-castwell-profile"
+  ],
+  "graph_context": [
+   "[active_customers_in_country] customer=Brennwerk GmbH",
+   "[active_customers_in_country] rows=1"
+  ],
+  "graph_log": [
+   "linked 'Germany' -> Germany",
+   "tool active_customers_in_country -> 1 rows"
+  ]
+ },
+ {
+  "id": "Q3",
+  "type": "multi-hop",
+  "question": "Does impeller IMP-77 have an independent backup supplier?",
+  "vector_recall": 0.6666666666666666,
+  "graph_recall": 1.0,
+  "vector_words": 121,
+  "graph_words": 9,
+  "vector_docs": [
+   "CTR-2025-019",
+   "CTR-2026-008",
+   "SO-0000118650"
+  ],
+  "graph_context": [
+   "[backup_suppliers_for_component] alternative=Castwell Ltd; expires=2026-12-31; sharedParentWithPrimary=Acme Holdings Ltd",
+   "[backup_suppliers_for_component] rows=1"
+  ],
+  "graph_log": [
+   "linked 'IMP-77' -> Impeller IMP-77",
+   "tool backup_suppliers_for_component -> 1 rows"
+  ]
+ },
+ {
+  "id": "Q4",
+  "type": "cross-source",
+  "question": "Which open orders are exposed to Acme's capacity problem?",
+  "vector_recall": 0.5,
+  "graph_recall": 1.0,
+  "vector_words": 112,
+  "graph_words": 10,
+  "vector_docs": [
+   "EML-2026-1102",
+   "CTR-2025-019",
+   "SO-0000118650"
+  ],
+  "graph_context": [
+   "[open_orders_exposed_to_supplier_risks] order=0000118790; risk=single_source; source=CTR-2024-017",
+   "[open_orders_exposed_to_supplier_risks] order=0000118790; risk=capacity_constraint; source=EML-2026-1102",
+   "[open_orders_exposed_to_supplier_risks] rows=2"
+  ],
+  "graph_log": [
+   "linked 'Acme Castings' -> Acme Castings Ltd",
+   "tool open_orders_exposed_to_supplier_risks -> 2 rows"
+  ]
+ },
+ {
+  "id": "Q5",
+  "type": "multi-hop",
+  "question": "Which service cases in the last 90 days involve a pump with the M12 seal?",
+  "vector_recall": 0.6666666666666666,
+  "graph_recall": 1.0,
+  "vector_words": 143,
+  "graph_words": 14,
+  "vector_docs": [
+   "CTR-2024-017",
+   "CASE-SC-90311",
+   "CASE-SC-90502"
+  ],
+  "graph_context": [
+   "[service_cases_for_component] case=SC-90311; pump=NW-48213; opened=2026-11-05",
+   "[service_cases_for_component] case=SC-90488; pump=NW-50117; opened=2026-12-02",
+   "[service_cases_for_component] case=SC-90502; pump=NW-51344; opened=2026-12-10",
+   "[service_cases_for_component] rows=3"
+  ],
+  "graph_log": [
+   "linked 'M12 seal' -> Mechanical seal M12",
+   "tool service_cases_for_component -> 3 rows"
+  ]
+ },
+ {
+  "id": "Q6",
+  "type": "lookup",
+  "question": "When does the Vexo Seals contract expire?",
+  "vector_recall": 1.0,
+  "graph_recall": 1.0,
+  "vector_words": 173,
+  "graph_words": 3,
+  "vector_docs": [
+   "CTR-2025-042",
+   "CTR-2026-008",
+   "CTR-2025-019"
+  ],
+  "graph_context": [
+   "[text-to-SPARQL] contract=CTR-2025-042; expires=2028-01-14"
+  ],
+  "graph_log": [
+   "linked 'Vexo Seals' -> Vexo Seals Aktiebolag",
+   "generated query 1 passed the ontology check -> 1 rows"
+  ]
+ },
+ {
+  "id": "Q7",
+  "type": "lookup",
+  "question": "What is Acme's liability cap?",
+  "vector_recall": 1.0,
+  "graph_recall": 1.0,
+  "vector_words": 162,
+  "graph_words": 14,
+  "vector_docs": [
+   "CTR-2024-017",
+   "SUP-acme-profile",
+   "CTR-2025-019"
+  ],
+  "graph_context": [
+   "[text-to-SPARQL] evidence=Supplier's aggregate liability under this Agreement shall not exceed GBP 50,000.; status=review; source=CTR-2024-017"
+  ],
+  "graph_log": [
+   "linked 'Acme Castings' -> Acme Castings Ltd",
+   "generated query 1 passed the ontology check -> 1 rows"
+  ]
+ },
+ {
+  "id": "Q8",
+  "type": "temporal",
+  "question": "Who supplies the NW-510 pump housing today?",
+  "vector_recall": 0.5,
+  "graph_recall": 1.0,
+  "vector_words": 117,
+  "graph_words": 8,
+  "vector_docs": [
+   "CTR-2023-005",
+   "CASE-SC-88120",
+   "CTR-2026-008"
+  ],
+  "graph_context": [
+   "[text-to-SPARQL] contract=CTR-2023-005; supplier=Acme Foundry Supplies Inc; validTo=2026-06-30; status=ended"
+  ],
+  "graph_log": [
+   "linked 'NW-510 pump housing' -> Pump housing NW-510",
+   "generated query 1 rejected by ontology check: nw:suppliedBy is not in the ontology; did you mean nw:supplies, nw:playedBy, nw:placedBy?",
+   "generated query 2 passed the ontology check -> 1 rows"
+  ]
+ }
+]

@@ -1,0 +1,77 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: 5b0d6a0e-7c51-4b8e-9a3f-2f1c0e9b7a11
+name: FieldServ service agreements
+version: 1.2.0
+status: active
+domain: service
+description:
+  purpose: Service agreements and their covered pumps from FieldServ, mapped to the Northwind ontology v0.5.
+context:
+  instructions: Answer coverage and response-time questions per agreement; a covered pump is one listed for an agreement valid today.
+schema:
+  - name: service_agreement
+    physicalName: SVC_CONTRACT
+    physicalType: table
+    authoritativeDefinitions:
+      - type: ontology
+        url: https://data.northwind.example/ontology/ServiceAgreement
+    properties:
+      - name: contract_no
+        physicalName: CONTRACT_NO
+        logicalType: string
+        primaryKey: true
+        required: true
+      - name: customer_no
+        physicalName: CLIENT_NO
+        logicalType: string
+        required: true
+        authoritativeDefinitions:
+          - type: ontology
+            url: https://data.northwind.example/ontology/forCustomer
+      - name: tier
+        physicalName: TIER_CD
+        logicalType: string
+        authoritativeDefinitions:
+          - type: ontology
+            url: https://data.northwind.example/ontology/serviceTier
+      - name: start_date
+        physicalName: START_DT
+        logicalType: date
+        authoritativeDefinitions:
+          - type: ontology
+            url: https://data.northwind.example/ontology/validFrom
+      - name: end_date
+        physicalName: END_DT
+        logicalType: date
+        authoritativeDefinitions:
+          - type: ontology
+            url: https://data.northwind.example/ontology/validTo
+      - name: response_hours
+        physicalName: RESP_HRS
+        logicalType: integer
+        authoritativeDefinitions:
+          - type: ontology
+            url: https://data.northwind.example/ontology/responseTimeHours
+  - name: service_case
+    physicalName: SVC_CASE
+    physicalType: table
+    authoritativeDefinitions:
+      - type: ontology
+        url: https://data.northwind.example/ontology/ServiceCase
+    properties:
+      - name: case_no
+        physicalName: CASE_NO
+        logicalType: string
+        primaryKey: true
+      - name: opened_at
+        physicalName: OPENED_TS
+        logicalType: timestamp
+        authoritativeDefinitions:
+          - type: ontology
+            url: https://data.northwind.example/ontology/openedAt
+team:
+  name: FieldServ data product team
+  members:
+    - username: svc-data-owner
+      role: owner

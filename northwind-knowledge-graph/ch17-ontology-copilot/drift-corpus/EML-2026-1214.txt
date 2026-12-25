@@ -1,0 +1,1 @@
+From service operations: We swapped two pumps for exchange units this month while the originals were refurbished. The exchange unit stays at the client site until the original returns. FieldServ has no field for this.

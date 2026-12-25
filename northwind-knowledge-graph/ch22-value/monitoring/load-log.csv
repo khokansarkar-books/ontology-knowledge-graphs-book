@@ -1,0 +1,7 @@
+graph,source,last_load_utc,freshness_sla_hours
+core,ERP master data and PLM,2026-12-19T02:10:00,24
+sales,ERP sales (CDC),2026-12-19T10:42:00,1
+service,FieldServ (CDC),2026-12-19T06:05:00,1
+supply-commercial,ERP purchasing,2026-12-18T02:15:00,24
+personal,CRM contacts,2026-12-19T02:30:00,24
+extracted,LLM extraction pipeline (Ch. 12),2026-12-12T22:00:00,168

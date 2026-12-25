@@ -1,0 +1,2 @@
+# Q7 Is Acme Castings flagged as a supplier risk?
+SELECT ?category ?severity WHERE { ?r nw:concernsSupplier role:supp-NWP-000003 ; nw:riskCategory ?category ; nw:severity ?severity }

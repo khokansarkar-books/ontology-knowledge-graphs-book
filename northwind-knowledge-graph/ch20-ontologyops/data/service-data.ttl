@@ -1,0 +1,31 @@
+# Sample service data mapped from FieldServ (v0.5 terms), for testing CQ-11 to CQ-13
+@prefix nw:    <https://data.northwind.example/ontology/> .
+@prefix svc:   <https://data.northwind.example/id/service-agreement/> .
+@prefix asset: <https://data.northwind.example/id/asset/> .
+@prefix role:  <https://data.northwind.example/id/role/> .
+@prefix case:  <https://data.northwind.example/id/case/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+svc:SA-27-0012 a nw:ServiceAgreement ; nw:forCustomer role:cust-NWP-000001 ; nw:serviceTier nw:care-premium ;
+  nw:responseTimeHours "8"^^xsd:decimal ; nw:covers asset:NW-48213 , asset:NW-48377 ;
+  nw:validFrom "2026-01-01"^^xsd:date ; nw:validTo "2028-12-31"^^xsd:date .
+svc:SA-26-0044 a nw:ServiceAgreement ; nw:forCustomer role:cust-NWP-000002 ; nw:serviceTier nw:care-plus ;
+  nw:responseTimeHours "24"^^xsd:decimal ; nw:covers asset:NW-50117 ;
+  nw:validFrom "2025-12-01"^^xsd:date ; nw:validTo "2026-11-30"^^xsd:date .
+svc:SA-26-0090 a nw:ServiceAgreement ; nw:forCustomer role:cust-NWP-000007 ; nw:serviceTier nw:care-basic ;
+  nw:responseTimeHours "48"^^xsd:decimal ; nw:covers asset:NW-51344 ;
+  nw:validFrom "2026-03-01"^^xsd:date ; nw:validTo "2027-02-28"^^xsd:date .
+
+asset:NW-48213 nw:commissionedOn "2024-10-20"^^xsd:date ; nw:warrantyEndDate "2026-10-19"^^xsd:date .
+asset:NW-48377 nw:commissionedOn "2025-02-10"^^xsd:date ; nw:warrantyEndDate "2027-02-09"^^xsd:date .
+asset:NW-50117 nw:commissionedOn "2025-03-25"^^xsd:date ; nw:warrantyEndDate "2027-03-24"^^xsd:date .
+asset:NW-51208 nw:commissionedOn "2024-12-01"^^xsd:date ; nw:warrantyEndDate "2026-11-30"^^xsd:date .
+asset:NW-51344 nw:commissionedOn "2025-01-15"^^xsd:date ; nw:warrantyEndDate "2027-01-14"^^xsd:date .
+
+case:SC-90311 nw:openedAt "2026-11-05T08:10:00"^^xsd:dateTime ; nw:engineerArrivedAt "2026-11-05T14:30:00"^^xsd:dateTime .
+case:SC-90488 nw:openedAt "2026-12-02T10:00:00"^^xsd:dateTime .
+case:SC-90502 nw:openedAt "2026-12-10T09:00:00"^^xsd:dateTime ; nw:engineerArrivedAt "2026-12-11T16:00:00"^^xsd:dateTime .
+case:SC-90611 a nw:ServiceCase ; nw:about asset:NW-48377 ; nw:openedOn "2026-12-18"^^xsd:date ;
+  nw:openedAt "2026-12-18T07:30:00"^^xsd:dateTime .
+case:SC-90620 a nw:ServiceCase ; nw:about asset:NW-51344 ; nw:openedOn "2026-12-17"^^xsd:date ;
+  nw:openedAt "2026-12-17T09:00:00"^^xsd:dateTime .

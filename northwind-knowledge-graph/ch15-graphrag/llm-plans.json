@@ -1,0 +1,13 @@
+{
+ "_note": "Recorded model outputs for this exercise: tool choices with entity mentions, and generated SPARQL where no tool fits. Replace with live model calls to reproduce with your own model.",
+ "Q1": {"tool": "customers_exposed_to_supplier", "mention": "Acme Castings"},
+ "Q2": {"tool": "active_customers_in_country", "mention": "Germany"},
+ "Q3": {"tool": "backup_suppliers_for_component", "mention": "IMP-77"},
+ "Q4": {"tool": "open_orders_exposed_to_supplier_risks", "mention": "Acme Castings"},
+ "Q5": {"tool": "service_cases_for_component", "mention": "M12 seal"},
+ "Q6": {"mention": "Vexo Seals", "sparql": ["SELECT ?contract ?expires WHERE { ?k a nw:Agreement ; rdfs:label ?contract ; nw:withSupplier/nw:playedBy <https://data.northwind.example/id/party/NWP-000005> ; nw:validTo ?expires . }"]},
+ "Q7": {"mention": "Acme Castings", "sparql": ["SELECT ?evidence ?status ?source WHERE { ?r a nw:SupplierRisk ; nw:riskCategory nw:low_liability_cap ; nw:concernsSupplier <https://data.northwind.example/id/party/NWP-000003> ; nw:evidenceText ?evidence ; nw:reviewStatus ?status ; prov:wasDerivedFrom/rdfs:label ?source . }"]},
+ "Q8": {"mention": "NW-510 pump housing", "sparql": [
+   "SELECT ?supplier WHERE { <https://data.northwind.example/id/part/HSG-510> nw:suppliedBy ?s . ?s rdfs:label ?supplier . }",
+   "SELECT ?contract ?supplier ?validTo ?status WHERE { ?k nw:governsSupplyOf <https://data.northwind.example/id/part/HSG-510> ; rdfs:label ?contract ; nw:validTo ?validTo ; nw:withSupplier/nw:playedBy/rdfs:label ?supplier . BIND (IF(?validTo >= \"2026-12-18\"^^xsd:date, \"in force\", \"ended\") AS ?status) }"]}
+}

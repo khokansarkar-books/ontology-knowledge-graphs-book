@@ -1,0 +1,1307 @@
+{
+  "single use case": {
+    "assumptions": {
+      "hours_saved_per_month": 274.0,
+      "loaded_hourly_cost": 85,
+      "realisation": 0.5,
+      "ramp_months": [
+        3,
+        9
+      ],
+      "later_use_cases": [
+        [
+          10,
+          9000,
+          "supplier-risk agent: avoided expediting"
+        ],
+        [
+          16,
+          6000,
+          "policy-aware assistant: deflected tickets"
+        ],
+        [
+          22,
+          12000,
+          "warranty analytics: earlier batch recalls"
+        ],
+        [
+          28,
+          15000,
+          "regulatory reporting: fewer manual reconciliations"
+        ]
+      ],
+      "team_fte": {
+        "1": 2.0,
+        "2": 2.0,
+        "3": 2.0,
+        "4": 2.0,
+        "5": 2.0
+      },
+      "fte_cost_per_year": 150000,
+      "platform_per_month": 915,
+      "tools_per_year": 30000,
+      "one_off_setup": 40000,
+      "discount_rate": 0.08
+    },
+    "by_year": {
+      "1": {
+        "benefit": 75692,
+        "cost": 380980
+      },
+      "2": {
+        "benefit": 139740,
+        "cost": 340980
+      },
+      "3": {
+        "benefit": 139740,
+        "cost": 340980
+      },
+      "4": {
+        "benefit": 139740,
+        "cost": 340980
+      },
+      "5": {
+        "benefit": 139740,
+        "cost": 340980
+      }
+    },
+    "npv_5y": -934914,
+    "payback_month": null,
+    "max_exposure": {
+      "month": 60,
+      "amount": -1110248
+    },
+    "months": [
+      {
+        "month": 1,
+        "benefit": 0,
+        "cost": 68415,
+        "cumulative": -68415
+      },
+      {
+        "month": 2,
+        "benefit": 0,
+        "cost": 28415,
+        "cumulative": -96830
+      },
+      {
+        "month": 3,
+        "benefit": 0,
+        "cost": 28415,
+        "cumulative": -125245
+      },
+      {
+        "month": 4,
+        "benefit": 1941,
+        "cost": 28415,
+        "cumulative": -151719
+      },
+      {
+        "month": 5,
+        "benefit": 3882,
+        "cost": 28415,
+        "cumulative": -176252
+      },
+      {
+        "month": 6,
+        "benefit": 5822,
+        "cost": 28415,
+        "cumulative": -198845
+      },
+      {
+        "month": 7,
+        "benefit": 7763,
+        "cost": 28415,
+        "cumulative": -219497
+      },
+      {
+        "month": 8,
+        "benefit": 9704,
+        "cost": 28415,
+        "cumulative": -238208
+      },
+      {
+        "month": 9,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -254978
+      },
+      {
+        "month": 10,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -271748
+      },
+      {
+        "month": 11,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -288518
+      },
+      {
+        "month": 12,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -305288
+      },
+      {
+        "month": 13,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -322058
+      },
+      {
+        "month": 14,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -338828
+      },
+      {
+        "month": 15,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -355598
+      },
+      {
+        "month": 16,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -372368
+      },
+      {
+        "month": 17,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -389138
+      },
+      {
+        "month": 18,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -405908
+      },
+      {
+        "month": 19,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -422678
+      },
+      {
+        "month": 20,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -439448
+      },
+      {
+        "month": 21,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -456218
+      },
+      {
+        "month": 22,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -472988
+      },
+      {
+        "month": 23,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -489758
+      },
+      {
+        "month": 24,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -506528
+      },
+      {
+        "month": 25,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -523298
+      },
+      {
+        "month": 26,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -540068
+      },
+      {
+        "month": 27,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -556838
+      },
+      {
+        "month": 28,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -573608
+      },
+      {
+        "month": 29,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -590378
+      },
+      {
+        "month": 30,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -607148
+      },
+      {
+        "month": 31,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -623918
+      },
+      {
+        "month": 32,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -640688
+      },
+      {
+        "month": 33,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -657458
+      },
+      {
+        "month": 34,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -674228
+      },
+      {
+        "month": 35,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -690998
+      },
+      {
+        "month": 36,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -707768
+      },
+      {
+        "month": 37,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -724538
+      },
+      {
+        "month": 38,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -741308
+      },
+      {
+        "month": 39,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -758078
+      },
+      {
+        "month": 40,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -774848
+      },
+      {
+        "month": 41,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -791618
+      },
+      {
+        "month": 42,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -808388
+      },
+      {
+        "month": 43,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -825158
+      },
+      {
+        "month": 44,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -841928
+      },
+      {
+        "month": 45,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -858698
+      },
+      {
+        "month": 46,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -875468
+      },
+      {
+        "month": 47,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -892238
+      },
+      {
+        "month": 48,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -909008
+      },
+      {
+        "month": 49,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -925778
+      },
+      {
+        "month": 50,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -942548
+      },
+      {
+        "month": 51,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -959318
+      },
+      {
+        "month": 52,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -976088
+      },
+      {
+        "month": 53,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -992858
+      },
+      {
+        "month": 54,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -1009628
+      },
+      {
+        "month": 55,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -1026398
+      },
+      {
+        "month": 56,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -1043168
+      },
+      {
+        "month": 57,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -1059938
+      },
+      {
+        "month": 58,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -1076708
+      },
+      {
+        "month": 59,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -1093478
+      },
+      {
+        "month": 60,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -1110248
+      }
+    ]
+  },
+  "two use cases": {
+    "assumptions": {
+      "hours_saved_per_month": 274.0,
+      "loaded_hourly_cost": 85,
+      "realisation": 0.5,
+      "ramp_months": [
+        3,
+        9
+      ],
+      "later_use_cases": [
+        [
+          10,
+          9000,
+          "supplier-risk agent: avoided expediting"
+        ],
+        [
+          16,
+          6000,
+          "policy-aware assistant: deflected tickets"
+        ],
+        [
+          22,
+          12000,
+          "warranty analytics: earlier batch recalls"
+        ],
+        [
+          28,
+          15000,
+          "regulatory reporting: fewer manual reconciliations"
+        ]
+      ],
+      "team_fte": {
+        "1": 2.0,
+        "2": 2.0,
+        "3": 2.0,
+        "4": 2.0,
+        "5": 2.0
+      },
+      "fte_cost_per_year": 150000,
+      "platform_per_month": 915,
+      "tools_per_year": 30000,
+      "one_off_setup": 40000,
+      "discount_rate": 0.08
+    },
+    "by_year": {
+      "1": {
+        "benefit": 102692,
+        "cost": 380980
+      },
+      "2": {
+        "benefit": 247740,
+        "cost": 340980
+      },
+      "3": {
+        "benefit": 247740,
+        "cost": 340980
+      },
+      "4": {
+        "benefit": 247740,
+        "cost": 340980
+      },
+      "5": {
+        "benefit": 247740,
+        "cost": 340980
+      }
+    },
+    "npv_5y": -566564,
+    "payback_month": null,
+    "max_exposure": {
+      "month": 60,
+      "amount": -651248
+    },
+    "months": [
+      {
+        "month": 1,
+        "benefit": 0,
+        "cost": 68415,
+        "cumulative": -68415
+      },
+      {
+        "month": 2,
+        "benefit": 0,
+        "cost": 28415,
+        "cumulative": -96830
+      },
+      {
+        "month": 3,
+        "benefit": 0,
+        "cost": 28415,
+        "cumulative": -125245
+      },
+      {
+        "month": 4,
+        "benefit": 1941,
+        "cost": 28415,
+        "cumulative": -151719
+      },
+      {
+        "month": 5,
+        "benefit": 3882,
+        "cost": 28415,
+        "cumulative": -176252
+      },
+      {
+        "month": 6,
+        "benefit": 5822,
+        "cost": 28415,
+        "cumulative": -198845
+      },
+      {
+        "month": 7,
+        "benefit": 7763,
+        "cost": 28415,
+        "cumulative": -219497
+      },
+      {
+        "month": 8,
+        "benefit": 9704,
+        "cost": 28415,
+        "cumulative": -238208
+      },
+      {
+        "month": 9,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -254978
+      },
+      {
+        "month": 10,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -262748
+      },
+      {
+        "month": 11,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -270518
+      },
+      {
+        "month": 12,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -278288
+      },
+      {
+        "month": 13,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -286058
+      },
+      {
+        "month": 14,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -293828
+      },
+      {
+        "month": 15,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -301598
+      },
+      {
+        "month": 16,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -309368
+      },
+      {
+        "month": 17,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -317138
+      },
+      {
+        "month": 18,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -324908
+      },
+      {
+        "month": 19,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -332678
+      },
+      {
+        "month": 20,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -340448
+      },
+      {
+        "month": 21,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -348218
+      },
+      {
+        "month": 22,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -355988
+      },
+      {
+        "month": 23,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -363758
+      },
+      {
+        "month": 24,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -371528
+      },
+      {
+        "month": 25,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -379298
+      },
+      {
+        "month": 26,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -387068
+      },
+      {
+        "month": 27,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -394838
+      },
+      {
+        "month": 28,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -402608
+      },
+      {
+        "month": 29,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -410378
+      },
+      {
+        "month": 30,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -418148
+      },
+      {
+        "month": 31,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -425918
+      },
+      {
+        "month": 32,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -433688
+      },
+      {
+        "month": 33,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -441458
+      },
+      {
+        "month": 34,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -449228
+      },
+      {
+        "month": 35,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -456998
+      },
+      {
+        "month": 36,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -464768
+      },
+      {
+        "month": 37,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -472538
+      },
+      {
+        "month": 38,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -480308
+      },
+      {
+        "month": 39,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -488078
+      },
+      {
+        "month": 40,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -495848
+      },
+      {
+        "month": 41,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -503618
+      },
+      {
+        "month": 42,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -511388
+      },
+      {
+        "month": 43,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -519158
+      },
+      {
+        "month": 44,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -526928
+      },
+      {
+        "month": 45,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -534698
+      },
+      {
+        "month": 46,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -542468
+      },
+      {
+        "month": 47,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -550238
+      },
+      {
+        "month": 48,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -558008
+      },
+      {
+        "month": 49,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -565778
+      },
+      {
+        "month": 50,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -573548
+      },
+      {
+        "month": 51,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -581318
+      },
+      {
+        "month": 52,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -589088
+      },
+      {
+        "month": 53,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -596858
+      },
+      {
+        "month": 54,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -604628
+      },
+      {
+        "month": 55,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -612398
+      },
+      {
+        "month": 56,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -620168
+      },
+      {
+        "month": 57,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -627938
+      },
+      {
+        "month": 58,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -635708
+      },
+      {
+        "month": 59,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -643478
+      },
+      {
+        "month": 60,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -651248
+      }
+    ]
+  },
+  "platform: five use cases": {
+    "assumptions": {
+      "hours_saved_per_month": 274.0,
+      "loaded_hourly_cost": 85,
+      "realisation": 0.5,
+      "ramp_months": [
+        3,
+        9
+      ],
+      "later_use_cases": [
+        [
+          10,
+          9000,
+          "supplier-risk agent: avoided expediting"
+        ],
+        [
+          16,
+          6000,
+          "policy-aware assistant: deflected tickets"
+        ],
+        [
+          22,
+          12000,
+          "warranty analytics: earlier batch recalls"
+        ],
+        [
+          28,
+          15000,
+          "regulatory reporting: fewer manual reconciliations"
+        ]
+      ],
+      "team_fte": {
+        "1": 2.0,
+        "2": 2.0,
+        "3": 2.0,
+        "4": 2.0,
+        "5": 2.0
+      },
+      "fte_cost_per_year": 150000,
+      "platform_per_month": 915,
+      "tools_per_year": 30000,
+      "one_off_setup": 40000,
+      "discount_rate": 0.08
+    },
+    "by_year": {
+      "1": {
+        "benefit": 102692,
+        "cost": 380980
+      },
+      "2": {
+        "benefit": 337740,
+        "cost": 340980
+      },
+      "3": {
+        "benefit": 598740,
+        "cost": 340980
+      },
+      "4": {
+        "benefit": 643740,
+        "cost": 340980
+      },
+      "5": {
+        "benefit": 643740,
+        "cost": 340980
+      }
+    },
+    "npv_5y": 380491,
+    "payback_month": 37,
+    "max_exposure": {
+      "month": 21,
+      "amount": -312218
+    },
+    "months": [
+      {
+        "month": 1,
+        "benefit": 0,
+        "cost": 68415,
+        "cumulative": -68415
+      },
+      {
+        "month": 2,
+        "benefit": 0,
+        "cost": 28415,
+        "cumulative": -96830
+      },
+      {
+        "month": 3,
+        "benefit": 0,
+        "cost": 28415,
+        "cumulative": -125245
+      },
+      {
+        "month": 4,
+        "benefit": 1941,
+        "cost": 28415,
+        "cumulative": -151719
+      },
+      {
+        "month": 5,
+        "benefit": 3882,
+        "cost": 28415,
+        "cumulative": -176252
+      },
+      {
+        "month": 6,
+        "benefit": 5822,
+        "cost": 28415,
+        "cumulative": -198845
+      },
+      {
+        "month": 7,
+        "benefit": 7763,
+        "cost": 28415,
+        "cumulative": -219497
+      },
+      {
+        "month": 8,
+        "benefit": 9704,
+        "cost": 28415,
+        "cumulative": -238208
+      },
+      {
+        "month": 9,
+        "benefit": 11645,
+        "cost": 28415,
+        "cumulative": -254978
+      },
+      {
+        "month": 10,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -262748
+      },
+      {
+        "month": 11,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -270518
+      },
+      {
+        "month": 12,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -278288
+      },
+      {
+        "month": 13,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -286058
+      },
+      {
+        "month": 14,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -293828
+      },
+      {
+        "month": 15,
+        "benefit": 20645,
+        "cost": 28415,
+        "cumulative": -301598
+      },
+      {
+        "month": 16,
+        "benefit": 26645,
+        "cost": 28415,
+        "cumulative": -303368
+      },
+      {
+        "month": 17,
+        "benefit": 26645,
+        "cost": 28415,
+        "cumulative": -305138
+      },
+      {
+        "month": 18,
+        "benefit": 26645,
+        "cost": 28415,
+        "cumulative": -306908
+      },
+      {
+        "month": 19,
+        "benefit": 26645,
+        "cost": 28415,
+        "cumulative": -308678
+      },
+      {
+        "month": 20,
+        "benefit": 26645,
+        "cost": 28415,
+        "cumulative": -310448
+      },
+      {
+        "month": 21,
+        "benefit": 26645,
+        "cost": 28415,
+        "cumulative": -312218
+      },
+      {
+        "month": 22,
+        "benefit": 38645,
+        "cost": 28415,
+        "cumulative": -301988
+      },
+      {
+        "month": 23,
+        "benefit": 38645,
+        "cost": 28415,
+        "cumulative": -291758
+      },
+      {
+        "month": 24,
+        "benefit": 38645,
+        "cost": 28415,
+        "cumulative": -281528
+      },
+      {
+        "month": 25,
+        "benefit": 38645,
+        "cost": 28415,
+        "cumulative": -271298
+      },
+      {
+        "month": 26,
+        "benefit": 38645,
+        "cost": 28415,
+        "cumulative": -261068
+      },
+      {
+        "month": 27,
+        "benefit": 38645,
+        "cost": 28415,
+        "cumulative": -250838
+      },
+      {
+        "month": 28,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": -225608
+      },
+      {
+        "month": 29,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": -200378
+      },
+      {
+        "month": 30,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": -175148
+      },
+      {
+        "month": 31,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": -149918
+      },
+      {
+        "month": 32,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": -124688
+      },
+      {
+        "month": 33,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": -99458
+      },
+      {
+        "month": 34,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": -74228
+      },
+      {
+        "month": 35,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": -48998
+      },
+      {
+        "month": 36,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": -23768
+      },
+      {
+        "month": 37,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 1462
+      },
+      {
+        "month": 38,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 26692
+      },
+      {
+        "month": 39,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 51922
+      },
+      {
+        "month": 40,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 77152
+      },
+      {
+        "month": 41,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 102382
+      },
+      {
+        "month": 42,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 127612
+      },
+      {
+        "month": 43,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 152842
+      },
+      {
+        "month": 44,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 178072
+      },
+      {
+        "month": 45,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 203302
+      },
+      {
+        "month": 46,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 228532
+      },
+      {
+        "month": 47,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 253762
+      },
+      {
+        "month": 48,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 278992
+      },
+      {
+        "month": 49,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 304222
+      },
+      {
+        "month": 50,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 329452
+      },
+      {
+        "month": 51,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 354682
+      },
+      {
+        "month": 52,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 379912
+      },
+      {
+        "month": 53,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 405142
+      },
+      {
+        "month": 54,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 430372
+      },
+      {
+        "month": 55,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 455602
+      },
+      {
+        "month": 56,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 480832
+      },
+      {
+        "month": 57,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 506062
+      },
+      {
+        "month": 58,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 531292
+      },
+      {
+        "month": 59,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 556522
+      },
+      {
+        "month": 60,
+        "benefit": 53645,
+        "cost": 28415,
+        "cumulative": 581752
+      }
+    ]
+  }
+}

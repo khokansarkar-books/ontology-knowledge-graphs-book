@@ -1,0 +1,18 @@
+{
+  "accounts": [
+    { "id": "001A000001hQ2x", "name": "Hallstrom Industrial", "erpRef": "0000104711",
+      "segment": "Key account", "country": "Sweden" },
+    { "id": "001A000001hQ7m", "name": "Nordic Water", "erpRef": "0000104822",
+      "segment": "Growth", "country": "Finland" },
+    { "id": "001A000001hR3p", "name": "Kestrel Pumps Ltd", "erpRef": null,
+      "segment": "Prospect", "country": "United Kingdom" }
+  ],
+  "contacts": [
+    { "id": "003A00004kL1", "accountId": "001A000001hQ2x", "fullName": "Ingrid Berg",
+      "email": "ingrid.berg@hallstrom.example" },
+    { "id": "003A00004kM9", "accountId": "001A000001hQ7m", "fullName": "Mikko Laine",
+      "email": "mikko.laine@nordicwater.example" },
+    { "id": "003A00004kN2", "accountId": "001A000001hQ7m", "fullName": "Aino Virtanen",
+      "email": "aino.virtanen@nordicwater.example" }
+  ]
+}

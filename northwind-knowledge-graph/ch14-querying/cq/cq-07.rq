@@ -1,0 +1,15 @@
+PREFIX nw: <https://data.northwind.example/ontology/>
+PREFIX party: <https://data.northwind.example/id/party/>
+PREFIX part: <https://data.northwind.example/id/part/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# CQ-07 Which components have an approved alternative supplier (agreement in force)?
+SELECT ?component ?primary ?alternative ?altExpires ?sharedParent WHERE {
+  BIND ("2026-12-18"^^xsd:date AS ?today)
+  ?alt nw:sourcingRole "approved alternative" ; nw:governsSupplyOf ?c ; nw:validTo ?altExpires ;
+       nw:withSupplier/nw:playedBy ?altOrg .
+  FILTER (?altExpires >= ?today)
+  ?pri nw:sourcingRole "primary" ; nw:governsSupplyOf ?c ; nw:withSupplier/nw:playedBy ?priOrg .
+  ?c rdfs:label ?component . ?altOrg rdfs:label ?alternative . ?priOrg rdfs:label ?primary .
+  OPTIONAL { ?altOrg nw:subsidiaryOf ?p . ?priOrg nw:subsidiaryOf ?p . ?p rdfs:label ?sharedParent }
+}

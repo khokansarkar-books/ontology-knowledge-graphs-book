@@ -1,0 +1,6 @@
+From: procurement.lead@northwind.example
+To: category.managers@northwind.example
+Date: 2 November 2026
+Subject: Acme Castings - capacity
+
+Team, Acme told us on today's call that their Sheffield foundry will run at reduced capacity through Q1 2027 because of a furnace rebuild. Expect lead times on NW-480 housings to stretch. Please check safety stock.

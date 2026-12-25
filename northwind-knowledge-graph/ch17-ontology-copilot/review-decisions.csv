@@ -1,0 +1,19 @@
+proposed,decision,final,reviewer,reason
+nw:ServiceAgreement,accept,nw:ServiceAgreement,Ontology owner,Fits the agreement hierarchy; broadMatch to gist:Contract kept
+nw:covers,accept,nw:covers,Ontology owner,
+nw:Client,reject,nw:Customer,Customer data owner,"FieldServ CLIENT_NO is the ERP customer number; the holder is a party in the customer role"
+nw:forClient,edit,nw:forCustomer,Ontology owner,Follows the Client decision; range nw:Customer
+nw:startDate,reject,nw:validFrom,Ontology owner,Agreement period already uses nw:validFrom and nw:validTo
+nw:ServiceTier,edit,nw:ServiceTiers,Ontology owner,House style: code lists are SKOS concept schemes; definition rewritten
+nw:BasicTier,edit,nw:care-basic,Ontology owner,SKOS concept in nw:ServiceTiers
+nw:PlusTier,edit,nw:care-plus,Ontology owner,SKOS concept in nw:ServiceTiers
+nw:PremiumTier,edit,nw:care-premium,Ontology owner,SKOS concept in nw:ServiceTiers
+nw:serviceTier,edit,nw:serviceTier,Ontology owner,Range changed to skos:Concept in nw:ServiceTiers
+nw:responseTimeHours,accept,nw:responseTimeHours,Service operations lead,Agreements can negotiate times that differ from the tier default
+nw:preventiveVisitsPerYear,reject,,Ontology owner,Evidence not in source and no competency question needs it
+nw:Equipment,reject,nw:Pump,Ontology owner,Being covered is a relationship (nw:covers) not a kind of product
+nw:commissionedOn,accept,nw:commissionedOn,Ontology owner,
+nw:warranty_end_date,edit,nw:warrantyEndDate,Ontology owner,Renamed to house style
+nw:Warranty,reject,,Service operations lead,Deferred: CQ-12 needs only the end date; model extended warranties when a CQ needs them (schema:WarrantyPromise noted)
+nw:openedAt,edit,nw:openedAt,Ontology owner,Kept for date and time; nw:openedOn to be deprecated in v0.6 (Chapter 20)
+nw:engineerArrivedAt,accept,nw:engineerArrivedAt,Ontology owner,
