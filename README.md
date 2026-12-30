@@ -74,6 +74,10 @@ No database server, cloud account or API key is needed. The graph runs in memory
 
 </div>
 
+## On the website
+
+- [Posts from this book](https://khokansarkar-books.github.io/books/ontology-knowledge-graphs/#posts): short, practical fixes for real problems
+
 ## Also in the Data & AI Mastering Series
 
 - **Mastering ClickHouse** — real-time analytics at scale
